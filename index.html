@@ -887,7 +887,16 @@ body.ilr-premium #root{max-width:none!important;width:auto!important;margin:0!im
 @media(max-width:480px){#lira-launch{right:12px;bottom:12px}#lira-panel{right:12px;bottom:83px;max-height:76dvh}}@media(max-width:340px){#lira-panel .lira-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#lira-panel *,#lira-launch{transition:none!important}}
 #lira-panel input:not([type=checkbox]){box-sizing:border-box;width:100%;border:1px solid #cbd2db;border-radius:10px;padding:9px;background:#fff;color:#142743;font:14px/1.45 system-ui}#lira-panel .lira-check{display:flex;align-items:flex-start;gap:8px;font:500 13px/1.45 system-ui;margin:9px 0;cursor:pointer}#lira-panel .lira-check input{flex:0 0 auto;width:17px;height:17px;accent-color:#203b59;margin:1px 0 0}#lira-panel .lira-plan{border:1px solid #d8c9a9;border-radius:13px;padding:12px;background:#fff;margin:10px 0}#lira-panel .lira-plan small{color:#536275;display:block}#lira-panel .lira-progress{height:9px;background:#eceef2;border-radius:20px;margin:9px 0;overflow:hidden}#lira-panel .lira-progress>div{height:100%;background:linear-gradient(90deg,#22816e,#47a894);border-radius:20px}#lira-panel .lira-material,#lira-panel .lira-command{border:1px solid #dbe1e9;background:#fff;border-radius:12px;padding:11px;margin:8px 0}#lira-panel .lira-material strong,#lira-panel .lira-material span,#lira-panel .lira-material small,#lira-panel .lira-command strong,#lira-panel .lira-command small{display:block}#lira-panel .lira-warn-text{color:#9b4a14;font-weight:650;margin-top:3px}#lira-panel .lira-command small{color:#536275;margin:3px 0}#lira-panel .lira-tag{display:inline-block;background:#e8eef4;color:#25415f;border-radius:24px;padding:4px 8px;font-size:11px;margin:3px 0}#lira-panel .lira-command .lira-grid{gap:5px}#lira-panel .lira-command button{margin:0;font-size:12px}
 #lira-panel .lira-feature .lira-card{background:linear-gradient(145deg,#213d5d,#142743);color:#f7e1a8;border-color:#bd9852}#lira-panel .lira-feature .lira-card small{color:#d9e2ed}#lira-panel .lira-feature .lira-card-icon{background:#ffffff20;color:#f4d9a3}#lira-panel .lira-feature .lira-card:hover{background:#2b4968}
-</style></head>
+</style><style>
+/* Odontograma clínico 3.2 — identidade Lins Rabello */
+.od32{--od32-navy:#17334d;--od32-blue:#2563b7;--od32-orange:#d97706;--od32-gold:#b39148;--od32-line:#e2e8ee;background:#fff;border:1px solid #dce5ec;border-radius:19px;padding:16px;margin:12px 0;color:#213b50;box-sizing:border-box;min-width:0;max-width:100%}
+.od32 *{box-sizing:border-box}.od32 h3,.od32 h4{margin:0;color:var(--od32-navy);font-weight:750}.od32 p{margin:3px 0;color:#586d7d;font-size:12px;line-height:1.4}.od32-head,.od32-toolbar,.od32-detail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.od32-head h3{font-size:20px;letter-spacing:-.025em}.od32-toolbar{margin:15px 0 7px;padding:11px;background:#f3f6f9;border-radius:12px}.od32-label{display:block;color:#526678;font-size:11px;font-weight:700;margin-bottom:5px}.od32-segment{display:inline-flex;gap:3px;background:#ebf0f5;border:1px solid #d8e3eb;border-radius:11px;padding:4px}.od32-segment button{min-height:38px;border:0;border-radius:8px;background:transparent;color:#476075;font:650 13px system-ui;padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}.od32-segment button[aria-pressed=true]{background:#17334d;color:#fff;box-shadow:0 2px 8px #14274320}.od32-segment small{font-size:11px;opacity:.78;font-weight:600}.od32-modes button{min-height:34px;padding:6px 10px}.od32-modes button[aria-pressed=true]{background:white;color:#17334d;outline:1px solid #9babb8;box-shadow:0 1px 5px #14274314}.od32-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.od32 .btn:disabled,.od32 button:disabled{opacity:.5;cursor:not-allowed}.od32-feedback{min-height:29px;padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.4;color:#4f6578;overflow-wrap:anywhere}.od32-feedback.od32-warning{background:#fff3e2;color:#995615;border:1px solid #f3d5ab}.od32-feedback.od32-success{background:#e8f6ee;color:#256b4b;border:1px solid #c4e6d2}
+.od32-legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;padding:10px 0 13px;font-size:11px;color:#53697a}.od32-legend span{display:inline-flex;align-items:center;gap:5px}.od32-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}.od32-dot.restoration{background:#2563b7}.od32-dot.caries{background:#d97706}.od32-dot.proposed{background:#dc2626}.od32-dot.healthy{background:#25875e}.od32-x{font-size:17px;line-height:1;color:#65768a}.od32-mini-implant{font-size:19px;line-height:1;color:#64748b}
+.od32-scroll{overflow:auto;overscroll-behavior-x:contain;border:1px solid #e0e7ed;border-radius:14px;background:#f8fafb;padding:11px;scrollbar-color:#a8bdcb #edf2f5;scrollbar-width:thin}.od32-diagram{min-width:calc(var(--od32-count) * 70px + 12px);max-width:100%;position:relative}.od32-orientation{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;color:#506f83;font-size:10px;letter-spacing:.06em;font-weight:750;text-align:center;padding:7px 0 10px}.od32-orientation span:first-child{border-right:1px solid #b7c9d6}.od32-arch-label{display:flex;align-items:center;justify-content:space-between;color:#18374e;background:linear-gradient(90deg,#e7eff4,#f8fafb);border-left:3px solid #b39148;padding:8px 10px;border-radius:6px;font-size:12px;margin:5px 0 7px}.od32-arch-label span{color:#647b8b;font-size:11px}.od32-arch{display:grid;grid-template-columns:repeat(var(--od32-count),minmax(0,1fr));gap:3px;position:relative;margin:0 0 13px}.od32-arch::before{position:absolute;content:"";left:50%;top:0;bottom:0;border-left:1px dashed #b4c5d0;pointer-events:none;z-index:1}.od32-tooth{min-width:0;background:#fff;border:1px solid #e2e9ee;border-radius:10px;padding:4px 3px 5px;display:flex;align-items:center;flex-direction:column;gap:3px;position:relative;transition:border-color .14s,box-shadow .14s}.od32-tooth.od32-selected{border-color:#8ba7b9;box-shadow:inset 0 0 0 1px #8ba7b9}.od32-tooth.od32-unsaved{border-color:#c69d50;box-shadow:inset 0 0 0 1px #e6c98b}.od32-tooth.od32-planned::after{content:"";position:absolute;right:5px;top:6px;width:6px;height:6px;background:#cf5252;border-radius:50%;pointer-events:none}.od32-tooth-btn{border:0;background:transparent;padding:1px 0 0;display:flex;flex-direction:column;align-items:center;width:100%;cursor:pointer;color:#19364d}.od32-tooth-btn:hover{color:#b39148}.od32-n{font:750 12px system-ui;line-height:1.4}.od32-art{display:block;width:100%;height:84px;display:grid;place-items:center}.od32-svg{max-width:100%;width:53px;height:82px;filter:drop-shadow(0 1.3px 1px #344d5e20);overflow:visible}.od32-faces{display:grid;grid-template-areas:". v ." "left center right" ". inner .";grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,19px);gap:1px;width:100%;max-width:65px;padding:2px;background:#f0f4f7;border:1px solid #d9e3ea;border-radius:8px}.od32-face{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;background:#fff;border:1px solid #b9cad6;border-radius:4px;color:#436277;font:750 10px system-ui;padding:0;cursor:pointer;transition:background .1s,border-color .1s}.od32-face:hover{border-color:#b39148;background:#f9efd9}.od32-face.od32-restored{background:#2563b7;border-color:#1a569f;color:#fff}.od32-face.od32-caries{background:#d97706;border-color:#b45d00;color:#fff}.od32-face:focus-visible,.od32-segment button:focus-visible,.od32-tooth-btn:focus-visible{outline:2px solid #b39148;outline-offset:1px}.od32-state{width:100%;min-height:24px;text-align:center;display:grid;place-items:center}.od32-tooth-state{font:600 9px/1.15 system-ui;color:#728492;overflow-wrap:anywhere;max-width:100%}.od32-tooth-state.od32-dirty{color:#9b691b}.od32-tooth-state.od32-restored-text{color:#245ca2}.od32-tooth-state.od32-caries-text{color:#a65b0a}.od32-key{margin:11px 0!important;line-height:1.6!important}.od32-detail{border:1px solid #dce5ec;border-radius:12px;background:#f9fbfd;padding:15px;margin-top:9px}.od32-detail-head{margin-bottom:10px}.od32-detail-faces{margin:8px 0!important}
+@media(pointer:coarse),(max-width:900px){.od32-diagram{min-width:calc(var(--od32-count) * 103px + 12px)}.od32-faces{max-width:98px;grid-template-rows:repeat(3,29px);gap:2px}.od32-face{font-size:12px}.od32-art{height:94px}.od32-svg{height:91px;width:62px}.od32-tooth-state{font-size:10px}.od32-tooth{padding:6px}.od32-segment button{min-height:42px}.od32{padding:12px}}@media(max-width:480px){.od32-head,.od32-toolbar{gap:9px}.od32-actions{width:100%;justify-content:space-between}.od32-segment button{font-size:12px;padding:8px}.od32-legend{gap:6px 9px}.od32{padding:9px}}@media(prefers-reduced-motion:reduce){.od32 *{transition:none!important}}
+
+</style>
+</head>
 <body>
 <div id="root"><div class="loading">Carregando Instituto Lins Rabello…</div></div>
 
@@ -4302,6 +4311,197 @@ financeSummary=function(ref){let f=originalFinance(ref),rows=(store.inventoryMov
 const setup=setupQuietInterface;setupQuietInterface=function(){setup();document.querySelectorAll('[data-ilr-reverse]').forEach(b=>b.onclick=()=>reverse(b.dataset.ilrReverse));document.querySelectorAll('[data-ilr-retry]').forEach(b=>b.onclick=()=>persist());};
 })();
 
+/* Odontograma clínico 3.2 — diagramas anatômicos originais, faces diretas e gravação revisada. */
+(function(){
+'use strict';
+const previousSetup=setupQuietInterface;
+const E=id=>document.getElementById(id);
+const conditions=['Saudável','Cárie','Restauração','Coroa','Endodontia','Fratura','Ausente/extraído','Implante','Prótese','Mobilidade','Outro'];
+const faceNames={V:'Vestibular',M:'Mesial',D:'Distal',I:'Incisal',O:'Oclusal',P:'Palatina',L:'Lingual'};
+const rowsPermanent=[[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]];
+const rowsPrimary=[[55,54,53,52,51,61,62,63,64,65],[85,84,83,82,81,71,72,73,74,75]];
+const validTooth=t=>/^(?:[1-4][1-8]|[5-8][1-5])$/.test(String(t||''));
+const upper=t=>[1,2,5,6].includes(Number(String(t)[0]));
+const right=t=>[1,4,5,8].includes(Number(String(t)[0]));
+const surfaceCondition=c=>c==='Cárie'||c==='Restauração';
+const faceList=t=>['V','M',Number(String(t)[1])<=3?'I':'O','D',upper(t)?'P':'L'];
+const canonFaces=(t,f)=>faceList(t).filter(v=>String(f||'').toUpperCase().includes(v)).join('');
+const scopeKey=()=>state.role==='staff'&&state.staffUser&&state.staffEmail&&canAccessClinical()?String(state.staffUser)+'|'+currentStaffRole():'';
+let owner='',sessions=new Map();
+function refreshOwner(){const k=scopeKey();if(k!==owner){owner=k;sessions.clear();}return k;}
+function ctx(){const k=refreshOwner();if(!k||!state.recordPatientId||state.recordLoading||state.recordError)return null;const id=String(state.recordPatientId);if(!sessions.has(id))sessions.set(id,{key:k,id:state.recordPatientId,drafts:new Map(),mode:'Restauração',busy:false,message:'',kind:'',scroll:0,detailTooth:''});return sessions.get(id);}
+function isCurrent(c){return !!c&&scopeKey()===c.key&&String(state.recordPatientId)===String(c.id)&&!state.recordLoading&&!state.recordError&&sessions.get(String(c.id))===c;}
+function mapRecord(t){return (state.recordData?.odontograma||[]).find(x=>String(x.dente)===String(t))||null;}
+function decode(t,r){const notes=String(r?.observacoes||''),m=notes.match(/^Faces: ([A-Z]+)(?:\r?\n|$)/i);return {condition:String(r?.condicao||''),faces:canonFaces(t,m?.[1]||''),notes:(m?notes.slice(m[0].length):notes)};}
+function same(a,b){return a.condition===b.condition&&a.faces===b.faces&&a.notes===b.notes;}
+function actual(c,t){return c?.drafts.get(String(t))?.value||decode(t,mapRecord(t));}
+function stage(c,t,val){
+ if(!isCurrent(c)||c.busy||!validTooth(t))return false;t=String(t);
+ const prior=c.drafts.get(t),base=prior?.base||decode(t,mapRecord(t)),value={condition:String(val.condition||''),faces:surfaceCondition(val.condition)?canonFaces(t,val.faces):'',notes:String(val.notes||'')};
+ if(!value.condition||same(value,base)){c.drafts.delete(t);return true;}
+ c.drafts.set(t,{base,value});return true;
+}
+function plansFor(t){return (store.quotes||[]).filter(q=>String(q.patientId)===String(state.recordPatientId)&&!['recusado','cancelado'].includes(q.status)).flatMap(q=>q.items||[]).filter(i=>String(i.tooth)===String(t)&&i.status!=='nao_realizado');}
+function morphology(t){
+ const digit=Number(String(t)[1]),primary=Number(String(t)[0])>=5,molar=primary?digit>=4:digit>=6,canine=digit===3;
+ const premolar=!primary&&digit>=4&&digit<=5;
+ let crown,roots=[],detail='',canals=[];
+ if(molar){
+   crown=primary?'M13 53 Q13 47 23 47 Q30 50 34 47 Q43 45 51 52 C55 58 55 66 53 77 Q52 87 43 88 Q38 86 32 88 Q24 86 20 88 Q11 86 11 75 C9 65 10 57 13 53 Z':'M8 55 C8 49 15 46 21 47 Q27 50 32 47 Q39 45 44 48 C53 46 58 51 58 60 L57 77 Q56 88 47 89 Q41 87 33 89 Q25 87 19 89 Q7 88 7 77 L6 65 Q6 59 8 55 Z';
+   if(upper(t)){roots.push('M22 55 Q22 31 29 11 Q32 7 35 12 Q40 36 42 54 Z');canals.push('M32 51 Q31 29 32 14');}
+   roots.push(primary?'M15 53 C12 40 7 27 7 17 Q8 10 13 15 Q20 28 24 42 L30 55 Z':'M12 55 C12 38 10 22 14 12 Q17 6 21 12 Q24 22 24 36 Q26 47 32 54 Z');
+   roots.push(primary?'M34 55 Q42 38 48 18 Q53 10 56 18 C56 31 53 44 50 54 Z':'M32 54 Q40 39 40 27 Q41 9 47 9 Q52 9 54 18 Q56 38 52 55 Z');
+   canals.push(...(primary?['M22 51 Q14 37 11 17','M45 51 Q50 36 53 17']:['M23 51 Q18 32 18 14','M43 51 Q49 29 48 14']));detail='M13 62 Q21 57 28 61 T43 61 Q49 59 53 63 M19 79 Q26 83 32 80 T47 80';
+ }else if(premolar){
+   crown='M15 55 Q16 49 25 47 Q32 50 39 47 Q48 50 50 57 C54 69 49 83 42 87 Q32 90 22 87 C14 84 10 69 15 55 Z';
+   if(upper(t)&&digit===4){roots=['M18 55 Q12 35 18 13 Q21 6 25 13 Q28 30 30 38 L35 55 Z','M31 55 Q34 36 37 15 Q40 7 44 15 Q49 33 46 55 Z'];canals=['M26 53 L22 17','M39 52 L41 17'];}
+   else{roots=['M20 56 Q17 41 23 19 Q28 4 33 6 Q39 10 42 28 Q46 46 44 56 Z'];canals=['M32 52 Q34 33 33 12'];}
+   detail='M18 61 Q24 57 32 61 Q42 57 47 62 M23 82 Q33 85 43 81';
+ }else if(canine){
+   crown='M18 53 Q20 47 32 47 Q44 47 46 55 L50 71 Q48 78 41 82 L32 89 Q26 84 20 80 Q12 75 15 64 Z';
+   roots=['M22 54 C20 40 25 19 29 7 Q33 1 36 8 Q43 30 43 54 Z'];canals=['M32 51 Q32 28 33 10'];detail='M32 55 Q30 68 32 81 M21 57 Q18 67 22 74';
+ }else{
+   const small=primary||digit===2;
+   crown=small?'M21 54 Q23 48 32 47 Q41 48 44 54 L47 74 Q47 85 41 87 L25 87 Q18 86 18 79 L17 66 Q17 59 21 54 Z':'M16 54 Q19 48 32 47 Q43 48 48 54 L51 76 Q52 86 45 88 L20 88 Q13 87 13 79 L13 65 Q13 59 16 54 Z';
+   roots=[small?'M24 54 Q21 37 26 21 Q29 12 33 12 Q39 15 41 36 L41 54 Z':'M22 54 Q19 39 24 20 Q29 4 34 8 Q40 13 43 35 L43 54 Z'];
+   canals=['M32 51 Q32 33 33 14'];detail='M20 58 Q19 70 22 80 M43 59 Q46 70 43 80 M25 84 Q31 82 39 84';
+ }
+ return {crown,roots,detail,canals};
+}
+function drawing(t,record,items=[]){
+ const n=String(t),g=morphology(n),id='od32-'+n,clinical=record?.condition?{condicao:record.condition,faces:record.faces}:'',marks=clinical?dentalMarks(n,[],clinical):dentalMarks(n,items,'');
+ const implant=marks.find(m=>m.kind==='implant'),lower=!upper(n),paint=marks.filter(m=>m.kind==='face'),outer=marks.some(m=>m.kind==='x'),whole=marks.find(m=>m.kind==='crown'),healthy=marks.find(m=>m.kind==='healthy');
+ const colors={outline:'#526477'};
+ const p=(d,fill,stroke=colors.outline,w=1.15,extras='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extras+'/>';
+ let svg='<svg class="od32-svg" viewBox="0 0 64 94" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="'+id+'-root" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#cbd5de"/><stop offset=".22" stop-color="#fffdf7"/><stop offset=".58" stop-color="#efede5"/><stop offset="1" stop-color="#bfcad3"/></linearGradient><linearGradient id="'+id+'-enamel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".75" stop-color="#e7eef3"/><stop offset="1" stop-color="#c9d6df"/></linearGradient><linearGradient id="'+id+'-metal"><stop stop-color="#64748b"/><stop offset=".45" stop-color="#e2e8f0"/><stop offset=".7" stop-color="#a1aebc"/><stop offset="1" stop-color="#66798b"/></linearGradient><clipPath id="'+id+'-crown"><path d="'+g.crown+'"/></clipPath></defs><g '+(lower?'transform="translate(0 94) scale(1 -1)"':'')+'>';
+ if(implant){
+   const metal='url(#'+id+'-metal)';svg+=p('M27 10 Q32 5 37 10 L44 48 Q44 52 40 54 L24 54 Q20 52 20 48 Z',metal,'#5d7085',1.35);
+   for(let y=14;y<=46;y+=5){const w=6+(y-14)*.15;svg+=p('M'+(32-w)+' '+y+' L'+(32+w)+' '+(y+3),'none','#536477',1.8);}
+   svg+=p('M24 48 H40 V57 H24 Z',metal,'#526477',1.3);
+ }else{
+   for(const root of g.roots)svg+=p(root,'url(#'+id+'-root)','#657687',1.25);
+   for(const d of g.canals)svg+=p(d,'none','#b2bcc5',.85,'opacity=".8"');
+   for(const m of marks.filter(m=>m.kind==='root'))for(const d of g.canals)svg+=p(d,'none',m.color,2.8);
+ }
+ svg+=p(g.crown,whole?whole.color:healthy?'#d6f5e4':'url(#'+id+'-enamel)',healthy?'#27865c':colors.outline,1.4);
+ // A frontal drawing is schematic: the exact selected surface is also shown below in the five-face map.
+ const left=right(n)?'D':'M',rightFace=right(n)?'M':'D',mid=Number(n[1])<=3?'I':'O',inside=upper(n)?'P':'L';
+ const regions={V:'M0 45 H64 L43 64 H21 Z',[left]:'M0 45 L21 64 V76 L0 95 Z',[rightFace]:'M64 45 L43 64 V76 L64 95 Z',[mid]:'M21 64 H43 V76 H21 Z',[inside]:'M0 95 L21 76 H43 L64 95 Z'};
+ for(const m of paint){
+   if(clinical&&surfaceCondition(record.condition))m.color=record.condition==='Cárie'?'#d97706':'#2563b7';
+   const faces=canonFaces(n,m.faces);if(!faces){svg+=p(g.crown,'none',m.color,2.2);continue;}
+   svg+='<g clip-path="url(#'+id+'-crown)">';
+   for(const f of faces)svg+=p(regions[f],m.color,'#fff',.75,'opacity=".9"');
+   svg+='</g>';
+ }
+ if(g.detail&&!whole&&!paint.length)svg+=p(g.detail,'none','#a0b3c1',.9,'opacity=".88"');
+ if(!whole&&!paint.length)svg+=p('M18 55 Q22 51 28 52','none','#fff',2.5,'opacity=".95"');
+ for(const m of marks.filter(m=>m.kind==='fracture'))svg+=p('M13 64 L29 60 L26 73 L47 69','none',m.color,2.5);
+ for(const m of marks.filter(m=>m.kind==='mobile'))svg+=p('M15 92 H49','none',m.color,2.5);
+ if(outer){const m=marks.find(x=>x.kind==='x');svg+=p('M10 10 L54 87 M54 10 L10 87','none',m.color,4);}
+ return svg+'</g></svg>';
+}
+function facePad(t,r,c){
+ const f=faceList(t),left=right(t)?'D':'M',rf=right(t)?'M':'D',areas={V:'v',[left]:'left',[f[2]]:'center',[rf]:'right',[f[4]]:'inner'};
+ let html='<div class="od32-faces" aria-label="Faces do dente '+t+'">';
+ for(const k of f){const on=surfaceCondition(r.condition)&&r.faces.includes(k);html+='<button type="button" data-od32-action="face" data-tooth="'+t+'" data-face="'+k+'" class="od32-face '+(on?(r.condition==='Cárie'?'od32-caries':'od32-restored'):'')+'" style="grid-area:'+areas[k]+'" aria-pressed="'+on+'" aria-label="Dente '+t+' · '+faceNames[k]+'" title="'+faceNames[k]+'" '+(c.busy?'disabled':'')+'>'+k+'</button>';}
+ return html+'</div>';
+}
+function toothStatus(t,r,c,plans){
+ const pending=c.drafts.has(String(t));const active=plans.filter(i=>i.status!=='realizado').length,done=plans.length-active;return '<span class="od32-tooth-state '+(pending?'od32-dirty':r.condition==='Cárie'?'od32-caries-text':r.condition==='Restauração'?'od32-restored-text':'')+'">'+(pending?'● Não salvo':r.condition?esc(r.condition):active?'○ Proposto':done?'✓ Realizado':'Sem registro')+'</span>';
+}
+function tile(t,c){
+ const r=actual(c,t),plans=plansFor(t),pending=c.drafts.has(String(t)),sel=String(state.selectedTooth||'')===String(t),active=plans.some(i=>i.status!=='realizado');
+ return '<article class="od32-tooth '+(sel?'od32-selected ':'')+(pending?'od32-unsaved ':'')+(active?'od32-planned':'')+'" data-od32-tooth="'+t+'"><button type="button" class="od32-tooth-btn" data-od32-action="details" data-tooth="'+t+'" aria-label="Abrir detalhes do dente '+t+'" aria-pressed="'+sel+'"><span class="od32-n">'+t+'</span><span class="od32-art">'+drawing(t,r,plans)+'</span></button>'+facePad(t,r,c)+'<div class="od32-state">'+toothStatus(t,r,c,plans)+'</div></article>';
+}
+function selectedEditor(c){
+ const t=String(state.selectedTooth||'');if(!validTooth(t))return '';
+ const r=actual(c,t),options=conditions.slice();if(r.condition&&!options.includes(r.condition))options.push(r.condition);
+ return '<section class="od32-detail" data-od32-detail="'+t+'"><div class="od32-detail-head"><div><h4>Dente '+t+'</h4><p>Condição e observações</p></div><button type="button" class="btn btn-ghost btn-sm" data-od32-action="clear-detail">Fechar detalhes</button></div><div class="record-grid"><div class="field"><label for="tooth-condition">Condição confirmada</label><select id="tooth-condition"><option value="" '+(!r.condition?'selected':'')+'>Não registrada</option>'+options.map(x=>'<option value="'+escAttr(x)+'" '+(r.condition===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div><div class="field"><label for="tooth-notes">Observações</label><textarea class="record-textarea" rows="2" id="tooth-notes" placeholder="Observações opcionais">'+esc(r.notes)+'</textarea></div></div><input type="hidden" id="clinical-faces" value="'+escAttr(r.faces)+'"><p class="od32-detail-faces">Faces: <strong>'+esc(r.faces||'não especificadas')+'</strong> · use o seletor sob o desenho do dente.</p><div class="row-actions"><button type="button" class="btn btn-primary" data-action="save-tooth" data-id="'+t+'" '+(c.busy?'disabled':'')+'>Salvar dente '+t+'</button></div></section>';
+}
+function chart(c){
+ const child=state.clinicalDentition==='infantil',rows=child?rowsPrimary:rowsPermanent;const num=c.drafts.size;
+ let out='<section class="od32" data-od32-root data-od32-patient="'+escAttr(c.id)+'"><div class="od32-head"><div><h3>Odontograma clínico</h3><p>Marque as faces diretamente abaixo de cada dente.</p></div><div class="od32-segment" role="group" aria-label="Dentição"><button type="button" data-od32-action="dentition" data-dentition="permanente" aria-pressed="'+!child+'">Permanente <small>32</small></button><button type="button" data-od32-action="dentition" data-dentition="infantil" aria-pressed="'+child+'">Decídua <small>20</small></button></div></div><div class="od32-toolbar"><div><span class="od32-label">Marcar como</span><div class="od32-segment od32-modes" role="group" aria-label="Condição das faces"><button type="button" data-od32-action="mode" data-mode="Restauração" aria-pressed="'+(c.mode==='Restauração')+'"><i class="od32-dot restoration"></i>Restauração</button><button type="button" data-od32-action="mode" data-mode="Cárie" aria-pressed="'+(c.mode==='Cárie')+'"><i class="od32-dot caries"></i>Cárie</button></div></div><div class="od32-actions"><button type="button" class="btn btn-ghost btn-sm" data-od32-action="discard" '+(!num||c.busy?'disabled':'')+'>Descartar</button><button type="button" class="btn btn-primary" data-od32-action="save-all" '+(!num||c.busy?'disabled':'')+'>'+(c.busy?'Salvando…':num?'Salvar '+num+' dente(s)':'Salvar alterações')+'</button></div></div><div class="od32-feedback '+escAttr(c.kind)+'" role="status" aria-live="polite">'+esc(c.message||(num?num+' dente(s) com alterações não salvas.':'Nenhuma alteração pendente.'))+'</div><div class="od32-legend"><span><i class="od32-dot restoration"></i>Restauração registrada / realizado</span><span><i class="od32-dot caries"></i>Cárie</span><span><i class="od32-dot proposed"></i>Proposto</span><span><i class="od32-dot healthy"></i>Saudável</span><span><b class="od32-x">×</b>Ausente / exodontia</span><span><b class="od32-mini-implant">≋</b>Implante</span></div><div class="od32-scroll" tabindex="0" aria-label="Odontograma com rolagem horizontal"><div class="od32-diagram" style="--od32-count:'+rows[0].length+'"><div class="od32-orientation"><span>DIREITA DO PACIENTE</span><span>ESQUERDA DO PACIENTE</span></div>';
+ rows.forEach((row,i)=>{out+='<div class="od32-arch-label"><strong>Arcada '+(i?'inferior':'superior')+'</strong><span>'+row.length+' elementos</span></div><div class="od32-arch">'+row.map(t=>tile(String(t),c)).join('')+'</div>';});
+ out+='</div></div><p class="od32-key"><strong>Faces:</strong> V vestibular · M mesial · D distal · O oclusal · I incisal · P palatina · L lingual. O desenho é esquemático; a caixa de faces indica exatamente a seleção.</p>'+selectedEditor(c)+'</section>';return out;
+}
+function rootFor(c){const root=document.querySelector('[data-od32-root]');return root&&String(root.dataset.od32Patient)===String(c.id)?root:null;}
+function feedback(c,message='',kind=''){
+ c.message=message;c.kind=kind;const root=rootFor(c);if(!root||!isCurrent(c))return;
+ const status=root.querySelector('.od32-feedback'),n=c.drafts.size;if(status){status.className='od32-feedback '+kind;status.textContent=message||(n?n+' dente(s) com alterações não salvas.':'Nenhuma alteração pendente.');}
+ const save=root.querySelector('[data-od32-action="save-all"]'),discard=root.querySelector('[data-od32-action="discard"]');if(save){save.disabled=!n||c.busy;save.textContent=c.busy?'Salvando…':n?'Salvar '+n+' dente(s)':'Salvar alterações';}if(discard)discard.disabled=!n||c.busy;
+ root.querySelectorAll('[data-od32-action="face"],[data-action="save-tooth"]').forEach(x=>x.disabled=c.busy);
+}
+function updateTile(c,t){
+ const root=rootFor(c);if(!root||!isCurrent(c))return;const x=root.querySelector('[data-od32-tooth="'+t+'"]');if(!x)return;
+ const r=actual(c,t),plans=plansFor(t);x.classList.toggle('od32-unsaved',c.drafts.has(String(t)));
+ x.querySelector('.od32-art').innerHTML=drawing(t,r,plans);x.querySelector('.od32-state').innerHTML=toothStatus(t,r,c,plans);
+ for(const b of x.querySelectorAll('[data-face]')){const on=surfaceCondition(r.condition)&&r.faces.includes(b.dataset.face);b.setAttribute('aria-pressed',String(on));b.classList.toggle('od32-restored',on&&r.condition==='Restauração');b.classList.toggle('od32-caries',on&&r.condition==='Cárie');b.disabled=c.busy;}
+}
+function setDetail(c,t){if(String(state.selectedTooth)!==String(t)||!rootFor(c))return;const r=actual(c,t),cond=E('tooth-condition'),f=E('clinical-faces'),notes=E('tooth-notes');if(!cond||!f||!notes)return;cond.value=r.condition;f.value=r.faces;notes.value=r.notes;const v=rootFor(c).querySelector('.od32-detail-faces strong');if(v)v.textContent=r.faces||'não especificadas';}
+function detailValue(t){const cond=E('tooth-condition'),f=E('clinical-faces'),notes=E('tooth-notes');if(!cond||!f||!notes)return null;return {condition:cond.value,faces:surfaceCondition(cond.value)?canonFaces(t,f.value):'',notes:notes.value};}
+function syncDetail(c){const t=String(state.selectedTooth||'');if(!validTooth(t)||!isCurrent(c)||c.busy)return;const value=detailValue(t);if(!value)return;if(!value.condition){const saved=decode(t,mapRecord(t));if(saved.condition){setDetail(c,t);feedback(c,'Selecione uma condição válida. O registro existente não foi apagado.','od32-warning');}else if(c.drafts.has(t)){c.drafts.delete(t);updateTile(c,t);feedback(c);setDetail(c,t);}return;}
+ if(stage(c,t,value)){updateTile(c,t);const n=rootFor(c)?.querySelector('.od32-detail-faces strong');if(n)n.textContent=value.faces||'não especificadas';feedback(c);}
+}
+function toggleFace(c,t,k){
+ if(!isCurrent(c)||c.busy||!validTooth(t)||!faceList(t).includes(k))return;
+ const old=actual(c,t),base=decode(t,mapRecord(t));let r={...old};if(String(state.selectedTooth||'')===String(t)&&E('tooth-notes'))r.notes=E('tooth-notes').value;
+ if(r.condition!==c.mode){
+   if(r.condition&&!confirm('Dente '+t+': a ficha armazena uma condição por dente. Alterar de '+r.condition+' para '+c.mode+'? As faces serão selecionadas novamente; suas observações serão preservadas.'))return;
+   r.condition=c.mode;r.faces='';
+ }
+ const had=r.faces.includes(k);r.faces=canonFaces(t,had?r.faces.replace(k,''):r.faces+k);
+ // Toggling the only new surface off cancels an unrecorded tooth rather than making a clinical assertion.
+ if(!r.faces&&had&&!base.condition){c.drafts.delete(String(t));}else stage(c,t,r);
+ updateTile(c,t);setDetail(c,t);feedback(c);
+}
+function encoded(t,r){const f=surfaceCondition(r.condition)?canonFaces(t,r.faces):'';return {condicao:r.condition,observacoes:(f?'Faces: '+f+'\n':'')+String(r.notes||'').replace(/^Faces: [A-Z]+(?:\r?\n|$)/i,'').trim()};}
+async function saveBatch(c,teeth){
+ if(!isCurrent(c)||c.busy)return;
+ const ids=[...new Set(teeth.map(String))].filter(t=>validTooth(t)&&c.drafts.has(t));
+ if(!ids.length){feedback(c,'Nenhuma alteração pendente.','');return;}
+ c.busy=true;feedback(c,'Salvando '+ids.length+' dente(s)…','');let done=0,errors=[];
+ try{
+  const api=await waitForSupabase(5000);if(!api||typeof api.saveTooth!=='function')throw Error('Conexão com o prontuário indisponível.');
+  for(const t of ids){
+   if(!isCurrent(c)){errors.push('A ficha mudou; os demais dentes não foram enviados.');break;}
+   const item=c.drafts.get(t);if(!item)continue;
+   if(!same(item.base,decode(t,mapRecord(t)))){errors.push('Dente '+t+': o registro mudou; descarte a alteração e confira a ficha antes de editar novamente.');continue;}
+   try{
+    const data=encoded(t,item.value),saved=await api.saveTooth(c.id,t,data);
+    if(!saved||String(saved.dente)!==t)throw Error('Resposta não confirmada. Atualize a ficha antes de tentar novamente.');
+    done++;c.drafts.delete(t);
+    if(isCurrent(c)){const list=state.recordData.odontograma||[],i=list.findIndex(x=>String(x.dente)===t);if(i>=0)list[i]=saved;else list.push(saved);state.recordData.odontograma=list;updateTile(c,t);setDetail(c,t);}
+    if(scopeKey()===c.key)auditAction('atualizou odontograma','dente',t,{condicao:data.condicao,faces:item.value.faces});
+   }catch(e){errors.push('Dente '+t+': '+(e.message||'Falha ao salvar'));}
+  }
+ }catch(e){errors.push(e.message||'Falha de conexão.');}
+ finally{c.busy=false;const msg=errors.length?(done?done+' salvo(s). ':'')+errors.join(' ')+(c.drafts.size?' '+c.drafts.size+' alteração(ões) não salva(s).':''):done+' dente(s) salvo(s) no prontuário.';if(isCurrent(c))feedback(c,msg,errors.length?'od32-warning':'od32-success');else{c.message=msg;c.kind=errors.length?'od32-warning':'od32-success';}}
+}
+function bind(){
+ refreshOwner();const c=ctx();if(!c)return;const root=rootFor(c);if(!root||root.dataset.od32Bound==='1')return;root.dataset.od32Bound='1';
+ const scroll=root.querySelector('.od32-scroll');if(scroll){scroll.scrollLeft=c.scroll;scroll.addEventListener('scroll',()=>{if(isCurrent(c))c.scroll=scroll.scrollLeft;});}
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-od32-action]');if(!b||!isCurrent(c)||c.busy)return;const a=b.dataset.od32Action;
+  if(a==='face'){toggleFace(c,b.dataset.tooth,b.dataset.face);return;}
+  if(a==='mode'){c.mode=b.dataset.mode==='Cárie'?'Cárie':'Restauração';for(const x of root.querySelectorAll('[data-od32-action="mode"]'))x.setAttribute('aria-pressed',String(x.dataset.mode===c.mode));return;}
+  if(a==='details'||a==='dentition'||a==='clear-detail'){
+   if(E('ev-description'))scheduleEvolutionDraftSave();
+   if(a==='details'){state.selectedTooth=b.dataset.tooth;}else if(a==='dentition'){state.clinicalDentition=b.dataset.dentition==='infantil'?'infantil':'permanente';state.selectedTooth=null;c.scroll=0;}else state.selectedTooth=null;
+   render();return;
+  }
+  if(a==='discard'){if(c.drafts.size&&confirm('Descartar as alterações não salvas do odontograma deste paciente?')){const ids=[...c.drafts.keys()];c.drafts.clear();ids.forEach(t=>{updateTile(c,t);setDetail(c,t);});feedback(c,'Alterações descartadas. Registros salvos preservados.','');}return;}
+  if(a==='save-all'){syncDetail(c);saveBatch(c,[...c.drafts.keys()]);}
+ });
+ root.addEventListener('input',e=>{if(e.target.id==='tooth-notes')syncDetail(c);});
+ root.addEventListener('change',e=>{if(e.target.id==='tooth-condition'){const t=String(state.selectedTooth||'');if(e.isTrusted&&validTooth(t)&&e.target.value!==actual(c,t).condition&&E('clinical-faces'))E('clinical-faces').value='';syncDetail(c);}});
+}
+renderOdontogram=function(){const c=ctx();if(!c)return '<div class="clinical-alert warning">Odontograma indisponível. Abra a ficha clínica.</div>';return chart(c);};
+setupQuietInterface=function(){previousSetup();bind();};
+saveTooth=function(t){const c=ctx();if(!c||!rootFor(c))return;if(!isCurrent(c)||c.busy||String(state.selectedTooth)!==String(t)||!validTooth(t))return;syncDetail(c);if(!detailValue(t)?.condition){feedback(c,'Selecione a condição do dente antes de salvar.','od32-warning');return;}saveBatch(c,[String(t)]);};
+})();
+
+
 /* LIRA 3.1 — deterministic local assistant. No external AI calls. */
 (function(){
 'use strict';
@@ -4648,7 +4848,7 @@ function prepareTooth(s){
  if(!confirm('Preparar dente '+t+' — '+c+(faces?' · Faces: '+faces:'')+'. Você ainda precisa revisar e salvar no odontograma. Se houver edição não salva, ela poderá ser substituída.'))return;
  if(state.recordTab!=='odontograma'&&!record('odontograma'))return;if(!guarded(s))return;state.selectedTooth=t;state.clinicalDentition=Number(t)>=51?'infantil':'permanente';render();if(!guarded(s))return;
  const nc=el('tooth-condition'),nn=el('tooth-notes'),nf=el('clinical-faces');if(!nc||!nn||['Cárie','Restauração'].includes(c)&&!nf){note('Formulário do dente indisponível. Nenhum registro salvo.','warn');return;}
- const previous=nn.value;nc.value=c;if(nf)nf.value=faces;nc.dispatchEvent(new Event('change',{bubbles:true}));if(details.value.trim())nn.value=[previous,details.value.trim()].filter(Boolean).join('\n');s.done.tooth=true;
+ const previous=nn.value;nc.value=c;if(nf)nf.value=faces;nc.dispatchEvent(new Event('change',{bubbles:true}));if(details.value.trim()){nn.value=[previous,details.value.trim()].filter(Boolean).join('\n');nn.dispatchEvent(new Event('input',{bubbles:true}));}s.done.tooth=true;
  note('Dente preparado. Confira a representação gráfica e clique em Salvar dente na tela original.','ok');btn(content(),'Ver dente preparado',()=>{close();nc.scrollIntoView({block:'center'});},'lira-primary');
  },'lira-primary');btn(content(),'Voltar ao atendimento',()=>workspace(s));
 }
@@ -4722,7 +4922,7 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.1',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.2',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
  panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
 render=function(){oldRender();mount();};
