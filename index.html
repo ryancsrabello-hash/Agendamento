@@ -885,6 +885,8 @@ body.ilr-premium #root{max-width:none!important;width:auto!important;margin:0!im
 #lira-panel h3{margin:10px 0 4px;font:700 19px/1.3 system-ui;color:#142743}#lira-panel p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 8px}#lira-panel .lira-muted{font-size:13px;color:#536275;margin-bottom:12px}#lira-panel .lira-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}#lira-panel .lira-card{display:flex;align-items:center;gap:9px;min-height:77px;margin:0;padding:10px;overflow-wrap:anywhere}#lira-panel .lira-card-icon{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:9px;background:#e9edf3;color:#25415e;font-size:19px}#lira-panel .lira-card strong{display:block;font-size:13px;line-height:1.3}#lira-panel .lira-card small{display:block;font-weight:400;font-size:11px;color:#536275;margin-top:3px;line-height:1.3}
 #lira-panel .lira-primary{background:#142743;color:#f7e1a8;border-color:#b39148;text-align:center;min-height:43px}#lira-panel .lira-primary:hover{background:#25415f}#lira-panel .lira-field{display:block;margin:9px 0;font-weight:600;min-width:0}#lira-panel .lira-field span{display:block;margin-bottom:4px}#lira-panel textarea,#lira-panel select{box-sizing:border-box;width:100%;border:1px solid #cbd2db;border-radius:10px;padding:9px;background:#fff;color:#142743;font:14px/1.45 system-ui}#lira-panel textarea{resize:vertical;min-height:48px}#lira-panel .lira-note{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border:1px solid #dce3ec;background:#fff;border-radius:11px;margin:8px 0}#lira-panel .lira-note.warn{background:#fff5e7;border-color:#e4c491;color:#7c4919}#lira-panel .lira-note.ok{background:#e9f6ef;border-color:#afd4c1;color:#17694f}#lira-panel .lira-small{font-size:12px;color:#49596b}#lira-panel .lira-details{background:white;border:1px solid #dbe1e9;border-radius:10px;padding:9px;margin:7px 0}#lira-panel .lira-details summary{cursor:pointer;font-weight:600}#lira-panel .lira-kpi{padding:12px;border-radius:11px;background:white;border:1px solid #dbe1e9}#lira-panel .lira-kpi small{display:block;color:#536275}#lira-panel .lira-kpi strong{display:block;font-size:16px;margin-top:3px;overflow-wrap:anywhere}
 @media(max-width:480px){#lira-launch{right:12px;bottom:12px}#lira-panel{right:12px;bottom:83px;max-height:76dvh}}@media(max-width:340px){#lira-panel .lira-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#lira-panel *,#lira-launch{transition:none!important}}
+#lira-panel input:not([type=checkbox]){box-sizing:border-box;width:100%;border:1px solid #cbd2db;border-radius:10px;padding:9px;background:#fff;color:#142743;font:14px/1.45 system-ui}#lira-panel .lira-check{display:flex;align-items:flex-start;gap:8px;font:500 13px/1.45 system-ui;margin:9px 0;cursor:pointer}#lira-panel .lira-check input{flex:0 0 auto;width:17px;height:17px;accent-color:#203b59;margin:1px 0 0}#lira-panel .lira-plan{border:1px solid #d8c9a9;border-radius:13px;padding:12px;background:#fff;margin:10px 0}#lira-panel .lira-plan small{color:#536275;display:block}#lira-panel .lira-progress{height:9px;background:#eceef2;border-radius:20px;margin:9px 0;overflow:hidden}#lira-panel .lira-progress>div{height:100%;background:linear-gradient(90deg,#22816e,#47a894);border-radius:20px}#lira-panel .lira-material,#lira-panel .lira-command{border:1px solid #dbe1e9;background:#fff;border-radius:12px;padding:11px;margin:8px 0}#lira-panel .lira-material strong,#lira-panel .lira-material span,#lira-panel .lira-material small,#lira-panel .lira-command strong,#lira-panel .lira-command small{display:block}#lira-panel .lira-warn-text{color:#9b4a14;font-weight:650;margin-top:3px}#lira-panel .lira-command small{color:#536275;margin:3px 0}#lira-panel .lira-tag{display:inline-block;background:#e8eef4;color:#25415f;border-radius:24px;padding:4px 8px;font-size:11px;margin:3px 0}#lira-panel .lira-command .lira-grid{gap:5px}#lira-panel .lira-command button{margin:0;font-size:12px}
+#lira-panel .lira-feature .lira-card{background:linear-gradient(145deg,#213d5d,#142743);color:#f7e1a8;border-color:#bd9852}#lira-panel .lira-feature .lira-card small{color:#d9e2ed}#lira-panel .lira-feature .lira-card-icon{background:#ffffff20;color:#f4d9a3}#lira-panel .lira-feature .lira-card:hover{background:#2b4968}
 </style></head>
 <body>
 <div id="root"><div class="loading">Carregando Instituto Lins Rabello…</div></div>
@@ -4300,7 +4302,7 @@ financeSummary=function(ref){let f=originalFinance(ref),rows=(store.inventoryMov
 const setup=setupQuietInterface;setupQuietInterface=function(){setup();document.querySelectorAll('[data-ilr-reverse]').forEach(b=>b.onclick=()=>reverse(b.dataset.ilrReverse));document.querySelectorAll('[data-ilr-retry]').forEach(b=>b.onclick=()=>persist());};
 })();
 
-/* LIRA 3.0 — deterministic local assistant. No external AI calls. */
+/* LIRA 3.1 — deterministic local assistant. No external AI calls. */
 (function(){
 'use strict';
 const oldRender=render;
@@ -4356,7 +4358,7 @@ function group(){return node('div','',content(),'lira-grid');}
 function field(parent,label,value,opts,rows=2){const wrap=node('label','',parent,'lira-field');node('span',label,wrap);let input=node(opts?'select':'textarea','',wrap);if(opts){for(const [v,l] of opts){let o=node('option',l,input);o.value=v;}}else input.rows=rows;input.value=value||'';return input;}
 function close(){open=false;if(panel)panel.hidden=true;el('lira-launch')?.setAttribute('aria-expanded','false');}
 function show(){open=true;panel.hidden=false;el('lira-launch')?.setAttribute('aria-expanded','true');home();}
-function warnNav(){if(document.querySelector('#rec-queixa,#doc-content,#legal-proc')&&!confirm('Ao trocar de tela, campos não salvos do formulário original podem ser perdidos. Confirme que já salvou ou que deseja continuar.'))return false;return true;}
+function warnNav(){if(document.querySelector('#rec-queixa,#doc-content,#legal-proc,#tooth-notes')&&!confirm('Ao trocar de tela, campos não salvos do formulário original podem ser perdidos. Confirme que já salvou ou que deseja continuar.'))return false;return true;}
 function record(tab){if(!clinical())return false; if(state.recordTab===tab)return true;if(!warnNav())return false;
  if(el('ev-description'))scheduleEvolutionDraftSave();
  state.recordTab=tab;render();return clinical()&&state.recordTab===tab;
@@ -4382,30 +4384,33 @@ function reviewHub(s){if(!guarded(s))return;clear();heading('Sua sessão de aten
  if(s.unknown.length)note('Respostas que precisam de seleção manual: '+s.unknown.join(' • '),'warn');
  let grid=group();card(grid,'✎','Evolução',s.done.ev?'Transferido anteriormente':'Revisar relato e conduta',()=>editEvolution(s));card(grid,'♡','Anamnese',s.done.an?'Transferido anteriormente':'Revisar respostas do paciente',()=>editAnam(s));card(grid,'▤','Documentos',s.done.doc?'Transferido anteriormente':'Preparar documento clínico',()=>editDoc(s));card(grid,'⊕','Odontograma','Abrir registro original',()=>{if(record('odontograma'))close();});
  card(grid,'▧','Contratos e termos',s.done.contract?'Preparado anteriormente':'Preparar modelo',()=>contracts(s));card(grid,'▦','Materiais','Conferir padrão de estoque',()=>stock(s));card(grid,'◷','Retorno','Consultar agenda / retornos',()=>nav('retornos'));
- btn(content(),'Editar relato',capture);btn(content(),'Menu inicial',home);
+ btn(content(),'Atendimento integrado',()=>workspace(s),'lira-primary');btn(content(),'Editar relato',capture);btn(content(),'Menu inicial',home);
 }
 function editable(s,defs,parent,defaults={}){return defs.map(([id,label])=>{const x=field(parent,label,s.fields[id]??defaults[id]??'',questions.some(q=>q[0]===id)?answerOpts:null,id==='ev-description'?6:2);x.oninput=()=>{s.fields[id]=x.value;};x.onchange=x.oninput;return [id,x];});}
-function transfer(s,tab,edits,kind){
- if(!guarded(s))return;
+function transfer(s,tab,edits,kind,flowConfig=null){
+ if(!guarded(s)||!validateFlowConfig(s,flowConfig))return;
  // Navigate first; only write when the correct native form is available and patient identity remains unchanged.
  if(!record(tab)||!guarded(s)){note('Formulário ainda indisponível. Tente novamente após carregar a ficha.','warn');return;}
  const values=edits.map(([id,x])=>[id,x.value.trim()]).filter(x=>x[1]!=='');
  if(!values.length){note('Nenhum campo preenchido para transferir.','warn');return;}
  if(values.some(([id])=>!el(id))){note('O formulário original não está completo. Nenhum campo foi alterado.','warn');return;}
+ if(kind==='ev'&&!transferFlowControls(s,flowConfig))return;
+ if(kind==='ev'&&!flowConfig&&el('ilr-linked-item')?.value&&!confirm('A evolução original já está vinculada a um item do plano. Manter esse vínculo e transferir os textos?'))return;
  const conflicts=values.filter(([id,v])=>el(id).value&&el(id).value!==v);
  if(conflicts.length&&!confirm('Os campos '+conflicts.map(x=>x[0].replace(/^(ev|rec)-/,'')).join(', ')+' já têm conteúdo. Substituir somente esses campos pelos textos revisados?'))return;
  for(const [id,v] of values)el(id).value=v;
- if(kind==='ev'){if(el('ev-reviewed'))el('ev-reviewed').checked=false;scheduleEvolutionDraftSave();auditAction('lira_rascunho_aplicado','paciente',state.recordPatientId,{version:'3.0',fields:values.map(x=>x[0])});}
- s.done[kind]=true;note(kind==='ev'?'Rascunho de evolução transferido. Revise e finalize no ERP.':'Campos transferidos. Confira e salve na tela original.','ok');
+ if(kind==='ev'){applyFlowControls(flowConfig);if(flowConfig)rememberFlowLink(s,flowConfig);else if(s.nativeLink)rememberFlowLink(s,{key:el('ilr-linked-item')?.value||'',mode:el('ilr-linked-status')?.value||'pending'});if(el('ev-reviewed'))el('ev-reviewed').checked=false;scheduleEvolutionDraftSave();auditAction('lira_rascunho_aplicado','paciente',state.recordPatientId,{version:'3.1',fields:values.map(x=>x[0])});}
+ s.done[kind]=true;note(kind==='ev'?'Rascunho de evolução transferido. Revise e finalize no ERP.'+(flowConfig?.key?' Confira o vínculo e a situação no formulário original antes de finalizar.':''):'Campos transferidos. Confira e salve na tela original.','ok');
  btn(content(),'Ver formulário original',()=>{close();el(values[0][0])?.scrollIntoView({block:'center'});},'lira-primary');
 }
-function editEvolution(s=getSession()){if(!guarded(s))return;clear();heading('Evolução clínica','Sem diagnóstico ou conduta inventados. Campos vazios não substituem dados existentes.');const edits=editable(s,ev,content());
- const ap=typeof recordAppointmentFor==='function'?recordAppointmentFor(patientById(state.recordPatientId)):null;
+function editEvolution(s=getSession(),integrated=false){if(!guarded(s))return;clear();heading('Evolução clínica','Sem diagnóstico ou conduta inventados. Campos vazios não substituem dados existentes.');const edits=editable(s,ev,content());
+ const ap=integrated?selectedAppointment(s):chooseDefaultAppointment(state.recordPatientId);
  if(ap){const proc=PROCEDURES.find(x=>x.id===ap.procedureId);if(proc)btn(content(),'Usar procedimento agendado: '+proc.name,()=>{if(!guarded(s))return;const x=edits[0][1];if(x.value&&!confirm('Substituir o procedimento no rascunho LIRA?'))return;x.value=proc.name;s.fields['ev-procedure']=x.value;});}
 
  const text=norm(s.raw),matches=[['restauracao','Restauração'],['exodontia|extracao','Exodontia'],['implante','Implante'],['endodontia|canal','Endodontia'],['profilaxia|limpeza','Profilaxia'],['protese','Prótese'],['clareamento','Clareamento'],['faceta|lente','Faceta / lente']].filter(([re])=>new RegExp('\\b(?:'+re+')s?\\b').test(text));
  if(matches.length){const box=node('div','',content(),'lira-details');node('p','Procedimentos mencionados. Selecione apenas se corresponder ao registro.',box,'lira-small');const g=node('div','',box,'lira-grid');for(const [,name] of matches)btn(g,'+ '+name,()=>{const x=edits[0][1];x.value=x.value?x.value+'; '+name:name;s.fields['ev-procedure']=x.value;});}
- btn(content(),'Transferir para evolução',()=>transfer(s,'evolucoes',edits,'ev'),'lira-primary');btn(content(),'Voltar à sessão',()=>reviewHub(s));}
+ const cfg=integrated?flowControls(s):()=>null;
+ btn(content(),'Transferir para evolução',()=>transfer(s,'evolucoes',edits,'ev',cfg()),'lira-primary');btn(content(),integrated?'Voltar ao atendimento':'Voltar à sessão',()=>integrated?workspace(s):reviewHub(s));}
 function editAnam(s=getSession()){if(!guarded(s))return;clear();heading('Anamnese guiada','Preencha apenas o que o paciente informou. Respostas em branco não alteram a ficha.');
  const edits=editable(s,an,content());const qbox=node('div','',content(),'lira-grid');edits.push(...editable(s,questions,qbox));
  btn(content(),'Transferir para anamnese',()=>transfer(s,'formularios',edits,'an'),'lira-primary');btn(content(),'Voltar à sessão',()=>reviewHub(s));}
@@ -4419,7 +4424,7 @@ function editDoc(s=getSession()){if(!guarded(s))return;clear();heading('Document
  el('doc-type').value=type.value;updateDocumentTemplate();if(title.value.trim())el('doc-title').value=title.value.trim();if(body.value.trim())el('doc-content').value=body.value.trim();el('doc-reviewed').checked=false;s.done.doc=true;note('Documento preparado. Confira identificação, texto e assinatura na tela original.','ok');btn(content(),'Ver documento',()=>{close();el('doc-type')?.scrollIntoView({block:'center'});},'lira-primary');
  },'lira-primary');btn(content(),'Voltar à sessão',()=>reviewHub(s));}
 function contracts(s=getSession()){if(!guarded(s))return;clear();heading('Contratos e consentimentos','Prepare o modelo original do ERP com os dados do paciente. Revise os riscos, condições e informações específicas antes de enviar.');
- const ap=typeof recordAppointmentFor==='function'?recordAppointmentFor(patientById(state.recordPatientId)):null;
+ const ap=selectedAppointment(s)||chooseDefaultAppointment(state.recordPatientId);
  const keys=Object.keys(PROCEDURE_TERMS);
  const existing=(store.quotes||[]).filter(q=>q.patientId===state.recordPatientId);
  const kind=field(content(),'Tipo','documentacao',[['contrato','Contrato geral'],['documentacao','Consentimento por procedimento']]);
@@ -4438,12 +4443,273 @@ function stock(s){if(!staff()||!allowedStaffTabs().includes('estoque'))return;cl
  btn(content(),'Abrir estoque',()=>nav('estoque'),'lira-primary');if(s)btn(content(),'Voltar à sessão',()=>reviewHub(s));}
 function finance(){if(!staff()||!allowedStaffTabs().includes('financeiro'))return;clear();heading('Resumo financeiro','Mês atual • valores do ERP • tributos estimados conforme configuração existente.');const f=financeSummary(todayISO().slice(0,7));const g=group();for(const [l,v] of [['Recebido',f.received],['A receber',f.pending],['Despesas',f.expenses],['Tributos estimados',f.taxes],['Resultado estimado',f.result]]){const cell=node('div','',g,'lira-kpi');node('small',l,cell);node('strong',fmtMoney(v),cell);}btn(content(),'Abrir financeiro',()=>nav('financeiro'),'lira-primary');}
 function booking(){if(state.role!=='patient')return;clear();heading('Vamos agendar?','Selecione o motivo da sua visita e o profissional. O calendário oficial mostrará os horários realmente disponíveis.');const p=field(content(),'Procedimento','',[['','Selecione'],...PROCEDURES.map(x=>[x.id,x.name])]);const prof=field(content(),'Profissional','any',[['any','Sem preferência'],...PROFESSIONALS.map(x=>[x.id,x.name])]);btn(content(),'Consultar horários',()=>{if(state.role!=='patient'||!p.value){note('Selecione um procedimento.','warn');return;}const b=state.booking;if(b.step!==1||b.done||b.procedureId){if(!confirm('Iniciar uma nova busca de horários? Isso redefine a seleção anterior, sem cancelar consultas já marcadas.'))return;}state.publicPage='home';state.booking={step:3,procedureId:p.value,professionalId:prof.value,date:null,time:null,name:'',phone:'',preReason:'',done:false,error:null};state.bookingMonth=todayISO().slice(0,7);render();close();el('agendamento')?.scrollIntoView({block:'start'});},'lira-primary');btn(content(),'Voltar',home);}
+/* LIRA 3.1: clinical workbench, personal reusable templates and reception commands. */
+const PROTOCOLS=[
+ ['avaliacao','Avaliação inicial',['Queixa e histórico coletados','Exame clínico registrado','Achados e plano discutidos']],
+ ['limpeza','Profilaxia / periodontal',['Regiões tratadas registradas','Procedimentos realizados descritos','Orientação de higiene registrada']],
+ ['restauracao','Restauração',['Elemento e faces confirmados','Material restaurador registrado','Etapa restauradora descrita','Ajustes realizados registrados']],
+ ['exodontia','Exodontia',['Elemento e técnica registrados','Anestesia e materiais registrados','Hemostasia / sutura registradas, se realizadas','Orientações individualizadas registradas']],
+ ['implante','Implante',['Região e componente registrados','Etapa cirúrgica descrita','Dimensões / torque / ISQ, se medidos, registrados','Materiais e intercorrências registrados']],
+ ['canal','Endodontia',['Elemento e etapa endodôntica registrados','Procedimentos executados descritos','Materiais utilizados registrados','Próxima etapa registrada']],
+ ['protese','Prótese',['Tipo e região registrados','Etapa protética descrita','Trabalho laboratorial / ajustes registrados']],
+ ['urgencia','Urgência',['Queixa e achados registrados','Procedimento executado descrito','Conduta e acompanhamento registrados']],
+ ['retorno','Retorno / revisão',['Motivo do retorno registrado','Achados da revisão descritos','Conduta e próximos passos registrados']]
+].map(([proc,title,steps])=>({id:'base-'+proc,proc,title,steps,custom:false}));
+const staffKey=()=>staff()?String(state.staffUser)+'|'+currentStaffRole():'';
+const canTemplates=()=>staff()&&canAccessClinical();
+const templateKey=prof=>'ilr-lira31-protocols:'+encodeURIComponent(String(state.staffUser))+':'+prof;
+const allowedProf=id=>PROFESSIONALS.some(p=>p.id===id);
+const procName=id=>PROCEDURES.find(p=>p.id===id)?.name||id||'Procedimento não informado';
+const profName=id=>PROFESSIONALS.find(p=>p.id===id)?.name||'Profissional não informado';
+const knownProc=id=>PROCEDURES.some(p=>p.id===id);
+const normalizeDigits=x=>String(x||'').replace(/\D/g,'');
+const sameId=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
+const toothValid=t=>/^(?:[1-4][1-8]|[5-8][1-5])$/.test(String(t||''));
+const toothValues=[...Array.from({length:4},(_,i)=>Array.from({length:8},(_,j)=>String((i+1)*10+j+1))).flat(),...Array.from({length:4},(_,i)=>Array.from({length:5},(_,j)=>String((i+5)*10+j+1))).flat()];
+const activeQuote=q=>q&&['aceito','parcial','concluido'].includes(q.status);
+function input(parent,label,value,type='text'){const wrap=node('label','',parent,'lira-field');node('span',label,wrap);const x=node('input','',wrap);x.type=type;x.value=value||'';return x;}
+function checkbox(parent,label,checked=false){const wrap=node('label','',parent,'lira-check');const x=node('input','',wrap);x.type='checkbox';x.checked=checked;node('span',label,wrap);return x;}
+function liveAppointment(id){return (store.appointments||[]).find(a=>sameId(a.id,id))||null;}
+function appointmentMatches(a,pid){
+ if(!a||!pid)return false;
+ if(a.patientId)return sameId(a.patientId,pid);
+ // Legacy appointments without a patient ID: allow only one unambiguous matching stored patient.
+ const d=normalizeDigits(a.phone);if(!d)return false;
+ const m=(store.patients||[]).filter(p=>[p.phone,p.sourcePhone,...(Array.isArray(p.previousPhones)?p.previousPhones:[])].some(x=>normalizeDigits(x)===d));
+ return m.length===1&&sameId(m[0].id,pid);
+}
+function appointmentsFor(pid){return (store.appointments||[]).filter(a=>appointmentMatches(a,pid)&&!['cancelado','falta'].includes(a.status)).sort((a,b)=>(String(a.date)+String(a.time)).localeCompare(String(b.date)+String(b.time)));}
+function chooseDefaultAppointment(pid){
+ const rows=appointmentsFor(pid);const linked=rows.find(a=>sameId(a.id,state.recordAppointmentId));
+ if(linked)return linked;
+ const active=rows.filter(a=>a.date===todayISO()&&a.status==='atendimento');if(active.length===1)return active[0];
+ const today=rows.filter(a=>a.date===todayISO()&&['pendente','confirmado','chegou'].includes(a.status));if(today.length===1)return today[0];
+ return null;
+}
+function planRows(pid){return (store.quotes||[]).filter(q=>sameId(q.patientId,pid)&&activeQuote(q)).flatMap(q=>(q.items||[]).map(item=>({quote:q,item}))).filter(x=>['aceito','realizado','nao_realizado'].includes(x.item.status));}
+const linkValue=x=>JSON.stringify([x.quote.id,x.item.id]);
+function livePlan(key,pid){return planRows(pid).find(x=>linkValue(x)===key&&x.item.status==='aceito')||null;}
+function flowState(s){
+ if(!s.flow){const a=chooseDefaultAppointment(state.recordPatientId);s.flow={appointmentId:a?String(a.id):'',planKey:'',professionalId:a?.professionalId||''};
+  if(a?.quoteId&&a?.quoteItemId){const x=planRows(state.recordPatientId).find(x=>x.item.status==='aceito'&&sameId(x.quote.id,a.quoteId)&&sameId(x.item.id,a.quoteItemId));if(x)s.flow.planKey=linkValue(x);}
+ }
+ return s.flow;
+}
+function selectedAppointment(s){const a=liveAppointment(s.flow?.appointmentId);return a&&appointmentMatches(a,state.recordPatientId)&&!['cancelado','falta'].includes(a.status)?a:null;}
+function selectedPlan(s){return livePlan(s.flow?.planKey,state.recordPatientId);}
+function planTitle(x){return String(x.item.description||'Procedimento')+(toothValid(x.item.tooth)?' · dente '+x.item.tooth:'');}
+function contextLine(a){return (a.date||'')+' · '+(a.time||'')+' · '+procName(a.procedureId)+' · '+profName(a.professionalId);}
+function procedureOf(s){const x=selectedPlan(s),a=selectedAppointment(s);if(x&&knownProc(x.item.procedureId))return x.item.procedureId;if(x&&knownProc(x.item.catalogId))return x.item.catalogId;return a&&knownProc(a.procedureId)?a.procedureId:'';}
+function templateList(prof){
+ if(!canTemplates()||!allowedProf(prof))return [];
+ try{const arr=JSON.parse(localStorage.getItem(templateKey(prof))||'[]');if(!Array.isArray(arr))return [];
+  return arr.filter(t=>t&&typeof t.id==='string'&&t.id.startsWith('custom-')&&typeof t.title==='string'&&t.title.length<=100&&knownProc(t.proc)&&Array.isArray(t.steps)&&t.steps.length&&t.steps.length<=15&&t.steps.every(v=>typeof v==='string'&&v.length<=150)).map(t=>({...t,custom:true})).slice(0,25);
+ }catch(e){return [];}
+}
+function writeTemplates(prof,rows){if(!canTemplates()||!allowedProf(prof))return false;try{localStorage.setItem(templateKey(prof),JSON.stringify(rows));return true;}catch(e){note('Não foi possível guardar o modelo neste navegador. Confira as permissões de armazenamento.','warn');return false;}}
+function modelsFor(prof){const priorities=prof==='ryan'?['implante','exodontia','protese']:prof==='amanda'?['canal','restauracao']:[];return [...templateList(prof),...PROTOCOLS].sort((a,b)=>Number(b.custom)-Number(a.custom)||Number(priorities.includes(b.proc))-Number(priorities.includes(a.proc)));}
+function protocolPage(s=null,prof=''){
+ if(!canTemplates())return;if(s&&!guarded(s))return;
+ const owner=staffKey();clear();heading('Protocolos e modelos rápidos','Modelos de registro personalizáveis por dentista. Nenhum item é marcado como realizado automaticamente.');
+ const f=s?flowState(s):null;
+ prof=allowedProf(prof)?prof:allowedProf(f?.professionalId)?f.professionalId:'';
+ const who=field(content(),'Biblioteca do profissional',prof,[['','Selecione o doutor'],...PROFESSIONALS.map(p=>[p.id,p.name])]);
+ who.onchange=()=>{if(staffKey()!==owner||!canTemplates())return;if(s)f.professionalId=who.value;protocolPage(s,who.value);};
+ if(!who.value){note('Selecione Ryan ou Amanda para acessar os modelos.');btn(content(),'Voltar',s?()=>workspace(s):home);return;}
+ const selectedProf=who.value,models=modelsFor(selectedProf),pref=s?procedureOf(s):'';
+ if(pref){const match=models.find(t=>t.proc===pref);if(match)btn(content(),'Modelo sugerido: '+match.title,()=>quickModel(s,selectedProf,match.id),'lira-primary');}
+ const grid=group();for(const t of models){card(grid,t.custom?'★':'✎',t.title,t.custom?'Meu modelo · '+procName(t.proc):'Modelo base',()=>{if(staffKey()!==owner||!canTemplates())return;if(s)quickModel(s,selectedProf,t.id);else if(t.custom)protocolEditor(null,selectedProf,t);else protocolEditor(null,selectedProf,{...t,id:'',custom:false});});}
+ btn(content(),'+ Criar modelo personalizado',()=>protocolEditor(s,selectedProf,null),'lira-primary');
+ if(s&&templateList(selectedProf).length)btn(content(),'Gerenciar meus modelos',()=>protocolManage(s,selectedProf));
+ node('p','Modelos personalizados ficam neste navegador e nesta conta de equipe. Não inclua informações de pacientes nos modelos reutilizáveis.',content(),'lira-muted');
+ btn(content(),'Voltar',s?()=>workspace(s):home);
+}
+function protocolManage(s,prof){
+ if(!canTemplates()||!allowedProf(prof)||s&&!guarded(s))return;const owner=staffKey();clear();heading('Meus modelos · '+profName(prof),'Edite apenas os modelos genéricos, sem dados identificáveis de pacientes.');
+ const all=templateList(prof);if(!all.length)note('Nenhum modelo personalizado salvo.');
+ for(const t of all){const row=node('div','',content(),'lira-note');node('strong',t.title,row);btn(row,'Editar',()=>{if(staffKey()===owner)protocolEditor(s,prof,t);});btn(row,'Excluir modelo',()=>{if(staffKey()!==owner||!canTemplates()||!confirm('Excluir somente este modelo reutilizável?'))return;if(writeTemplates(prof,templateList(prof).filter(x=>x.id!==t.id)))protocolManage(s,prof);});}
+ btn(content(),'+ Criar modelo',()=>protocolEditor(s,prof,null),'lira-primary');btn(content(),'Voltar',()=>protocolPage(s,prof));
+}
+function protocolEditor(s,prof,t){
+ if(!canTemplates()||!allowedProf(prof)||s&&!guarded(s))return;const owner=staffKey(),editing=!!(t?.custom&&t.id);clear();
+ heading(editing?'Editar modelo':'Criar modelo','Biblioteca: '+profName(prof)+'. Use somente títulos e itens genéricos; não inclua dados de pacientes.');
+ const title=input(content(),'Nome do modelo',t?.title||'');title.maxLength=100;
+ const proc=field(content(),'Procedimento',t?.proc||'',[['','Selecione'],...PROCEDURES.map(x=>[x.id,x.name])]);
+ const steps=field(content(),'Itens de conferência — um por linha',(t?.steps||[]).join('\n'),null,6);steps.maxLength=2400;
+ btn(content(),'Salvar modelo neste navegador',()=>{if(staffKey()!==owner||!canTemplates()||s&&!guarded(s))return;const name=title.value.trim(),items=steps.value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(!name||name.length>100||!knownProc(proc.value)||!items.length||items.length>15||items.some(x=>x.length>150)){note('Preencha nome, procedimento e até 15 itens de até 150 caracteres.','warn');return;}if(!confirm('Confirma que este modelo contém apenas informações genéricas reutilizáveis, sem dados de pacientes?'))return;
+ const existing=templateList(prof),id=editing?t.id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+ if(!editing&&existing.length>=25){note('Limite de 25 modelos por profissional nesta conta. Exclua um modelo antes de adicionar outro.','warn');return;}
+ const updated=existing.filter(x=>x.id!==id).concat([{id,title:name,proc:proc.value,steps:items,custom:true}]);if(writeTemplates(prof,updated))protocolPage(s,prof);
+ },'lira-primary');
+ if(editing)btn(content(),'Excluir modelo',()=>{if(staffKey()!==owner||!canTemplates()||!confirm('Excluir somente este modelo?'))return;if(writeTemplates(prof,templateList(prof).filter(x=>x.id!==t.id)))protocolPage(s,prof);});
+ btn(content(),'Cancelar',()=>protocolPage(s,prof));
+}
+function quickModel(s,prof,id){
+ if(!s||!guarded(s)||!allowedProf(prof))return;const t=modelsFor(prof).find(x=>x.id===id);if(!t){note('O modelo não está disponível.','warn');return;}
+ const f=flowState(s);f.professionalId=prof;clear();heading(t.title,profName(prof)+' · Marque apenas os itens efetivamente conferidos durante o atendimento.');
+ const ap=selectedAppointment(s),plan=selectedPlan(s);
+ if(ap)note('Consulta selecionada: '+contextLine(ap));if(plan)note('Item do plano: '+planTitle(plan));if(procedureOf(s)&&procedureOf(s)!==t.proc)note('O modelo selecionado é diferente do procedimento de referência. Confira antes de usar.','warn');
+ const suggested=plan?planTitle(plan):procName(t.proc),title=input(content(),'Procedimento do registro',suggested);
+ const box=node('div','',content(),'lira-details');const checks=t.steps.map(step=>[step,checkbox(box,step)]);
+ const description=field(content(),'Descrição factual / achados','',null,5),conduct=field(content(),'Conduta e orientações confirmadas','',null,3),obs=field(content(),'Observações específicas','',null,2);
+ btn(content(),'Montar rascunho de evolução',()=>{if(!guarded(s))return;const checked=checks.filter(x=>x[1].checked).map(x=>x[0]);if(!description.value.trim()&&!checked.length){note('Registre algum fato observado ou marque itens conferidos.','warn');return;}if(!title.value.trim()){note('Informe o procedimento.','warn');return;}
+ const text=[description.value.trim(),checked.length?'Itens de registro conferidos pelo profissional: '+checked.join('; ')+'.':''].filter(Boolean).join('\n');
+ if(s.fields['ev-description']&&!confirm('Substituir apenas a sugestão de evolução da LIRA pelo novo rascunho? O prontuário salvo permanece intacto.'))return;
+ s.fields['ev-procedure']=title.value.trim();s.fields['ev-description']=text;s.fields['ev-conduct']=conduct.value.trim();s.fields['ev-notes']=obs.value.trim();s.done.ev=false;editEvolution(s,true);
+ },'lira-primary');btn(content(),'Voltar aos modelos',()=>protocolPage(s,prof));
+}
+function workspace(s=getSession()){
+ if(!guarded(s))return;const f=flowState(s);clear();heading('Atendimento integrado','Escolha a consulta e, se houver, um item contratado. Revise cada etapa no ERP.');
+ const rows=appointmentsFor(state.recordPatientId),active=rows.filter(a=>a.date>=todayISO()).slice(0,30),past=rows.filter(a=>a.date<todayISO()).slice(-15).reverse();
+ const shown=[...active,...past];const chosen=selectedAppointment(s);if(chosen&&!shown.some(a=>sameId(a.id,chosen.id)))shown.push(chosen);
+ const apPick=field(content(),'Consulta vinculada',chosen?String(chosen.id):'',[['','Sem consulta selecionada'],...shown.map(a=>[String(a.id),contextLine(a)+' · '+(STATUS_LABEL[a.status]||a.status||'')])]);
+ apPick.onchange=()=>{if(!guarded(s))return;f.appointmentId=apPick.value;const a=selectedAppointment(s);f.professionalId=a?.professionalId||f.professionalId;f.planKey='';if(a?.quoteId&&a?.quoteItemId){const x=planRows(state.recordPatientId).find(x=>x.item.status==='aceito'&&sameId(x.quote.id,a.quoteId)&&sameId(x.item.id,a.quoteItemId));if(x)f.planKey=linkValue(x);}workspace(s);};
+ const items=planRows(state.recordPatientId),pending=items.filter(x=>x.item.status==='aceito'),done=items.filter(x=>x.item.status==='realizado'),total=pending.length+done.length;
+ const bar=node('div','',content(),'lira-plan');node('strong',done.length+' de '+total+' procedimentos concluídos',bar);const track=node('div','',bar,'lira-progress');const fill=node('div','',track);fill.style.width=(total?Math.round(done.length/total*100):0)+'%';node('small',pending.length+' pendente(s) · '+items.filter(x=>x.item.status==='nao_realizado').length+' fora do plano',bar);
+ const planPick=field(content(),'Item pendente do orçamento',selectedPlan(s)?f.planKey:'',[['','Sem vínculo com o plano'],...pending.map(x=>[linkValue(x),planTitle(x)+' · '+(x.quote.date||'')])]);
+ planPick.onchange=()=>{if(!guarded(s))return;f.planKey=planPick.value;workspace(s);};
+ const a=selectedAppointment(s),x=selectedPlan(s);if(a)note('Agenda: '+contextLine(a)+(a.stockPostedAt?' · Estoque já processado':''));if(x)note('Plano selecionado: '+planTitle(x)+(x.item.procedureId&&a&&x.item.procedureId!==a.procedureId?' · Procedimento diferente da consulta: confira.':''));
+ const g=group();card(g,'✎','Modelo rápido','Selecionar protocolo',()=>protocolPage(s,f.professionalId));card(g,'✦','Evolução vinculada','Preparar rascunho',()=>prefillFlow(s));card(g,'⊕','Odontograma','Preparar dente / faces',()=>prepareTooth(s));card(g,'▦','Consumo da consulta','Conferir saldo e finalização',()=>stockFlow(s));card(g,'◷','Próxima etapa','Retorno ou apoio da equipe',()=>nextFlow(s));card(g,'▤','Relato integrado','Anamnese e documentos',capture);
+ btn(content(),'Voltar ao menu',home);
+}
+function prefillFlow(s){
+ if(!guarded(s))return;const a=selectedAppointment(s),x=selectedPlan(s);
+ const title=x?planTitle(x):a?procName(a.procedureId):'';
+ if(title&&(!s.fields['ev-procedure']||confirm('Usar o título selecionado no rascunho LIRA? Isso não registra a realização.')))s.fields['ev-procedure']=title;
+ editEvolution(s,true);
+}
+function flowControls(s){
+ const a=selectedAppointment(s),x=selectedPlan(s);const opts=node('div','',content(),'lira-note');
+ let attach,mode,useDate;
+ if(x){node('strong',planTitle(x),opts);attach=checkbox(opts,'Vincular este item à evolução',true);mode=field(opts,'Situação após salvar a evolução','pending',[['pending','Sessão / manter pendente'],['done','Conclusão integral — confirmar no ERP']]);}
+ else node('p','Nenhum item pendente selecionado. A evolução permanecerá sem vínculo.',opts,'lira-small');
+ if(a&&a.date<=todayISO()){useDate=checkbox(opts,'Usar a data agendada ('+a.date+') somente se for a data real do atendimento',false);}
+ return ()=>({key:attach?.checked?linkValue(x):'',mode:mode?.value||'pending',appointmentId:useDate?.checked?String(a.id):''});
+}
+function validateFlowConfig(s,config){
+ if(!config)return true;
+ if(config.key&&!livePlan(config.key,state.recordPatientId)){note('O item do plano não está mais pendente. Atualize a seleção.','warn');return false;}
+ if(config.appointmentId){const a=liveAppointment(config.appointmentId);if(!a||!appointmentMatches(a,state.recordPatientId)||a.date>todayISO()||['cancelado','falta'].includes(a.status)){note('A consulta selecionada não está disponível.','warn');return false;}}
+ return true;
+}
+function transferFlowControls(s,config){
+ if(!config)return true; // Do not change the original 3.0 workflow.
+ if(!validateFlowConfig(s,config))return false;
+ const link=el('ilr-linked-item'),mode=el('ilr-linked-status'),date=el('ev-date');
+ if(link?.value&&link.value!==config.key&&!confirm('Substituir o vínculo do procedimento atualmente selecionado no formulário original?'))return false;
+ if(config.key&&(!link||!mode||![...link.options].some(o=>o.value===config.key))){note('O vínculo original ainda não está disponível. Nenhum texto foi transferido.','warn');return false;}
+ if(config.appointmentId&&!date){note('O campo de data está indisponível.','warn');return false;}
+ return true;
+}
+function applyFlowControls(config){
+ if(!config)return;
+ const link=el('ilr-linked-item'),mode=el('ilr-linked-status');
+ if(config.appointmentId){const a=liveAppointment(config.appointmentId);if(a&&el('ev-date'))el('ev-date').value=a.date;}
+ if(link&&mode){link.value=config.key||'';mode.disabled=!config.key;mode.value=config.key&&config.mode==='done'?'done':'pending';}
+}
+function draftFingerprint(){
+ return JSON.stringify(['ev-date','ev-procedure','ev-description','ev-conduct','ev-notes'].map(id=>el(id)?.value||''));
+}
+function rememberFlowLink(s,config){
+ if(!config.key){s.nativeLink=null;return;}
+ s.nativeLink={key:config.key,mode:config.mode==='done'?'done':'pending',fingerprint:draftFingerprint()};syncFlowLink(s);
+}
+function syncFlowLink(s){
+ if(!s?.nativeLink||!valid(s.key)||!el('ev-description'))return;
+ const link=el('ilr-linked-item'),mode=el('ilr-linked-status'),saved=s.nativeLink;
+ if(!link||!mode||!livePlan(saved.key,state.recordPatientId)||saved.fingerprint!==draftFingerprint()||![...link.options].some(o=>o.value===saved.key)){s.nativeLink=null;return;}
+ // Restore only the explicitly selected link for the same unchanged draft and patient.
+ if(link.value&&link.value!==saved.key){s.nativeLink=null;return;}
+ link.value=saved.key;mode.disabled=false;mode.value=saved.mode;
+ if(link.dataset.lira31Bound==='1')return;link.dataset.lira31Bound='1';
+ const active=()=>session===s&&valid(s.key)&&s.nativeLink;
+ const refresh=()=>{if(active()){if(link.value!==s.nativeLink.key){s.nativeLink=null;return;}s.nativeLink.mode=mode.value==='done'?'done':'pending';s.nativeLink.fingerprint=draftFingerprint();}};
+ link.addEventListener('change',refresh);mode.addEventListener('change',refresh);
+ for(const id of ['ev-date','ev-procedure','ev-description','ev-conduct','ev-notes']){const e=el(id);if(e){e.addEventListener('input',refresh);e.addEventListener('change',refresh);}}
+}
+function toothFaces(t){const n=Number(t),q=Math.floor(n/10),digit=n%10;return ['V','M',digit<=3?'I':'O','D',[1,2,5,6].includes(q)?'P':'L'];}
+function prepareTooth(s){
+ if(!guarded(s))return;clear();heading('Odontograma assistido','Informe a condição real observada. Nada será salvo até clicar em Salvar dente no odontograma original.');
+ const plan=selectedPlan(s),defaultTooth=toothValid(plan?.item.tooth)?String(plan.item.tooth):toothValid(state.selectedTooth)?String(state.selectedTooth):'';
+ const tooth=field(content(),'Elemento dental (FDI)',defaultTooth,[['','Selecione'],...toothValues.map(t=>[t,'Dente '+t])]);
+ const condition=field(content(),'Condição confirmada','',[['','Selecione'],...['Saudável','Cárie','Restauração','Coroa','Endodontia','Fratura','Ausente/extraído','Implante','Prótese','Mobilidade','Outro'].map(v=>[v,v])]);
+ const current=node('div','',content(),'lira-note'),faceBox=node('div','',content(),'lira-details');
+ let marked=[];
+ function showFaces(){faceBox.replaceChildren();marked=[];current.replaceChildren();const row=(state.recordData.odontograma||[]).find(x=>String(x.dente)===tooth.value);node('p',row?'Condição registrada: '+(row.condicao||'Não informada')+' · '+(row.observacoes||'Sem detalhes'):'Sem registro neste elemento.',current,'lira-small');
+ faceBox.hidden=!toothValid(tooth.value)||!['Cárie','Restauração'].includes(condition.value);
+ if(!faceBox.hidden){node('strong','Faces confirmadas (opcional)',faceBox);const grid=node('div','',faceBox,'lira-grid');const names={V:'Vestibular',M:'Mesial',I:'Incisal',O:'Oclusal',D:'Distal',P:'Palatina',L:'Lingual'};marked=toothFaces(tooth.value).map(k=>[k,checkbox(grid,k+' · '+names[k])]);}}
+ tooth.onchange=showFaces;condition.onchange=showFaces;showFaces();
+ if(plan&&toothValid(plan.item.tooth)){const proposed=({restauracao:'Restauração',canal:'Endodontia',exodontia:'Ausente/extraído',implante:'Implante',protese:'Prótese'})[plan.item.procedureId];
+ if(proposed)btn(content(),'Usar condição do procedimento se confirmada: '+proposed,()=>{if(!guarded(s)||!livePlan(linkValue(plan),state.recordPatientId))return;if(!confirm('Confirma que esta condição foi observada no dente '+plan.item.tooth+'? O orçamento por si só não comprova a execução.'))return;tooth.value=String(plan.item.tooth);condition.value=proposed;showFaces();if(['Cárie','Restauração'].includes(proposed)&&plan.item.faces&&confirm('As faces previstas no orçamento são exatamente as faces observadas?')){const f=String(plan.item.faces).toUpperCase();for(const [k,check] of marked)check.checked=f.includes(k);}});
+ }
+
+ const details=field(content(),'Observações (opcional — acrescente detalhes)','',null,3);
+ btn(content(),'Preparar dente no odontograma',()=>{if(!guarded(s)||!toothValid(tooth.value)||!condition.value){note('Informe o elemento e a condição observada.','warn');return;}const t=tooth.value,c=condition.value,faces=marked.filter(x=>x[1].checked).map(x=>x[0]).join('');
+ if(!confirm('Preparar dente '+t+' — '+c+(faces?' · Faces: '+faces:'')+'. Você ainda precisa revisar e salvar no odontograma. Se houver edição não salva, ela poderá ser substituída.'))return;
+ if(state.recordTab!=='odontograma'&&!record('odontograma'))return;if(!guarded(s))return;state.selectedTooth=t;state.clinicalDentition=Number(t)>=51?'infantil':'permanente';render();if(!guarded(s))return;
+ const nc=el('tooth-condition'),nn=el('tooth-notes'),nf=el('clinical-faces');if(!nc||!nn||['Cárie','Restauração'].includes(c)&&!nf){note('Formulário do dente indisponível. Nenhum registro salvo.','warn');return;}
+ const previous=nn.value;nc.value=c;if(nf)nf.value=faces;nc.dispatchEvent(new Event('change',{bubbles:true}));if(details.value.trim())nn.value=[previous,details.value.trim()].filter(Boolean).join('\n');s.done.tooth=true;
+ note('Dente preparado. Confira a representação gráfica e clique em Salvar dente na tela original.','ok');btn(content(),'Ver dente preparado',()=>{close();nc.scrollIntoView({block:'center'});},'lira-primary');
+ },'lira-primary');btn(content(),'Voltar ao atendimento',()=>workspace(s));
+}
+function recipePreview(a,parent=content()){
+ if(!a){node('p','Selecione uma consulta para conferir o consumo correspondente.',parent);return;}
+ const rows=Array.isArray(a.stockActualRecipe)?a.stockActualRecipe:((store.procedureRecipes||{})[a.procedureId]||[]);
+ if(a.stockPostedAt){node('div','Estoque já processado para esta consulta. Não execute uma segunda baixa.',parent,'lira-note ok');return;}
+ if(!rows.length){node('div','Sem padrão de materiais cadastrado para o procedimento desta consulta.',parent,'lira-note warn');return;}
+ const sum=new Map();for(const r of rows){const v=Number(r.qty);if(Number.isFinite(v)&&v>=0)sum.set(r.itemId,(sum.get(r.itemId)||0)+v);}
+ for(const [id,qty] of sum){const item=(store.inventory||[]).find(i=>sameId(i.id,id)),balance=item?usableStockQty(item,todayISO()):0;const cell=node('div','',parent,'lira-material');node('strong',item?.name||'Material não cadastrado',cell);node('span','Estimado: '+qty+' '+(item?.unit||'')+' · Saldo válido: '+balance,cell,'lira-small');if(!item||balance<qty)node('small','Saldo insuficiente para o padrão',cell,'lira-warn-text');else if(balance-qty<=Number(item.minQty||0))node('small','Atenção: saldo ficará no mínimo ou abaixo',cell,'lira-warn-text');}
+}
+function stockFlow(s){
+ if(!guarded(s))return;clear();heading('Materiais e encerramento','A LIRA confere o consumo da consulta, não lança uma baixa adicional por item do plano.');
+ const a=selectedAppointment(s);if(!a){note('Selecione uma consulta no atendimento integrado.','warn');btn(content(),'Voltar',()=>workspace(s));return;}
+ note(contextLine(a));if(allowedStaffTabs().includes('estoque'))recipePreview(a);else note('Seu perfil não possui acesso ao módulo de estoque.');
+ const hasEvolution=(state.recordData.evolucoes||[]).some(e=>e.data_atendimento===a.date);
+ note(hasEvolution?'Existe evolução na data. Confirme se corresponde a esta consulta.':'Não há evolução salva nesta data. Registre e finalize a evolução antes de encerrar, se aplicável.',hasEvolution?'ok':'warn');
+ if(a.status==='atendimento'&&a.date<=todayISO()&&!a.stockPostedAt){
+ btn(content(),'Encerrar consulta pelo ERP',()=>{if(!guarded(s)||state.storeSaving||state.evolutionSaving)return;const now=selectedAppointment(s);if(!now||!sameId(now.id,a.id)||now.status!=='atendimento'||now.date>todayISO()||now.stockPostedAt){note('A consulta mudou. Atualize o atendimento.','warn');return;}
+ if(!confirm('Confirma que o atendimento realmente terminou? O fluxo original solicitará confirmação/ajuste do consumo padrão e registrará a baixa uma única vez. Confira se a evolução foi salva.'))return;close();setReceptionStatus(now.id,'realizado');},'lira-primary');
+ }else if(a.status==='realizado'||a.stockPostedAt)note('A consulta já foi encerrada ou o estoque já foi processado. Nenhum novo lançamento será feito.','ok');
+ else note('A consulta precisa estar em atendimento para ser encerrada pelo fluxo original.');
+ btn(content(),'Voltar ao atendimento',()=>workspace(s));
+}
+function nextFlow(s){
+ if(!guarded(s))return;clear();heading('Próxima etapa','Planeje o próximo contato pelo fluxo original, sem gerar cobrança ou agendar automaticamente.');
+ const a=selectedAppointment(s);if(a){note(contextLine(a));if(a.nextStep)note('Etapa registrada: '+(a.nextStep.kind||'')+' · '+(a.nextStep.dueDate||'Data não informada'));
+ if(a.status==='realizado')btn(content(),'Definir próxima etapa no ERP',()=>{if(!guarded(s)||!warnNav())return;const current=selectedAppointment(s);if(!current||!sameId(current.id,a.id)||current.status!=='realizado'){note('Atualize a consulta selecionada.','warn');return;}if(state.recordOnly){note('Na ficha individual, use a Recepção ou a agenda principal para abrir a etapa da consulta.');return;}if(el('ev-description'))scheduleEvolutionDraftSave();openNextStep(current.id);close();document.querySelector('.next-step-editor')?.scrollIntoView({block:'start'});},'lira-primary');else note('A próxima etapa é definida pelo ERP após o encerramento da consulta.');}
+ else note('Nenhuma consulta selecionada.');
+ if(allowedStaffTabs().includes('retornos'))btn(content(),'Abrir Retornos',()=>nav('retornos'));btn(content(),'Voltar ao atendimento',()=>workspace(s));
+}
+function receptionCommands(){
+ if(!staff()||!allowedStaffTabs().includes('recepcao'))return;const owner=identity();clear();heading('Comandos da recepção','Consulte os atendimentos de uma data e execute ações no fluxo oficial.');
+ const day=input(content(),'Data',todayISO(),'date'),search=input(content(),'Buscar paciente, horário ou procedimento',''),filter=field(content(),'Situação','todos',[['todos','Todos'],['confirmado','Confirmados / pendentes'],['chegou','Na recepção'],['atendimento','Em atendimento'],['realizado','Finalizados'],['falta','Faltas / cancelamentos']]);
+ const result=node('div','',content(),'lira-command-list');
+ const still=()=>staff()&&identity()===owner&&allowedStaffTabs().includes('recepcao');
+ function redraw(){if(!still())return;result.replaceChildren();const q=norm(search.value),date=day.value,st=filter.value;const rows=(store.appointments||[]).filter(a=>a.date===date&&(st==='todos'||st==='confirmado'&&['confirmado','pendente'].includes(a.status)||st==='falta'&&['cancelado','falta'].includes(a.status)||a.status===st)&&norm([a.name,a.time,procName(a.procedureId),profName(a.professionalId)].join(' ')).includes(q)).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+ node('p',rows.length+' consulta(s)',result,'lira-muted');for(const a of rows.slice(0,60)){
+ const card=node('div','',result,'lira-command');node('strong',(a.time||'')+' · '+(a.name||'Paciente'),card);node('small',procName(a.procedureId)+' · '+profName(a.professionalId),card);node('span',STATUS_LABEL[a.status]||a.status||'Sem status',card,'lira-tag');
+ const g=node('div','',card,'lira-grid');
+ const action=(label,predicate,fn)=>btn(g,label,()=>{if(!still()||state.storeSaving)return;const live=liveAppointment(a.id);if(!live||!predicate(live)){note('A situação da consulta mudou. Atualize a lista.','warn');redraw();return;}fn(live);});
+ if(a.date>=todayISO()&&['confirmado','pendente'].includes(a.status)){
+  action('WhatsApp de confirmação',v=>v.date>=todayISO()&&['confirmado','pendente'].includes(v.status),v=>{shareAppointmentConfirmation(v.id);});
+  if(typeof confirmationPending==='function'&&confirmationPending(a))action('Paciente confirmou',v=>v.date>=todayISO()&&confirmationPending(v),v=>{if(confirm('O paciente confirmou presença nesta consulta?')){markPresence(v.id,false);close();}});
+ }
+ if(a.date===todayISO()&&['confirmado','pendente'].includes(a.status))action('Registrar chegada',v=>v.date===todayISO()&&['confirmado','pendente'].includes(v.status),v=>{if(confirm('Registrar chegada de '+(v.name||'paciente')+'?')){setReceptionStatus(v.id,'chegou');close();}});
+ if(a.date===todayISO()&&a.status==='chegou')action('Iniciar atendimento',v=>v.date===todayISO()&&v.status==='chegou',v=>{if(confirm('Iniciar atendimento de '+(v.name||'paciente')+'?')){setReceptionStatus(v.id,'atendimento');close();}});
+ if(a.status==='atendimento'&&canAccessClinical())action('Abrir atendimento',v=>v.status==='atendimento'&&canAccessClinical(),v=>{if(warnNav()){close();openAppointmentEvolution(v.id);}});
+ if(['falta','cancelado'].includes(a.status))action('Reagendar',v=>['falta','cancelado'].includes(v.status),v=>{if(warnNav()){queueReschedule(v.id);close();}});
+ }
+ if(rows.length>60)node('p','Refine a busca para ver as demais consultas.',result,'lira-muted');}
+ day.onchange=redraw;search.oninput=redraw;filter.onchange=redraw;redraw();
+ btn(content(),'Atualizar lista',redraw);const g=group();card(g,'◷','Agenda do dia','Abrir calendário',()=>{if(!still())return;if(day.value&&day.value>=todayISO())state.agendaDate=day.value;nav('agenda');});card(g,'↻','Retornos','Remarcar pacientes',()=>nav('retornos'));card(g,'✓','Confirmações','Consultas pendentes',()=>nav('confirmacoes'));card(g,'⌂','Recepção','Fluxo completo',()=>nav('recepcao'));btn(content(),'Voltar ao menu',home);
+}
+
 function home(){
  clear();if(staff()){
  heading('Como posso ajudar?',clinical()?'Ficha: '+(patientById(state.recordPatientId)?.name||'Paciente'):'Escolha uma tarefa da equipe.');
- if(clinical()){const g=group();card(g,'✦',session?.raw?'Continuar atendimento':'Relato integrado','Uma entrada, vários formulários',()=>session?.organized?reviewHub(getSession()):capture());card(g,'✎','Evolução','Rascunho clínico',()=>editEvolution());card(g,'♡','Anamnese','Perguntas e respostas',()=>editAnam());card(g,'▤','Documentos','Modelos do ERP',()=>editDoc());card(g,'▧','Contratos e termos','Preparar e enviar',()=>contracts());card(g,'≡','Resumo','Consultar prontuário',summary);card(g,'⊕','Odontograma','Abrir ficha gráfica',()=>{if(record('odontograma'))close();});card(g,'▥','Orçamento','Ver plano do paciente',()=>{if(record('propostas'))close();});
+ if(clinical()){const top=group();top.className+=' lira-feature';card(top,'✦','Atendimento integrado','Consulta, plano e evolução',()=>workspace());card(top,'★','Modelos por doutor','Protocolos personalizados',()=>protocolPage(getSession()));const g=group();card(g,'✦',session?.raw?'Continuar atendimento':'Relato integrado','Uma entrada, vários formulários',()=>session?.organized?reviewHub(getSession()):capture());card(g,'✎','Evolução','Rascunho clínico',()=>editEvolution());card(g,'♡','Anamnese','Perguntas e respostas',()=>editAnam());card(g,'▤','Documentos','Modelos do ERP',()=>editDoc());card(g,'▧','Contratos e termos','Preparar e enviar',()=>contracts());card(g,'≡','Resumo','Consultar prontuário',summary);card(g,'⊕','Odontograma','Abrir ficha gráfica',()=>{if(record('odontograma'))close();});card(g,'▥','Orçamento','Ver plano do paciente',()=>{if(record('propostas'))close();});
  if(session)btn(content(),'Limpar sessão LIRA',()=>{if(confirm('Apagar somente as sugestões temporárias da LIRA? Registros do ERP permanecem intactos.')){session=null;home();}});
- }else note('Abra uma ficha clínica para habilitar o preenchimento integrado.');
+ }else {note('Abra uma ficha clínica para habilitar o preenchimento integrado.');if(canTemplates())btn(content(),'Gerenciar protocolos por doutor',()=>protocolPage(), 'lira-primary');if(allowedStaffTabs().includes('recepcao'))btn(content(),'Comandos rápidos da recepção',receptionCommands,'lira-primary');}
  const g=group();for(const [tab,icon,label] of [['agenda','◷','Agenda'],['recepcao','⌂','Recepção'],['pacientes','♧','Central do paciente'],['retornos','↻','Retornos'],['orcamentos','▥','Orçamentos']])if(allowedStaffTabs().includes(tab))card(g,icon,label,'Abrir módulo',()=>nav(tab));
  if(allowedStaffTabs().includes('estoque'))card(g,'▦','Estoque','Saldo e consumo padrão',()=>stock());if(allowedStaffTabs().includes('financeiro'))card(g,'R$','Financeiro','Resumo do mês',finance);
  }else if(state.role==='patient'){
@@ -4456,8 +4722,8 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.0',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
- panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.1',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
 render=function(){oldRender();mount();};
 })();
