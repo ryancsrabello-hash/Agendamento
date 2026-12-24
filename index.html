@@ -914,6 +914,29 @@ body.ilr-premium #root{max-width:none!important;width:auto!important;margin:0!im
 @media(max-width:720px){.f34-pick{grid-template-columns:1fr}.f34-patient{padding:14px}.f34-patient .f33-toolbar{width:100%}.f34-patient .btn{flex:1}}
 
 </style>
+<style>
+/* LIRA 3.5 — scoped to the clinical workflow. */
+.l35-hub,.l35-clinical{--l35-navy:#122a3a;--l35-deep:#1b4054;--l35-gold:#d5bb7c;--l35-ink:#183544;--l35-muted:#536b78;--l35-line:#dce6eb;--l35-pale:#f3f7f9;--l35-green:#16734e;--l35-cream:#fbf7ee;min-width:0}
+.l35-hub{margin:14px 0 22px;border:1px solid var(--l35-line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 27px rgba(18,42,58,.07)}
+.l35-hero{background:linear-gradient(115deg,var(--l35-navy),var(--l35-deep));color:#fff;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.l35-hero-left{min-width:0;flex:1 1 230px}.l35-overline{font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;color:#dfe9ed;margin-bottom:7px}.l35-statusdot{width:8px;height:8px;border-radius:50%;background:#d5bb7c;display:inline-block;flex-shrink:0}.l35-statusdot.live{background:#68d6a1;box-shadow:0 0 0 4px rgba(104,214,161,.16)}
+.l35-hero h3{color:white;margin:0 0 4px;font-size:clamp(18px,2vw,25px);line-height:1.2;overflow-wrap:anywhere}.l35-hero p{margin:0;color:#d5e4e9;font-size:13px;overflow-wrap:anywhere}.l35-hero-right{display:flex;align-items:flex-end;flex-direction:column;gap:4px;min-width:120px}.l35-hero-right small{font-size:11px;color:#e0e8e9}.l35-hero-right strong{font-size:16px;color:white;font-variant-numeric:tabular-nums}.l35-hero-right .l35-btn{margin-top:6px}
+.l35-progress{padding:15px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.l35-progress strong{display:block;font-size:13px;color:var(--l35-ink)}.l35-progress div>span{display:block;font-size:12px;color:var(--l35-muted);margin-top:4px}.l35-progress b{font-size:22px;color:var(--l35-green);font-variant-numeric:tabular-nums}.l35-track{grid-column:1/-1;height:8px;background:#e6eef1;border-radius:30px;overflow:hidden}.l35-progress .l35-track span{margin:0;height:100%;background:linear-gradient(90deg,#13845f,#4bb48c);border-radius:30px}
+.l35-nav{padding:7px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}.l35-navcard{display:flex;gap:10px;text-align:left;align-items:center;border:1px solid var(--l35-line);padding:10px 11px;border-radius:12px;color:var(--l35-ink);background:#fff;cursor:pointer;min-width:0;min-height:58px;transition:background .15s ease,border-color .15s ease}.l35-navcard:hover{background:#f2f7f9;border-color:#a1b9c6}.l35-navcard[aria-pressed=true]{border-color:#b49b5d;background:var(--l35-cream);box-shadow:inset 3px 0 #c2a562}.l35-navicon{display:grid;place-items:center;flex:0 0 33px;height:33px;border-radius:10px;background:#edf3f6;color:var(--l35-deep);font-size:20px;font-weight:600}.l35-navcard[aria-pressed=true] .l35-navicon{background:#eee3c8;color:#80662c}.l35-navcard>span:last-child{min-width:0}.l35-navcard strong{display:block;font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.l35-navcard small{display:block;margin-top:2px;font-size:11px;color:var(--l35-muted);line-height:1.25;overflow-wrap:anywhere}
+.l35-hub-footer{padding:0 18px 15px;display:flex;justify-content:flex-end}.l35-btn{border:1px solid #d4e1e7;border-radius:10px;padding:9px 13px;min-height:39px;cursor:pointer;color:var(--l35-ink);background:#fff;font-size:13px;font-weight:700;line-height:1.25;transition:background .15s ease;max-width:100%}.l35-btn:hover{background:#f2f6f8}.l35-btn.primary{background:var(--l35-navy);border-color:var(--l35-navy);color:white}.l35-btn.primary:hover{background:var(--l35-deep)}.l35-btn.gold{background:#dfc58b;color:#142c3b;border-color:#dfc58b}.l35-btn.gold:hover{background:#f1dbab}.l35-btn[aria-pressed=true]{background:#dcecf0;border-color:#7ca1b3}
+.l35-clinical{display:grid;gap:12px}.l35-clinical>.card{margin:0!important}.l35-composer,.l35-section{border:1px solid var(--l35-line);border-radius:15px;background:#fff;overflow:hidden;margin:12px 0;min-width:0}.l35-composer>summary,.l35-section>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:13px 15px;line-height:1.3;color:var(--l35-ink);font-weight:700;font-size:14px}.l35-composer>summary::-webkit-details-marker,.l35-section>summary::-webkit-details-marker{display:none}.l35-composer>summary{background:linear-gradient(100deg,#f6f2e8,#f6f8f9)}.l35-composer>summary small{display:block;color:var(--l35-muted);font-size:11px;font-weight:400;margin-top:3px}.l35-summary-icon,.l35-section>summary>span{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--l35-navy);color:var(--l35-gold);font-size:20px}.l35-open-indicator{margin-left:auto;font-size:17px}.l35-section>summary::after{content:"▾";margin-left:auto;color:var(--l35-muted)}.l35-composer[open] .l35-open-indicator,.l35-section[open]>summary::after{transform:rotate(180deg)}.l35-composer-content,.l35-section-body{padding:14px 15px;border-top:1px solid var(--l35-line);min-width:0}.l35-section-body>.card{box-shadow:none}
+.l35-qhead{display:flex;align-items:flex-end;gap:7px;flex-wrap:wrap;margin-bottom:12px}.l35-qhead label{flex:1 1 160px;margin:0;font-size:12px;font-weight:700}.l35-qhead select{width:100%;min-height:40px;margin-top:4px}.l35-fav{font-size:22px;min-height:40px;min-width:42px;border:1px solid #d9e3e8;background:#fff;color:#856c33;cursor:pointer;border-radius:10px}.l35-fav[aria-pressed=true]{background:#fbf3de;border-color:#d8bc76}
+.l35-chips{display:flex;gap:7px;flex-wrap:wrap}.l35-chip{background:#fff;border:1px solid #cbdce4;color:var(--l35-ink);border-radius:9px;padding:8px 11px;min-height:39px;cursor:pointer;text-align:left;font-size:12px;font-weight:600;max-width:100%;overflow-wrap:anywhere}.l35-chip span{font-weight:800;color:#7b909d}.l35-chip:hover{background:#f0f6f8}.l35-chip[aria-pressed=true]{background:#e1f3e9;border-color:#77b598;color:#206944}.l35-chip[aria-pressed=true] span{color:var(--l35-green)}
+.l35-toothdetails{border:1px solid #dce6eb;border-radius:11px;margin:14px 0;padding:9px 11px;background:#f9fbfc}.l35-toothdetails summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--l35-ink);padding:2px 0}.l35-segment,.l35-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}.l35-segment .l35-btn{font-size:12px;min-height:34px;padding:7px 10px}.l35-teeth{display:grid;grid-template-columns:repeat(auto-fit,minmax(39px,1fr));gap:5px;margin:9px 0}.l35-tooth{border:1px solid #d1dfe6;border-radius:8px;padding:7px 3px;min-height:38px;cursor:pointer;background:white;color:var(--l35-ink);font-weight:700}.l35-tooth[aria-pressed=true]{border-color:#447b92;background:#d8e9ef;color:#0d4f68}.l35-selected{display:grid;gap:6px}.l35-selected small{font-size:12px;color:var(--l35-muted)}.l35-face-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px;border-radius:9px;border:1px solid var(--l35-line);background:white}.l35-face-row strong{font-size:12px;min-width:63px}.l35-face-row>div{display:flex;gap:4px;flex-wrap:wrap;flex:1}.l35-face{min-width:32px;min-height:32px;cursor:pointer;border:1px solid #d1dfe6;background:#fff;border-radius:6px;font-size:11px;font-weight:800;color:var(--l35-ink)}.l35-face[aria-pressed=true]{background:#176f9d;border-color:#176f9d;color:white}.l35-face-row>.l35-btn{min-height:30px;padding:5px 9px}
+.l35-inputs{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin-top:13px}.l35-inputs label:first-child{grid-column:1/-1}.l35-inputs label{font-weight:600;font-size:12px;color:var(--l35-ink);min-width:0}.l35-inputs textarea{width:100%;margin-top:4px;resize:vertical;min-height:60px;font-size:13px}
+.l35-preview{padding:12px;border-radius:10px;border:1px solid #dee7ea;background:var(--l35-pale);margin-top:11px;min-width:0}.l35-preview strong{font-size:12px;color:var(--l35-muted)}.l35-preview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0;font-size:13px;color:var(--l35-ink)}.l35-feedback{margin:4px 0 0;font-size:12px;color:#245d75;white-space:pre-wrap}.l35-muted{color:var(--l35-muted);font-size:12px}
+.l35-checks{display:grid;gap:7px;background:#f5f8f9;border-radius:11px;padding:12px;font-size:13px}.l35-positive{color:var(--l35-green)}.l35-amber,.l35-low{color:#a25b0b}.l35-stock{list-style:none;margin:0;padding:0;display:grid;gap:4px}.l35-stock li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #e5edf0;gap:8px;font-size:13px}.l35-stock strong,.l35-stock small{display:block}.l35-stock small,.l35-section-body>small{font-size:11px;color:var(--l35-muted)}.l35-stock-ok{background:#e6f3eb;color:#17653e;border-radius:10px;padding:10px;font-size:13px}.l35-review{display:flex;align-items:center;gap:9px;cursor:pointer;background:#f6f2e7;border-radius:10px;padding:10px;margin-top:13px;font-size:13px;color:var(--l35-ink)}.l35-review input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--l35-green)}
+.l35-hub button:focus-visible,.l35-clinical button:focus-visible,.l35-hub summary:focus-visible,.l35-clinical summary:focus-visible{outline:3px solid #b39148;outline-offset:2px}
+.erp-tablet .l35-btn,.erp-tablet .l35-chip,.erp-tablet .l35-tooth,.erp-tablet .l35-face{min-height:46px}.erp-tablet .l35-navcard{min-height:69px}.erp-tablet .l35-chip{font-size:14px}
+@media(max-width:650px){.l35-hero{padding:15px}.l35-hero-right{align-items:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center}.l35-hero-right .l35-btn{margin-top:0}.l35-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 9px 12px;gap:6px}.l35-navcard{padding:8px 7px;gap:6px;min-height:58px}.l35-navicon{flex-basis:26px;height:26px;font-size:16px}.l35-navcard strong{font-size:11px}.l35-navcard small{font-size:10px}.l35-progress{padding:13px}.l35-hub-footer{padding:0 9px 11px}.l35-inputs{grid-template-columns:1fr}.l35-composer-content,.l35-section-body{padding:11px}.l35-teeth{grid-template-columns:repeat(8,minmax(0,1fr))}.l35-tooth{font-size:11px;min-height:36px}.l35-chip{font-size:12px}.l35-clinical{gap:6px}.l35-composer>summary,.l35-section>summary{padding:10px}.l35-face-row>div{flex-basis:130px}}
+@media(prefers-reduced-motion:reduce){.l35-navcard,.l35-btn{transition:none}}
+
+</style>
 </head>
 <body>
 <div id="root"><div class="loading">Carregando Instituto Lins Rabello…</div></div>
@@ -2644,7 +2667,7 @@ function renderClinicalRecord(){
   else if(state.recordTab==='lembretes') out+=renderPatientReminders(p);
   else if(state.recordTab==='formularios') out+=renderUnifiedForms(p);
   else if(state.recordTab==='odontograma') out+='<div class="row-actions"><button class="btn btn-primary" data-action="quote-new-patient" data-id="'+escAttr(p.id)+'">Planejar tratamento / novo orçamento</button></div>'+renderOdontogram();
-  else if(state.recordTab==='evolucoes')out+=state.directAttendance?renderDirectAttendanceBody(p):renderTreatmentWorkspace(p)+renderEvolutions();
+  else if(state.recordTab==='evolucoes')out+=renderDirectAttendanceBody(p);
   else if(state.recordTab==='documentos') out+=renderClinicalDocuments(p);
   else if(state.recordTab==='timeline') out+=renderPatientTimeline(p);
   else out+=renderRecordHistory(p);
@@ -4942,13 +4965,203 @@ renderFinanceiro=function(){
 };
 preparePayment=function(id){if(!ADMIN())return oldPrepare(id);const a=getAppt(id);if(!a)return;state.directAttendance=false;state.staffTab='financeiro';state.finTab='recebimentos';newReceipt(id);};
 renderNextStepEditor=function(){let h=oldNext();const a=getAppt(state.nextStepAppointmentId);if(h&&a?.status==='realizado'&&ADMIN()&&!state.recordOnly){const p=activePayFor(a.id);if(!p||p.status==='pendente')h+='<section class="f33-closeout"><strong>Financeiro do atendimento</strong> <button type="button" class="btn btn-primary btn-sm" data-f33-next="'+A(a.id)+'">Registrar recebimento</button></section>';}return h;};
-renderClinicalRecord=function(){const h=previousRecord();const id=state.recordPatientId;if(!ADMIN()||state.recordOnly||!id||!patientById(id))return h;return '<section class="f33-closeout"><strong>Conta financeira do paciente</strong><button type="button" class="btn btn-primary btn-sm" data-f34-patient="'+A(id)+'">Recebimentos e saldo</button></section>'+h;};
+renderClinicalRecord=function(){const h=previousRecord();const id=state.recordPatientId;if(!ADMIN()||state.recordOnly||!id||!patientById(id)||h.includes('class="l35-hub"'))return h;return '<section class="f33-closeout"><strong>Conta financeira do paciente</strong><button type="button" class="btn btn-primary btn-sm" data-f34-patient="'+A(id)+'">Recebimentos e saldo</button></section>'+h;};
 setupQuietInterface=function(){oldSetup();bind();};
 const beforeFinRender=render;
 render=function(){const modal=document.querySelector('[data-f33-form-key]');if(!renderingFin&&active()&&ux.form&&modal&&modal.dataset.f33FormKey===ux.form.formKey)readForm(ux.form);beforeFinRender();};
 // Interface de comando local: somente navegação; nenhuma gravação implícita.
 window.ILRFinance33Open=function(tab='home',action=''){if(!ADMIN()||state.recordOnly)return false;state.directAttendance=false;state.staffTab='financeiro';resetOwner();go(tab);if(action==='receipt'){if(state.recordPatientId&&patientById(state.recordPatientId))ux.selected=state.recordPatientId;ux.tab='receive';repaint();}if(action==='expense')newExpense();return true;};
 window.ILRFinance33Snapshot=function(){if(!ADMIN())return null;const s=monthStats(T().slice(0,7)),m=model(),accounts=m.accounts.map(a=>balance(a)),payables=sum(pendingExpenses(),e=>cents(e.value)),cards=sum(cardPending(),({x})=>x.gross-x.fee);return {balance:accounts.every(a=>a!==null)?sum(accounts,a=>a)/100:null,receipts:s.receipts/100,expenses:s.expenses/100,payables:payables/100,cards:cards/100,opened:session(T())?.status==='open'};};
+})();
+
+
+/* LIRA 3.5 — Central clínica e evolução por seleção explícita.
+   Ações clínicas, rascunhos, plano, agenda e estoque permanecem nos fluxos nativos. */
+(function(){
+'use strict';
+const oldNav=renderAttendanceNavigation,oldEvolution=renderEvolutions,oldDirect=renderDirectAttendanceBody,oldWorkspace=renderTreatmentWorkspace,oldSetup=setupQuietInterface,oldRender=render;
+const E=id=>document.getElementById(id), H=x=>esc(String(x??'')), A=x=>escAttr(String(x??'')), same=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
+const today=()=>clinicToday(), role=()=>state.role==='staff'&&!!state.staffUser&&!!state.staffEmail&&canAccessClinical();
+const current=()=>role()&&!state.recordLoading&&!state.recordError&&!!state.recordPatientId&&!!patientById(state.recordPatientId)&&!!state.recordData;
+const admin=()=>currentStaffRole()==='admin'&&allowedStaffTabs().includes('financeiro');
+const allowedStock=()=>allowedStaffTabs().includes('estoque');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const phone=s=>String(s||'').replace(/\D/g,'');
+function belongs(a,pid){
+ if(!a||!pid)return false;if(a.patientId)return same(a.patientId,pid);
+ const number=phone(a.phone);if(!number)return false;
+ const matches=(store.patients||[]).filter(p=>[p.phone,p.sourcePhone,...(Array.isArray(p.previousPhones)?p.previousPhones:[])].some(n=>phone(n)===number));
+ return matches.length===1&&same(matches[0].id,pid);
+}
+function appointment(pid){
+ const rows=(store.appointments||[]).filter(a=>belongs(a,pid)&&!['cancelado','falta'].includes(a.status));
+ const linked=rows.find(a=>same(a.id,state.recordAppointmentId));if(linked)return linked;
+ const active=rows.filter(a=>a.date===today()&&a.status==='atendimento');if(active.length===1)return active[0];
+ const scheduled=rows.filter(a=>a.date===today()&&['pendente','confirmado','chegou','realizado'].includes(a.status));return scheduled.length===1?scheduled[0]:null;
+}
+const owner=()=>current()?JSON.stringify([String(state.staffUser),currentStaffRole(),String(state.recordPatientId),String(appointment(state.recordPatientId)?.id||'')]):'';
+function clinicalItems(pid){return treatmentItems(pid).filter(x=>same(x.quote?.patientId,pid));}
+function pendingItems(pid){return clinicalItems(pid).filter(x=>x.item.status==='aceito');}
+const procName=id=>(PROCEDURES||[]).find(p=>p.id===id)?.name||'Procedimento não informado';
+const profName=id=>(PROFESSIONALS||[]).find(p=>p.id===id)?.name||'Profissional não informado';
+const procedureModels=[
+ ['avaliacao','Avaliação',['Anamnese revisada','Exame clínico realizado','Exame de imagem avaliado','Planejamento discutido']],
+ ['restauracao','Restauração',['Anestesia local realizada','Isolamento absoluto realizado','Isolamento relativo realizado','Remoção de tecido cariado realizada','Preparo efetuado','Sistema adesivo aplicado','Restauração em resina composta realizada','Ajuste oclusal realizado','Acabamento e polimento realizados']],
+ ['limpeza','Profilaxia / periodontal',['Exame periodontal realizado','Profilaxia realizada','Remoção de cálculo realizada','Raspagem supragengival realizada','Raspagem subgengival realizada','Orientações de higiene fornecidas']],
+ ['exodontia','Exodontia',['Anestesia local realizada','Sindesmotomia realizada','Osteotomia realizada','Odontosecção realizada','Exodontia realizada','Irrigação realizada','Hemostasia obtida','Sutura realizada','Orientações pós-operatórias fornecidas']],
+ ['implante','Implante',['Anestesia local realizada','Acesso cirúrgico realizado','Implante instalado','Enxerto realizado','Componente protético instalado','Sutura realizada','Orientações pós-operatórias fornecidas']],
+ ['canal','Endodontia',['Anestesia local realizada','Isolamento absoluto realizado','Acesso endodôntico realizado','Odontometria realizada','Instrumentação realizada','Irrigação realizada','Medicação intracanal aplicada','Obturação realizada','Selamento provisório realizado']],
+ ['protese','Prótese / reabilitação',['Preparo realizado','Moldagem realizada','Escaneamento realizado','Registro intermaxilar realizado','Prova protética realizada','Ajuste protético realizado','Cimentação realizada','Instalação realizada']],
+ ['estetica','Estética / clareamento',['Registro fotográfico realizado','Avaliação de cor realizada','Moldagem ou escaneamento realizado','Prova estética realizada','Clareamento realizado','Orientações fornecidas']],
+ ['ortodontia','Ortodontia',['Avaliação oclusal realizada','Instalação realizada','Ajuste realizado','Manutenção realizada','Orientações fornecidas']],
+ ['urgencia','Urgência',['Anamnese revisada','Exame clínico realizado','Exame complementar avaliado','Procedimento de urgência realizado','Orientações fornecidas']],
+ ['retorno','Retorno / revisão',['Queixa atual registrada','Área tratada avaliada','Sutura removida','Ajuste realizado','Orientações fornecidas','Próxima etapa discutida']],
+ ['outro','Outro procedimento',[]]
+].map(([id,label,steps])=>({id,label,steps}));
+const model=id=>procedureModels.find(m=>m.id===id)||procedureModels.at(-1);
+function category(id,desc=''){const v=norm(id+' '+desc);if(procedureModels.some(m=>m.id===id))return id;if(/endodont|canal/.test(v))return 'canal';if(/faceta|lente|clareament|estetic/.test(v))return 'estetica';if(/restaur/.test(v))return 'restauracao';if(/implante/.test(v))return 'implante';if(/exodont|extrac/.test(v))return 'exodontia';if(/periodont|raspagem|limpeza|profilax/.test(v))return 'limpeza';if(/protese|coroa|moldagem|prova/.test(v))return 'protese';if(/ortodont/.test(v))return 'ortodontia';if(/avaliacao|consulta/.test(v))return 'avaliacao';if(/retorno|revisao/.test(v))return 'retorno';return 'outro';}
+const validTooth=t=>/^(?:[1-4][1-8]|[5-8][1-5])$/.test(String(t));
+function faces(t){if(!validTooth(t))return [];let n=Number(t),q=Math.floor(n/10);return ['V','M',n%10<=3?'I':'O','D',[1,2,5,6].includes(q)?'P':'L'];}
+function teethList(d){return (d==='decidua'?[5,6,7,8]:[1,2,3,4]).flatMap(q=>Array.from({length:q>=5?5:8},(_,j)=>String(q*10+j+1)));}
+const faceName={V:'Vestibular',M:'Mesial',D:'Distal',I:'Incisal',O:'Oclusal',P:'Palatina',L:'Lingual'};
+let draft=null,linkCache=null,view={},clock=null;
+function fresh(key){let ap=appointment(state.recordPatientId);return {key,category:category(ap?.procedureId||'', ''),dentition:'permanente',teeth:{},steps:[],facts:'',conduct:'',notes:'',open:!!ap&&ap.status==='atendimento',feedback:''};}
+function session(){const k=owner();if(!k){draft=null;linkCache=null;view={};return null;}if(!draft||draft.key!==k){draft=fresh(k);linkCache=null;view={key:k,plan:false,finish:false};}return draft;}
+function valid(d){return !!d&&owner()===d.key&&draft===d;}
+function preferenceKey(){return 'ilr-lira35-favorites:'+encodeURIComponent(String(state.staffUser));}
+function favorites(){try{const p=JSON.parse(localStorage.getItem(preferenceKey())||'[]');return Array.isArray(p)?p.filter(x=>procedureModels.some(m=>m.id===x)):[];}catch(e){return [];}}
+function toggleFavorite(id){if(!current())return;let f=favorites();f=f.includes(id)?f.filter(x=>x!==id):f.concat(id);try{localStorage.setItem(preferenceKey(),JSON.stringify(f));}catch(e){return false;}return true;}
+const button=(action,label,more='',cls='')=>'<button type="button" class="l35-btn '+cls+'" data-l35="'+action+'" '+more+'>'+label+'</button>';
+function summary(p,a){
+ let rows=clinicalItems(p.id),done=rows.filter(x=>x.item.status==='realizado').length,pending=rows.filter(x=>x.item.status==='aceito').length,total=done+pending,pct=total?Math.round(done*100/total):0;
+ let r=state.recordData.prontuario||{},sig=p.signatures||{},recorded=(state.recordData.evolucoes||[]).filter(e=>e.data_atendimento===(a?.date||today())).length,forms=state.patientFormsPatientId===p.id?(state.patientForms||[]):[],signCount=Number(!!sig.anamnesis)+Number(!!sig.contract)+Number(!!sig.terms);
+ return {done,pending,total,pct,excluded:rows.length-total,recorded,signCount,formCount:forms.filter(x=>x.status==='pendente').length,anamnesis:!!sig.anamnesis,contract:!!sig.contract,terms:!!sig.terms,warning:!!(r.alergias||r.medicamentos)};
+}
+function clockData(a){
+ if(!a||!['atendimento','realizado'].includes(a.status))return '';
+ const s=Date.parse(a.startedAt||''),end=a.status==='realizado'?Date.parse(a.finishedAt||''):Date.now();if(!Number.isFinite(s)||!Number.isFinite(end)||end<s)return 'Horário de início não registrado';
+ const m=Math.floor((end-s)/60000);return String(Math.floor(m/60)).padStart(2,'0')+'h '+String(m%60).padStart(2,'0')+'min';
+}
+function cardTab(id,icon,label,sub){let active=state.recordTab===id;return '<button type="button" class="l35-navcard" data-l35="tab" data-tab="'+A(id)+'" aria-pressed="'+active+'"><span class="l35-navicon" aria-hidden="true">'+icon+'</span><span><strong>'+H(label)+'</strong><small>'+H(sub)+'</small></span></button>';}
+function settingsView(p,a,s){
+ const m=[['evolucoes','✎','Evolução e plano',s.recorded?s.recorded+' registro(s) na data':'Registrar atendimento'],['formularios','▤','Anamnese e contratos',s.signCount+'/3 assinaturas confirmadas'],['odontograma','⊕','Odontograma','Dentes, faces e condições'],['propostas','▧','Orçamentos',s.pending+' item(ns) pendente(s)'],['documentos','▱','Documentos e fotos','Receitas, exames e arquivos'],['timeline','◷','Linha do tempo','Histórico clínico'],['historico','▦','Consultas e retornos','Agenda e histórico'],['laboratorio','⚙','Laboratório','Trabalhos e provas'],['resumo','◉','Dados do paciente','Cadastro e resumo']];
+ return '<nav class="l35-nav" aria-label="Atalhos do paciente">'+m.map(x=>cardTab(...x)).join('')+(admin()?state.recordOnly?cardTab('cobrancas','＄','Cobranças','Consultar acordos'):'<button type="button" class="l35-navcard" data-f34-patient="'+A(p.id)+'"><span class="l35-navicon">＄</span><span><strong>Conta financeira</strong><small>Recebimentos e saldo</small></span></button>':'')+'</nav>';
+}
+function hub(){
+ if(!current())return oldNav();session();const p=patientById(state.recordPatientId),a=appointment(p.id),s=summary(p,a);
+ const status=a?(STATUS_LABEL[a.status]||a.status):'Sem consulta vinculada',date=a?(dayDisplay(a.date)+' · '+(a.time||'')+' · '+profName(a.professionalId)):'Ficha clínica · atendimento sem consulta selecionada';
+ return '<section class="l35-hub" data-l35-owner="'+A(owner())+'"><div class="l35-hero"><div class="l35-hero-left"><div class="l35-overline"><span class="l35-statusdot '+(a?.status==='atendimento'?'live':'')+'"></span>'+H(status)+'</div><h3>'+H(a?procName(a.procedureId):'Central de atendimento')+'</h3><p>'+H(date)+'</p></div><div class="l35-hero-right">'+(a&&['atendimento','realizado'].includes(a.status)?'<small>'+(a.status==='atendimento'?'Tempo de atendimento':'Duração registrada')+'</small><strong id="l35-clock">'+H(clockData(a))+'</strong>':'')+button('assistant','✦ LIRA','','gold')+'</div></div><div class="l35-progress"><div><strong>Plano de tratamento</strong><span>'+s.done+' concluídos · '+s.pending+' pendentes'+(s.excluded?' · '+s.excluded+' fora do plano':'')+'</span></div><b>'+(s.total?s.pct+'%':'—')+'</b><div class="l35-track" role="progressbar" aria-label="Progresso do plano" aria-valuenow="'+s.pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+s.pct+'%"></span></div></div>'+settingsView(p,a,s)+(a?.status==='atendimento'&&!state.recordOnly?'<div class="l35-hub-footer">'+button('finish-open','Conferir encerramento →','','primary')+'</div>':a?.status==='realizado'&&!state.recordOnly?'<div class="l35-hub-footer">'+button('next','Definir próxima etapa →','','primary')+'</div>':'')+'</section>';
+}
+renderAttendanceNavigation=hub;
+function quickModelHTML(d){
+ let f=favorites(),ordered=procedureModels.slice().sort((a,b)=>Number(f.includes(b.id))-Number(f.includes(a.id)));
+ return '<div class="l35-qhead"><label>Modelo de evolução<select id="l35-category">'+ordered.map(m=>'<option value="'+A(m.id)+'" '+(m.id===d.category?'selected':'')+'>'+H((f.includes(m.id)?'★ ':'')+m.label)+'</option>').join('')+'</select></label><button type="button" class="l35-fav" data-l35="favorite" aria-pressed="'+f.includes(d.category)+'" title="Favoritar este modelo">'+(f.includes(d.category)?'★':'☆')+'</button>'+button('models','Meus modelos')+'</div>';
+}
+function chipsHTML(d){let m=model(d.category);return '<div class="l35-chips">'+m.steps.map((s,i)=>'<button type="button" class="l35-chip" data-l35="step" data-step="'+i+'" aria-pressed="'+d.steps.includes(s)+'"><span aria-hidden="true">'+(d.steps.includes(s)?'✓':'+')+'</span> '+H(s)+'</button>').join('')+'</div>'+(m.steps.length?'':'<p class="l35-muted">Descreva o procedimento nas informações adicionais.</p>');}
+function teethHTML(d){
+ let list=teethList(d.dentition),all=Object.keys(d.teeth).sort((a,b)=>Number(a)-Number(b));
+ return '<div class="l35-toothpick"><div class="l35-segment">'+['permanente','decidua'].map(k=>button('dentition',k==='decidua'?'Decídua':'Permanente','data-kind="'+k+'" aria-pressed="'+(d.dentition===k)+'"')).join('')+button('plan-tooth','Usar dente do plano')+'</div><div class="l35-teeth">'+list.map(t=>'<button type="button" class="l35-tooth" data-l35="tooth" data-tooth="'+t+'" aria-pressed="'+Object.hasOwn(d.teeth,t)+'">'+t+'</button>').join('')+'</div><div class="l35-selected">'+(all.length?all.map(t=>'<div class="l35-face-row"><strong>Dente '+t+'</strong><div>'+faces(t).map(f=>'<button type="button" class="l35-face" title="'+faceName[f]+'" aria-label="Dente '+t+' — '+faceName[f]+'" data-l35="face" data-tooth="'+t+'" data-face="'+f+'" aria-pressed="'+d.teeth[t].includes(f)+'">'+f+'</button>').join('')+'</div>'+button('remove-tooth','×','data-tooth="'+t+'" aria-label="Remover dente '+t+'"')+'</div>').join(''):'<small>Nenhum elemento selecionado (opcional).</small>')+'</div></div>';
+}
+function compose(d){
+ const m=model(d.category),teeth=Object.keys(d.teeth).sort((a,b)=>Number(a)-Number(b)).filter(validTooth),steps=m.steps.filter(s=>d.steps.includes(s));
+ const area=teeth.map(t=>t+(d.teeth[t].length?' ('+faces(t).filter(f=>d.teeth[t].includes(f)).join('')+')':'')).join(', ');
+ const body=[area?'Elementos informados: '+area+'.':'',steps.length?steps.join('. ')+'.':'',String(d.facts||'').trim()].filter(Boolean).join('\n');
+ return {title:m.label+(teeth.length?' — '+teeth.join(', '):''),body,conduct:String(d.conduct||'').trim(),notes:String(d.notes||'').trim(),hasFacts:!!steps.length||!!String(d.facts||'').trim()};
+}
+function composer(){
+ const d=session();if(!d)return '';
+ return '<details class="l35-composer" id="l35-composer" '+(d.open?'open':'')+' data-l35-owner="'+A(d.key)+'"><summary><span class="l35-summary-icon">✦</span><span><strong>Evolução rápida com LIRA</strong><small>Selecione apenas o que foi realizado e monte o rascunho.</small></span><span class="l35-open-indicator">▾</span></summary><div class="l35-composer-content"><div id="l35-model">'+quickModelHTML(d)+'</div><div id="l35-steps">'+chipsHTML(d)+'</div><details class="l35-toothdetails" '+(Object.keys(d.teeth).length?'open':'')+'><summary>Dentes e faces do procedimento (opcional)</summary><div id="l35-teeth">'+teethHTML(d)+'</div></details><div class="l35-inputs"><label>Achados, materiais e detalhes (opcional)<textarea id="l35-facts" rows="2" maxlength="6000" placeholder="Informe apenas dados observados ou realizados…">'+H(d.facts)+'</textarea></label><label>Conduta e orientações (opcional)<textarea id="l35-conduct" rows="2" maxlength="6000">'+H(d.conduct)+'</textarea></label><label>Observações (opcional)<textarea id="l35-notes" rows="2" maxlength="6000">'+H(d.notes)+'</textarea></label></div><div class="l35-preview"><strong>Prévia do registro</strong><p id="l35-preview">'+H(compose(d).body||'Selecione os fatos do atendimento.')+'</p></div><div class="l35-actions">'+button('insert','Inserir no rascunho ↓','','primary')+button('clear','Limpar seleção')+'</div><p id="l35-feedback" role="status" class="l35-feedback">'+H(d.feedback)+'</p></div></details>';
+}
+renderEvolutions=function(){const h=oldEvolution();if(!current())return h;return h.replace(/<div class="template-row">[\s\S]*?<\/div>/,composer());};
+function stockPreview(a){
+ if(!a)return '<p>Sem consulta vinculada.</p>';if(a.stockPostedAt||a.stockPlanKey)return '<div class="l35-stock-ok">✓ Consumo já processado ou vinculado ao plano. Confira as movimentações existentes.</div>';
+ if(!allowedStock())return '<p>O consumo será conferido pela equipe autorizada no encerramento.</p>';
+ const rows=Array.isArray(a.stockActualRecipe)?a.stockActualRecipe:(store.procedureRecipes||{})[a.procedureId]||[];
+ if(!rows.length)return '<p>Não há ficha de consumo para este procedimento. Confirme os materiais antes de finalizar.</p>';
+ let quantities=new Map();for(const r of rows){let q=Number(r.qty);if(Number.isFinite(q)&&q>=0)quantities.set(r.itemId,(quantities.get(r.itemId)||0)+q);}
+ return '<ul class="l35-stock">'+[...quantities.entries()].map(([id,q])=>{let i=(store.inventory||[]).find(x=>same(x.id,id)),available=i?usableStockQty(i,today()):0;return '<li><span><strong>'+H(i?.name||'Material não cadastrado')+'</strong><small>Saldo válido: '+H(available)+' '+H(i?.unit||'')+'</small></span><b class="'+(!i||available<q?'l35-low':'')+'">'+H(q)+' '+H(i?.unit||'')+'</b></li>';}).join('')+'</ul><small>Estimativa: a confirmação e o ajuste do consumo usam o fluxo de estoque do ERP.</small>';
+}
+function finishBody(p,a,s){
+ if(!a||a.status!=='atendimento'||state.recordOnly)return '';
+ return '<details id="l35-finish" class="l35-section" '+(view.finish?'open':'')+'><summary><span>✓</span> Conferência de encerramento</summary><div class="l35-section-body"><div class="l35-checks"><div><span class="'+(s.recorded?'l35-positive':'l35-amber')+'">'+(s.recorded?'✓':'○')+'</span> '+(s.recorded?s.recorded+' evolução(ões) na data — confira se correspondem a esta consulta.':'Nenhuma evolução salva na data. Confira o registro.')+'</div><div><span>◷</span> '+s.pending+' procedimento(s) ainda pendente(s) no plano.</div><div><span>▤</span> '+s.signCount+'/3 assinaturas gerais confirmadas'+(s.formCount?' · '+s.formCount+' formulário(s) pendente(s)':'')+'.</div></div><h4>Consumo estimado da consulta</h4>'+stockPreview(a)+'<label class="l35-review"><input type="checkbox" id="l35-finish-review"> Conferi o registro clínico, o plano e o consumo desta consulta.</label><div class="l35-actions">'+button('finish','Encerrar consulta e definir retorno','data-appt="'+A(a.id)+'"','primary')+button('closeout','Preparar resumo e orientações','data-appt="'+A(a.id)+'"')+'</div><small>O pagamento é independente. Nenhuma cobrança será criada ao encerrar.</small></div></details>';
+}
+function body(p){
+ if(!current()||!same(p.id,state.recordPatientId))return state.directAttendance?oldDirect(p):oldWorkspace(p)+oldEvolution();session();
+ const a=appointment(p.id),s=summary(p,a);
+ const ed=renderEvolutions(),marker='<h3>Histórico de evoluções</h3>',idx=ed.indexOf(marker);let h=idx>=0?ed.slice(0,idx)+'<details class="l35-section" '+(state.addendumDraft?'open':'')+'><summary><span>◷</span> Evoluções anteriores · '+(state.recordData.evolucoes||[]).length+'</summary><div class="l35-section-body">'+ed.slice(idx+marker.length)+'</div></details>':ed;
+ return '<div class="l35-clinical">'+h+'<details class="l35-section" id="l35-plan" '+(view.plan||state.selectedTooth||state.treatmentFilter&&state.treatmentFilter!=='todos'?'open':'')+'><summary><span>⊕</span> Plano, odontograma e procedimentos · '+s.pending+' pendentes</summary><div class="l35-section-body"><div class="l35-actions"><button class="l35-btn" data-action="treatment-filter" data-id="pendentes">Pendentes</button><button class="l35-btn" data-action="treatment-filter" data-id="concluidos">Concluídos</button><button class="l35-btn" data-action="treatment-filter" data-id="todos">Todos</button></div>'+renderOdontogram()+renderTreatmentCards(p)+renderPatientLabJourney(p)+(state.selectedTooth?'<button class="btn btn-ghost btn-sm" data-action="clinical-tooth-clear">Mostrar todos os dentes</button>':'')+'</div></details>'+finishBody(p,a,s)+'</div>';
+}
+renderDirectAttendanceBody=body;
+function formFingerprint(){return JSON.stringify(['ev-date','ev-procedure','ev-description','ev-conduct','ev-notes'].map(id=>E(id)?.value||''));}
+function linkValueValid(v){if(!v)return false;return pendingItems(state.recordPatientId).some(x=>JSON.stringify([x.quote.id,x.item.id])===v);}
+function rememberLink(){if(!current())return;const panel=E('l35-composer'),link=E('ilr-linked-item'),mode=E('ilr-linked-status');if(!panel||panel.dataset.l35Owner!==owner()||!link||!mode)return;linkCache=linkValueValid(link.value)?{owner:owner(),value:link.value,mode:mode.value==='done'?'done':'pending',fingerprint:formFingerprint()}:null;}
+function restoreLink(){let link=E('ilr-linked-item'),mode=E('ilr-linked-status');if(!linkCache||linkCache.owner!==owner()||!link||!mode||linkCache.fingerprint!==formFingerprint()||!linkValueValid(linkCache.value)){return;}if(!link.value&&Array.from(link.options).some(o=>o.value===linkCache.value)){link.value=linkCache.value;mode.value=linkCache.mode;mode.disabled=false;}}
+function feedback(d,msg){d.feedback=msg;if(E('l35-feedback'))E('l35-feedback').textContent=msg;}
+function updatePreview(d){if(E('l35-preview'))E('l35-preview').textContent=compose(d).body||'Selecione os fatos do atendimento.';}
+function update(d,what){if(!valid(d))return;if(what==='model'&&E('l35-model'))E('l35-model').innerHTML=quickModelHTML(d);if((what==='steps'||what==='model')&&E('l35-steps'))E('l35-steps').innerHTML=chipsHTML(d);if(what==='teeth'&&E('l35-teeth'))E('l35-teeth').innerHTML=teethHTML(d);updatePreview(d);}
+function appendText(el,value){if(!el||!value)return false;const old=el.value.trim();if(old.includes(value))return false;el.value=(old?old+'\n':'')+value;return true;}
+function insert(d){
+ if(!valid(d)||state.evolutionSaving)return false;const c=compose(d),desc=E('ev-description'),proc=E('ev-procedure'),conduct=E('ev-conduct'),notes=E('ev-notes');
+ if(!desc||!proc||!conduct||!notes){feedback(d,'Abra a evolução clínica antes de inserir.');return false;}
+ if(!c.hasFacts){feedback(d,'Selecione pelo menos uma etapa realizada ou descreva um fato nas informações adicionais.');return false;}
+ if(proc.value.trim()&&desc.value.trim()&&!desc.value.includes(c.body)&&!confirm('Acrescentar este bloco à evolução já em edição? O texto atual será preservado.'))return false;
+ let changed=appendText(desc,c.body);if(!proc.value.trim()){proc.value=c.title;changed=true;}changed=appendText(conduct,c.conduct)||changed;changed=appendText(notes,c.notes)||changed;
+ if(!changed){feedback(d,'Este bloco já está no rascunho. Nenhum texto duplicado.');return false;}
+ if(E('ev-reviewed'))E('ev-reviewed').checked=false;
+ scheduleEvolutionDraftSave();rememberLink();
+ d.steps=[];d.teeth={};d.facts='';d.conduct='';d.notes='';for(const id of ['l35-facts','l35-conduct','l35-notes'])if(E(id))E(id).value='';
+ update(d,'steps');update(d,'teeth');feedback(d,'Inserido no rascunho. Confira o texto e finalize pelo botão de evolução do ERP.');
+ desc.scrollIntoView({block:'center',behavior:'smooth'});return true;
+}
+function nav(tab){
+ if(!current()||!['evolucoes','formularios','odontograma','propostas','documentos','timeline','historico','laboratorio','resumo','cobrancas'].includes(tab)||tab==='cobrancas'&&!admin())return;
+ if(tab===state.recordTab){const t=tab==='evolucoes'?E('l35-composer'):null;if(t){t.open=true;t.scrollIntoView({block:'start',behavior:'smooth'});}return;}
+ if(document.querySelector('#rec-queixa,#doc-content,#legal-proc,#tooth-notes')&&!confirm('Confirme que os campos em edição foram salvos antes de trocar de seção.'))return;
+ if(E('ev-description'))scheduleEvolutionDraftSave();rememberLink();
+ // Use the native record-tab action (it performs all normal data loading).
+ const b=document.createElement('button');b.type='button';b.dataset.action='record-tab';b.dataset.id=tab;document.getElementById('root').appendChild(b);
+ // attachEvents uses event delegation on the root; native navigation also has a direct listener
+ // installed only on buttons rendered at the time. The old navigation picker uses this same pattern.
+ b.click();b.remove();
+ // If the original handler is not delegated, fall back to the existing direct control.
+ if(state.recordTab!==tab){const old=[...document.querySelectorAll('[data-action="record-tab"]')].find(x=>x.dataset.id===tab);if(old)old.click();}
+}
+function action(b,d){
+ const k=b.dataset.l35;if(!valid(d))return;
+ if(k==='tab')return nav(b.dataset.tab);
+ if(k==='assistant'||k==='models'){if(window.ILR35OpenClinical)window.ILR35OpenClinical(k==='models'?'models':'workspace');return;}
+ if(k==='favorite'){if(!toggleFavorite(d.category))feedback(d,'Não foi possível salvar a preferência neste navegador.');update(d,'model');return;}
+ if(k==='step'){let s=model(d.category).steps[Number(b.dataset.step)];if(!s)return;d.steps=d.steps.includes(s)?d.steps.filter(x=>x!==s):d.steps.concat(s);b.setAttribute('aria-pressed',String(d.steps.includes(s)));b.firstElementChild.textContent=d.steps.includes(s)?'✓':'+';updatePreview(d);return;}
+ if(k==='dentition'){if(['permanente','decidua'].includes(b.dataset.kind)){d.dentition=b.dataset.kind;update(d,'teeth');}return;}
+ if(k==='plan-tooth'){let key=E('ilr-linked-item')?.value,x=pendingItems(state.recordPatientId).find(x=>JSON.stringify([x.quote.id,x.item.id])===key),t=String(x?.item.tooth||'');if(!validTooth(t)){feedback(d,'Selecione um item do plano com elemento dental identificado no formulário original.');return;}if(!Object.hasOwn(d.teeth,t))d.teeth[t]=[];d.dentition=Number(t)>=50?'decidua':'permanente';update(d,'teeth');return;}
+ if(k==='tooth'||k==='remove-tooth'){let t=b.dataset.tooth;if(!validTooth(t))return;if(Object.hasOwn(d.teeth,t))delete d.teeth[t];else if(k==='tooth')d.teeth[t]=[];update(d,'teeth');return;}
+ if(k==='face'){let t=b.dataset.tooth,f=b.dataset.face;if(!Object.hasOwn(d.teeth,t)||!faces(t).includes(f))return;d.teeth[t]=d.teeth[t].includes(f)?d.teeth[t].filter(x=>x!==f):d.teeth[t].concat(f);update(d,'teeth');return;}
+ if(k==='insert')return insert(d);
+ if(k==='clear'){if(!confirm('Limpar apenas as seleções rápidas? O rascunho já inserido permanece intacto.'))return;d.steps=[];d.teeth={};d.facts='';d.conduct='';d.notes='';for(const id of ['l35-facts','l35-conduct','l35-notes'])if(E(id))E(id).value='';update(d,'steps');update(d,'teeth');feedback(d,'Seleções limpas.');return;}
+ if(k==='finish-open'){if(state.recordTab!=='evolucoes'){view.finish=true;nav('evolucoes');}let f=E('l35-finish');if(f){f.open=true;f.scrollIntoView({block:'start',behavior:'smooth'});}return;}
+ const a=appointment(state.recordPatientId);if(!a||state.recordOnly||state.storeSaving||state.evolutionSaving)return;
+ if(k==='next'&&a.status==='realizado'){if(E('ev-description'))scheduleEvolutionDraftSave();openNextStep(a.id);return;}
+ if(!same(a.id,b.dataset.appt)||a.status!=='atendimento'||!belongs(a,state.recordPatientId))return;
+ if(k==='closeout'){if(E('ev-description'))scheduleEvolutionDraftSave();openCloseout(a.id);document.querySelector('.closeout-editor')?.scrollIntoView({block:'start'});return;}
+ if(k==='finish'){if(!E('l35-finish-review')?.checked){alert('Confira a evolução, o plano e o consumo antes de encerrar.');return;}if(E('ev-description')?.value.trim()&&!confirm('Existe um rascunho em edição. A finalização da consulta não salva a evolução. Deseja continuar mesmo assim?'))return;if(!confirm('Encerrar esta consulta e conferir o consumo pelo ERP? Nenhuma cobrança será criada.'))return;setReceptionStatus(a.id,'realizado');}
+}
+function bind(){
+ const d=session();if(!d){if(clock){clearInterval(clock);clock=null;}return;}
+ const hub=document.querySelector('.l35-hub'),q=E('l35-composer'),scope=document.querySelector('.record-shell');
+ if(!hub||!scope||hub.dataset.l35Owner!==d.key){if(clock){clearInterval(clock);clock=null;}return;}
+ if(!scope.dataset.l35Bound){scope.dataset.l35Bound='1';scope.addEventListener('click',e=>{const b=e.target.closest('[data-l35]');if(!b||!valid(d))return;e.preventDefault();action(b,d);});
+ scope.addEventListener('change',e=>{if(!valid(d))return;if(e.target.id==='l35-category'){if(d.steps.length&&!confirm('Trocar o modelo e limpar apenas as etapas selecionadas? Os dentes e demais campos serão preservados.')){e.target.value=d.category;return;}d.category=model(e.target.value).id;d.steps=[];d.feedback='';update(d,'model');}
+ if(e.target.id==='ilr-linked-item'||e.target.id==='ilr-linked-status'){rememberLink();if(e.target.id==='ilr-linked-item'&&!d.steps.length&&!d.facts.trim()){const x=pendingItems(state.recordPatientId).find(x=>JSON.stringify([x.quote.id,x.item.id])===e.target.value);if(x){d.category=category(x.item.procedureId||x.item.catalogId||'',x.item.description||'');update(d,'model');}}}
+ });
+ scope.addEventListener('input',e=>{if(!valid(d))return;const map={'l35-facts':'facts','l35-conduct':'conduct','l35-notes':'notes'};if(map[e.target.id]){d[map[e.target.id]]=e.target.value;updatePreview(d);}else if(['ev-date','ev-procedure','ev-description','ev-conduct','ev-notes'].includes(e.target.id)){rememberLink();}});
+ if(q)q.addEventListener('toggle',()=>{if(valid(d))d.open=q.open;});
+ for(const [id,key] of [['l35-plan','plan'],['l35-finish','finish']]){const el=E(id);if(el)el.addEventListener('toggle',()=>{if(valid(d))view[key]=el.open;});}
+ }
+ restoreLink();
+ if(clock){clearInterval(clock);clock=null;}if(E('l35-clock')&&appointment(state.recordPatientId)?.status==='atendimento'){clock=setInterval(()=>{if(!valid(d)||!E('l35-clock')){clearInterval(clock);clock=null;return;}E('l35-clock').textContent=clockData(appointment(state.recordPatientId));},15000);}
+}
+setupQuietInterface=function(){oldSetup();bind();};
+render=function(){rememberLink();oldRender();};
 })();
 
 
@@ -5380,9 +5593,10 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.4',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.5',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
  panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
+window.ILR35OpenClinical=function(page='workspace'){if(!clinical())return false;show();if(page==='models')protocolPage(getSession());else workspace(getSession());return true;};
 render=function(){oldRender();mount();};
 })();
 
