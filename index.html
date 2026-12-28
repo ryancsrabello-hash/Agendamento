@@ -4559,8 +4559,8 @@ const sameId=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
 const methods=['Pix','Dinheiro','Débito','Crédito','Transferência','Boleto','Outro'];
 const categories=['Materiais odontológicos','Laboratório','Aluguel','Água e energia','Internet e telefone','Equipamentos','Manutenção','Limpeza','Contabilidade','Marketing','Tributos e taxas','Serviços','Outros'];
 const accountDefaults=[{id:'cash',label:'Dinheiro físico',type:'cash'},{id:'bank',label:'Conta bancária',type:'bank'}];
-const empty=()=>({version:1,accounts:clone(accountDefaults),sessions:[],moves:[],ops:[],management37:normalize37(null)});
-function normalized(v){if(!v||typeof v!=='object'||v.version!==1)return empty();return {version:1,accounts:Array.isArray(v.accounts)&&v.accounts.length?v.accounts:clone(accountDefaults),sessions:Array.isArray(v.sessions)?v.sessions:[],moves:Array.isArray(v.moves)?v.moves:[],ops:Array.isArray(v.ops)?v.ops:[],management37:normalize37(v.management37)};}
+const empty=()=>({version:1,accounts:clone(accountDefaults),sessions:[],moves:[],ops:[],management37:normalize37(null),bank38:normalizeBank38(null)});
+function normalized(v){if(!v||typeof v!=='object'||v.version!==1)return empty();return {version:1,accounts:Array.isArray(v.accounts)&&v.accounts.length?v.accounts:clone(accountDefaults),sessions:Array.isArray(v.sessions)?v.sessions:[],moves:Array.isArray(v.moves)?v.moves:[],ops:Array.isArray(v.ops)?v.ops:[],management37:normalize37(v.management37),bank38:normalizeBank38(v.bank38)};}
 mergeFinanceConfig=function(v){const cfg=oldMerge(v);if(v&&v[F]&&v[F].version===1)cfg[F]=normalized(clone(v[F]));return cfg;};
 const model=()=>normalized(store.financeConfig?.[F]); 
 const writable=()=>{store.financeConfig=mergeFinanceConfig(store.financeConfig);if(!store.financeConfig[F])store.financeConfig[F]=empty();return store.financeConfig[F];};
@@ -4574,7 +4574,7 @@ const cashDate=r=>r.settlement?.date||'', receiptName=p=>String(p.patient||p.pat
 const legacyPay=p=>p.status==='pago'&&!p.f33&&!nativeVoid(p), legacyExp=e=>paid(e)&&(!e.f33||!e.f33.settlement);
 const displayDate=d=>dateOK(d)?dayDisplay(d):'Sem data';
 let ux={owner:'',tab:'home',date:T(),month:T().slice(0,7),query:'',filter:'all',acct:'all',sub:'receive',form:null,notice:'',level:'',busy:false,readBusy:false,chargesReady:false,chargeError:false,selected:'',patientSearch:'',report:'result'};
-function resetOwner(){const key=ADMIN()?by():'';if(key!==ux.owner){ux={owner:key,tab:'home',date:T(),month:T().slice(0,7),query:'',filter:'all',acct:'all',sub:'receive',form:null,notice:'',level:'',busy:false,readBusy:false,chargesReady:false,chargeError:false,selected:'',patientSearch:'',report:'result'};}return key;}
+function resetOwner(){const key=ADMIN()?by():'';if(key!==ux.owner){if(typeof bankUX38==='function')bankUX38();ux={owner:key,tab:'home',date:T(),month:T().slice(0,7),query:'',filter:'all',acct:'all',sub:'receive',form:null,notice:'',level:'',busy:false,readBusy:false,chargesReady:false,chargeError:false,selected:'',patientSearch:'',report:'result'};}return key;}
 const active=()=>ADMIN()&&state.staffTab==='financeiro'&&!state.recordOnly&&!state.directAttendance;
 let renderingFin=false;const repaint=()=>{if(active()){renderingFin=true;try{render();}finally{renderingFin=false;}}};
 function tell(msg,level=''){ux.notice=msg;ux.level=level;repaint();}
@@ -4798,10 +4798,281 @@ function managementView37(rows,m){const cfg=planned37(m),items=planMonth37(ux.mo
  out+=card('Ajustar planejamento','<div class="f33-list">'+cfg.items.map(x=>'<article class="f33-row"><div class="f33-row-main"><strong>'+H(x.label)+'</strong><label class="f33-check"><input type="checkbox" id="f33-m37-on-'+A(x.id)+'" '+(x.enabled?'checked':'')+'>Incluir</label></div>'+field('Valor previsto (R$)',amt('m37-amt-'+x.id,x.amount/100))+field('Vence no dia',input('m37-day-'+x.id,x.day,'number','min="1" max="31" step="1"'))+'</article>').join('')+'</div><div class="f33-form">'+field('Margem contribuição (%)',input('m37-margin',cfg.margin??'','number','min="0.01" max="100" step="0.01"'))+field('Horas produtivas / mês',input('m37-hours',cfg.hours??'','number','min="1" max="744" step="1"'))+field('Meta de entradas líquidas (R$)',amt('m37-goal',cfg.goal/100))+field('Reserva desejada (R$)',amt('m37-reserve',cfg.reserve/100))+'</div>','Valores podem ser ajustados. Mudanças não alteram despesas previamente lançadas.',B('plan37-save','Salvar parâmetros','','primary'));
  return out;}
 
+/* LIRA 3.8 — Banco PJ. Importação local; conciliação explícita e rastreável. */
+const bankLimit38=6000, fileLimit38=1500;
+function normalizeBank38(v){
+ const b=v&&v.version===1?v:{};
+ return {version:1,entries:Array.isArray(b.entries)?b.entries:[],imports:Array.isArray(b.imports)?b.imports:[],bindings:b.bindings&&typeof b.bindings==='object'&&!Array.isArray(b.bindings)?b.bindings:{},history:Array.isArray(b.history)?b.history:[]};
+}
+const bank38=(m=model())=>m.bank38;
+let bux38={owner:'',account:'',preview:null,filter:'pending',search:'',page:0,selected:'',loading:false};
+function bankUX38(){
+ const key=ADMIN()?by():'';
+ if(key!==bux38.owner)bux38={owner:key,account:'',preview:null,filter:'pending',search:'',page:0,selected:'',loading:false};
+ const banks=model().accounts.filter(a=>a.type==='bank');
+ if(!banks.some(a=>a.id===bux38.account))bux38.account=banks.find(configured)?.id||banks[0]?.id||'';
+ return bux38;
+}
+function clean38(v,n=240){return String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);}
+function fold38(v){return clean38(v,1000).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function date38(v,ofx=false){
+ const s=String(v??'').trim();let d='';
+ if(ofx){const m=s.match(/^(\d{4})(\d{2})(\d{2})(?:\d|$)/);if(m)d=m[1]+'-'+m[2]+'-'+m[3];}
+ else if(/^\d{4}-\d{2}-\d{2}(?:$|[ T])/.test(s))d=s.slice(0,10);
+ else {const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:$|\s)/);if(m)d=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');}
+ if(!d||!dateOK(d)||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d||d>T())throw Error('Data inválida ou futura.');
+ return d;
+}
+function money38(v,ofx=false){
+ let s=String(v??'').trim().replace(/R\$|BRL/gi,'').replace(/[\s\u00a0]/g,''),neg=false;
+ if(/^\(.*\)$/.test(s)){s=s.slice(1,-1);neg=true;}
+ if(/^[+-]/.test(s)){if(neg)throw Error('Sinal monetário inválido.');neg=s[0]==='-';s=s.slice(1);}
+ if(!ofx&&s.includes(',')){
+   if(/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+   else if(/^\d+,\d{1,2}$/.test(s))s=s.replace(',','.');
+   else throw Error('Valor monetário ambíguo.');
+ }
+ if(!/^\d+(?:\.\d{1,2})?$/.test(s))throw Error('Valor monetário inválido; use centavos explícitos.');
+ const [a,b='']=s.split('.'),n=Number(a)*100+Number(b.padEnd(2,'0'));
+ if(!integer(n))throw Error('Valor acima do limite.');
+ return neg?-n:n;
+}
+function xml38(s){return String(s||'').replace(/&(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/gi,x=>{const k=x.slice(1,-1);if(k[0]==='#'){const n=k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1));return n>=32&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):' ';}return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}[k.toLowerCase()]||x;});}
+function tag38(s,key){const m=s.match(new RegExp('<'+key+'(?:\\s[^>]*)?>\\s*([^<\\r\\n]+)','i'));return m?xml38(m[1].trim()):'';}
+function source38(s){ // account fingerprint (not a credential, no full account number stored)
+ let a=2166136261,b=5381;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b,33)^s.charCodeAt(i);}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');
+}
+function row38(date,amount,desc,ref='',type=''){
+ if(!amount)throw Error('Movimentação sem valor.');
+ return {date,amount,desc:clean38(String(desc??'').replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,'[CPF oculto]').replace(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g,'[CNPJ oculto]').replace(/\b\d{9,}\b/g,'[número oculto]'))||'Sem descrição',ref:clean38(ref,160)?source38(clean38(ref,160)):'',type:clean38(type,30)};
+}
+function parseOFX38(text){
+ if(!/<OFX(?:\s|>)/i.test(text))throw Error('Arquivo OFX inválido.');
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('OFX com declaração não suportada.');
+ const blocks=[...text.matchAll(/<STMTTRN(?:\s[^>]*)?>[\s\S]*?<\/STMTTRN\s*>/gi)];
+ if(!blocks.length||blocks.length>fileLimit38)throw Error('O OFX deve conter de 1 a '+fileLimit38+' movimentações completas.');
+ if((text.match(/<STMTTRN(?:\s[^>]*)?>/gi)||[]).length!==blocks.length)throw Error('OFX incompleto; exporte novamente.');
+ const accs=[...text.matchAll(/<(BANKACCTFROM|CCACCTFROM)\b[^>]*>[\s\S]*?<\/\1\s*>/gi)];
+ if((text.match(/<STMTRS(?:\s|>)/gi)||[]).length>1||accs.length>1||/<CCACCTFROM\b/i.test(text)||/<CCSTMTRS\b/i.test(text))throw Error('Importe extrato de uma única conta corrente, não fatura de cartão.');
+ const acc=accs[0]?.[0]||'',num=tag38(acc,'ACCTID'),bank=tag38(acc,'BANKID');
+ const currency=tag38(text,'CURDEF');if(currency&&currency.toUpperCase()!=='BRL')throw Error('Somente extratos em reais (BRL).');
+ const rows=[],errors=[];
+ blocks.forEach((b,i)=>{try{const x=b[0],date=date38(tag38(x,'DTPOSTED'),true),amount=money38(tag38(x,'TRNAMT'),true),name=tag38(x,'NAME'),memo=tag38(x,'MEMO');rows.push(row38(date,amount,[name,memo===name?'':memo].filter(Boolean).join(' · '),tag38(x,'FITID'),tag38(x,'TRNTYPE')));}catch(e){errors.push({line:i+1,error:e.message});}});
+ let closing=null;const bl=text.match(/<LEDGERBAL\b[^>]*>[\s\S]*?<\/LEDGERBAL\s*>/i)?.[0];if(bl)try{closing={amount:money38(tag38(bl,'BALAMT'),true),date:date38(tag38(bl,'DTASOF'),true)};}catch{}
+ return {format:'OFX',rows,errors,source:num?source38([bank,tag38(acc,'BRANCHID'),num,tag38(acc,'ACCTTYPE')].join('|')):'',closing};
+}
+function splitCSV38(s,sep){
+ const out=[];let row=[],field='',quote=false,closed=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(quote){if(c==='"'){if(s[i+1]==='"'){field+='"';i++;}else{quote=false;closed=true;}}else field+=c;continue;}
+  if(c==='"'&&!field.trim()&&!closed){field='';quote=true;continue;}
+  if(c===sep){row.push(field.trim());field='';closed=false;continue;}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field.trim());if(row.some(Boolean))out.push(row);row=[];field='';closed=false;if(out.length>fileLimit38+30)throw Error('CSV muito extenso. Exporte um período menor.');continue;}
+  if(closed&&!/\s/.test(c))throw Error('CSV com aspas malformadas.');
+  field+=c;
+ }
+ if(quote)throw Error('CSV com aspas não fechadas.');row.push(field.trim());if(row.some(Boolean))out.push(row);return out;
+}
+function parseCSV38(text){
+ const defs={date:['data','data lancamento','data do lancamento','data movimento','data movimentacao','data da movimentacao','data transacao','data da transacao','date','transaction date','dtposted'],desc:['descricao','descricao da transacao','historico','lancamento','movimentacao','detalhes','description','memo','titulo'],value:['valor','valor r','valor brl','valor da transacao','amount','value','valor liquido','valor liquido r','valor movimentacao'],ref:['identificador','id','fitid','id transacao','id da transacao','transaction id'],credit:['credito','creditos','credit','entrada','entradas','valor credito','valor entrada'],debit:['debito','debitos','debit','saida','saidas','valor debito','valor saida'],type:['tipo','tipo de transacao','tipo de movimentacao','natureza','tipo lancamento','direction','type']};
+ let table,cols,at=-1;
+ for(const sep of [';',',','\t']){
+  let t;try{t=splitCSV38(text,sep);}catch{continue;}
+  for(let i=0;i<Math.min(t.length,15);i++){const h=t[i].map(fold38),c=Object.fromEntries(Object.entries(defs).map(([k,a])=>[k,h.findIndex(x=>a.includes(x))]));if(c.date>=0&&c.desc>=0&&(c.value>=0||c.credit>=0&&c.debit>=0)){table=t;cols=c;at=i;break;}}
+  if(table)break;
+ }
+ if(!table)throw Error('Cabeçalho CSV não reconhecido. Use Data, Descrição, Valor (com sinal) e, se houver, Identificador. Prefira OFX.');
+ const rows=[],errors=[];
+ for(let i=at+1;i<table.length;i++){const line=table[i],get=k=>cols[k]>=0?line[cols[k]]??'':'';
+  try{if(line.length!==table[at].length)throw Error('Número de colunas diferente do cabeçalho.');
+   const d=date38(get('date')),typ=fold38(get('type'));let a;
+   if(cols.credit>=0&&cols.debit>=0){const cr=get('credit')?money38(get('credit')):0,db=get('debit')?money38(get('debit')):0;if(cr<0||cr&&db)throw Error('Crédito/débito inconsistente.');a=cr||-Math.abs(db);}
+   else{a=money38(get('value'));if(/^(debito|saida|d|debit|pix enviado|transferencia enviada|pagamento|compra)$/.test(typ))a=-Math.abs(a);else if(/^(credito|entrada|c|credit|pix recebido|transferencia recebida)$/.test(typ)&&a<0)throw Error('Crédito com valor negativo.');}
+   rows.push(row38(d,a,get('desc'),get('ref'),get('type')));
+  }catch(e){errors.push({line:i+1,error:e.message});}
+ }
+ if(rows.length>fileLimit38)throw Error('Exporte até '+fileLimit38+' linhas por arquivo.');
+ return {format:'CSV',rows,errors,source:'',closing:null};
+}
+function decodeBank38(bytes){const arr=new Uint8Array(bytes);if(arr[0]===255&&arr[1]===254)return new TextDecoder('utf-16le').decode(arr);if(arr[0]===254&&arr[1]===255)return new TextDecoder('utf-16be').decode(arr);try{return new TextDecoder('utf-8',{fatal:true}).decode(arr);}catch{return new TextDecoder('windows-1252').decode(arr);}}
+function sig38(r){return [r.date,r.amount,fold38(r.desc)].join('|');}
+function inspectBank38(p,acct,m=model()){
+ const a=account(acct,m);if(!configured(a)||a.type!=='bank')throw Error('Configure primeiro o saldo inicial da conta PJ.');
+ const b=bank38(m);if(p.source&&(b.bindings[acct]&&b.bindings[acct]!==p.source||Object.entries(b.bindings).some(([k,v])=>k!==acct&&v===p.source)))throw Error('Este OFX parece pertencer a outra conta já vinculada. Confira a conta escolhida.');
+ const existing=b.entries.filter(x=>x.account===acct),seenRefs=new Map(),count=new Map(),fresh=[],duplicates=[],conflicts=[];
+ for(const x of p.rows){
+  if(x.date<a.start){conflicts.push({row:x,reason:'Anterior à data-base da conta'});continue;}
+  const sig=sig38(x),pos=(count.get(sig)||0)+1;count.set(sig,pos);
+  const ref=x.ref;
+  if(ref&&seenRefs.has(ref)){const prior=seenRefs.get(ref);(sig38(prior)===sig?duplicates:conflicts).push({row:x,reason:'Identificador repetido no arquivo'});continue;}
+  if(ref)seenRefs.set(ref,x);
+  const matches=existing.filter(y=>sig38(y)===sig);
+  const exact=ref&&existing.find(y=>y.ref===ref&&y.format===p.format);
+  if(exact){(exact.date===x.date&&exact.amount===x.amount?duplicates:conflicts).push({row:x,reason:'Identificador já importado'});continue;}
+  // Sem identificador confiável, colisões não viram novos lançamentos silenciosamente.
+  if(matches.length&&(p.format!=='OFX'||!ref||matches.some(y=>!y.ref||y.format!==p.format))){
+   conflicts.push({row:x,reason:'Possível duplicidade em outro extrato; conferir no histórico'});continue;
+  }
+  // OFX com FITIDs distintos pode representar duas transações iguais; CSV sem ID mantém as ocorrências da exportação.
+  fresh.push({...x,occurrence:pos});
+ }
+ return {fresh,duplicates,conflicts};
+}
+function importBank38(p,acct,m){
+ if(p.errors.length)throw Error('Corrija as linhas inválidas e reexporte o arquivo antes de importar.');
+ const q=inspectBank38(p,acct,m),b=bank38(m);if(!q.fresh.length)throw Error('Nenhuma movimentação nova elegível. Revise duplicidades ou conflitos.');
+ if(b.entries.length+q.fresh.length>bankLimit38)throw Error('Limite de histórico atingido. Exporte seu backup e solicite revisão do armazenamento; não apague dados.');
+ const id=uid('import38'),at=now(),entries=q.fresh.map(r=>({...r,id:uid('bank38'),account:acct,format:p.format,batch:id,at,by:by()}));
+ b.entries.push(...entries);if(p.source)b.bindings[acct]=p.source;
+ b.imports.push({id,account:acct,format:p.format,count:entries.length,duplicates:q.duplicates.length,conflicts:q.conflicts.length,from:entries.map(r=>r.date).sort()[0],to:entries.map(r=>r.date).sort().at(-1),closing:p.closing,at,by:by()});
+ return {message:entries.length+' linha(s) importada(s); '+(q.duplicates.length+q.conflicts.length)+' não importada(s). Nada foi lançado no caixa.',verify:s=>{const b=s.financeConfig[F].bank38;return b.imports.some(i=>i.id===id)&&entries.every(x=>b.entries.some(y=>y.id===x.id));}};
+}
+const days38=(a,b)=>Math.abs((Date.parse(a)-Date.parse(b))/86400000);
+const key38=r=>r.type+'|'+r.id;
+function linked38(e,rows=ledger()){return !!e.link&&rows.some(r=>key38(r)===e.link.key&&r.amount===e.amount&&r.account===e.account&&r.date===e.link.ledgerDate);}
+const words38=s=>fold38(s).split(' ').filter(x=>x.length>=3&&!['pix','pagamento','recebimento','transferencia','banco','credito','debito','cartao','conta','compra','despesa','fatura','deposito','para','pelo','pago','outros'].includes(x));
+function strong38(a,b){const x=words38(a),y=words38(b);return y.length>=2&&y.every(w=>x.includes(w))&&new Set(y).size>=2;}
+function proposals38(e,m=model(),rows=ledger(m)){
+ const b=bank38(m),used=new Set(b.entries.filter(x=>x.id!==e.id&&x.link).map(x=>x.link.key));
+ const list=[];
+ for(const r of rows){if(r.account!==e.account||r.amount!==e.amount||used.has(key38(r))||days38(r.date,e.date)>31)continue;
+  list.push({kind:'link',id:key38(r),label:r.label+' · '+displayDate(r.date)+' · '+labelType[r.type],score:(r.date===e.date?4:days38(r.date,e.date)<=3?2:0)+(strong38(e.desc,r.label)?5:0),strong:r.date===e.date&&strong38(e.desc,r.label)});
+ }
+ if(e.amount<0){
+  for(const x of expRows()){if(expVoid(x)||x.f33?.settlement||cents(x.value)!==-e.amount||days38(expDue(x),e.date)>31)continue;list.push({kind:'expense',id:String(x.id),label:'Baixar '+x.desc+' · '+displayDate(expDue(x)),score:3+(strong38(e.desc,x.desc)?5:0),strong:false});}
+ }else{
+  for(const {p,x} of cardPending()){if(x.account!==e.account||x.gross-x.fee!==e.amount||days38(x.expectedDate,e.date)>31)continue;list.push({kind:'card',id:String(p.id)+'|'+x.id,label:'Repasse '+receiptName(p)+' · '+x.index+'/'+x.count+' · '+displayDate(x.expectedDate),score:3,strong:false});}
+  for(const p of pendingPayments()){const person=patientOfPayment(p);if(!person||remaining(p)<e.amount||!strong38(e.desc,person.name))continue;list.push({kind:'debt',id:String(p.id),label:'Receber de '+person.name+' · saldo '+price(remaining(p)),score:remaining(p)===e.amount?7:4,strong:false});}
+  for(const p of payRows().filter(legacyPay)){if(billed(p)!==e.amount||days38(p.paidDate||p.date,e.date)>31||p.method==='Dinheiro')continue;list.push({kind:'legacy',id:String(p.id),label:'Histórico '+receiptName(p)+' · '+displayDate(p.paidDate||p.date),score:3+(strong38(e.desc,receiptName(p))?5:0),strong:false});}
+ }
+ return list.sort((a,b)=>b.score-a.score||a.label.localeCompare(b.label));
+}
+function strongMatches38(m=model(),acct=''){
+ const b=bank38(m),rows=ledger(m),suggestions=[];
+ for(const e of b.entries.filter(x=>!x.link&&!x.ignored&&(!acct||x.account===acct))){if(!rows.some(r=>r.account===e.account&&r.amount===e.amount&&r.date===e.date&&strong38(e.desc,r.label)))continue;const p=proposals38(e,m,rows);if(p.length===1&&p[0].strong&&p[0].kind==='link')suggestions.push({e,choice:p[0]});}
+ return suggestions.filter(x=>suggestions.filter(y=>y.choice.id===x.choice.id).length===1&&b.entries.filter(y=>y.account===x.e.account&&!y.link&&!y.ignored&&y.amount===x.e.amount&&days38(y.date,x.e.date)<=31).length===1);
+}
+function recordLink38(e,r,kind){e.link={key:key38(r),kind,at:now(),by:by(),ledgerDate:r.date};delete e.ignored;}
+function reconcileBank38(id,choice,m,details={}){
+ const b=bank38(m),e=b.entries.find(x=>x.id===id);if(!e||e.link||e.ignored)throw Error('Linha indisponível ou já conciliada.');
+ validateSettlement(e.account,e.date);if(e.date<account(e.account,m).start)throw Error('Movimentação anterior à data-base.');
+ const oldRows=ledger(m),kind=choice.kind;
+ let r,operation;
+ if(kind==='link'){
+  r=oldRows.find(x=>key38(x)===choice.id&&x.account===e.account&&x.amount===e.amount);
+  if(!r||days38(r.date,e.date)>31||b.entries.some(x=>x.link?.key===key38(r)))throw Error('Movimento já conciliado, valor/data divergente ou inexistente.');
+ }else{
+  // Reutiliza as mesmas operações financeiras do ERP. Nada é gravado se uma etapa falhar.
+  const proposals=proposals38(e,m,oldRows);
+  if(['expense','card','debt','legacy'].includes(kind)&&!proposals.some(x=>x.kind===kind&&x.id===choice.id))throw Error('A sugestão mudou. Atualize a conciliação.');
+  if(kind==='expense'){operation=settleExpense({id:choice.id,date:e.date,account:e.account});}
+  else if(kind==='card'){const [id,part]=choice.id.split('|');operation=settleCard({id,part,date:e.date,account:e.account,amount:e.amount/100,reason:''});}
+  else if(kind==='legacy'){const p=payment(choice.id);operation=reviewPayment({id:choice.id,date:e.date,account:e.account,amount:e.amount/100,status:'settled',card:isCard(p.method)});}
+  else if(kind==='debt'){
+   const p=payment(choice.id),person=patientOfPayment(p);
+   operation=saveReceipt({payId:p.id,patientId:person.id,status:'receive',gross:p.gross,discount:p.discount,saleDate:p.date,description:p.f33?.description||p.notes||'Recebimento',paymentDate:e.date,receivedAmount:e.amount/100,components:[{method:details.method||'Pix',value:e.amount/100,account:e.account,rate:0,count:1,date:e.date}]});
+  }else if(kind==='newexpense'){
+   if(/\b(fatura|estorno|transferencia entre contas|reembolso)\b/.test(fold38(e.desc)))throw Error('Fatura, estorno ou transferência exige revisão no fluxo financeiro original.');
+   if(e.amount>=0||!details.label?.trim()||!categories.includes(details.category))throw Error('Informe descrição e categoria da despesa.');
+   if(proposals.length)throw Error('Há lançamentos compatíveis. Confira-os antes de cadastrar nova despesa.');
+   operation=addExpense33({desc:details.label,value:-e.amount/100,cat:details.category,type:'variavel',date:e.date,due:e.date,paid:true,account:e.account,paidDate:e.date,recurring:false});
+  }else if(kind==='newreceipt'){
+   if(/\b(estorno|reembolso|resgate|aporte|rendimento)\b/.test(fold38(e.desc)))throw Error('Crédito não identificado como atendimento. Revise no fluxo original.');
+   if(e.amount<=0||!patientById(details.patient)||!details.label?.trim())throw Error('Identifique o paciente e a descrição.');
+   if(proposals.length)throw Error('Há lançamentos compatíveis. Confira-os antes de gerar novo recebimento.');
+   operation=saveReceipt({patientId:details.patient,status:'receive',gross:e.amount/100,discount:0,description:details.label,saleDate:e.date,due:e.date,paymentDate:e.date,receivedAmount:e.amount/100,components:[{method:details.method||'Pix',value:e.amount/100,account:e.account,count:1,rate:0,date:e.date}]});
+  }else if(kind==='ownerIn'||kind==='ownerOut'){
+   if((kind==='ownerIn')!==(e.amount>0)||!PROFESSIONALS.some(p=>p.id===details.professional)||!details.label?.trim())throw Error('Informe o sócio e a justificativa.');
+   if(proposals.some(x=>x.kind==='link'))throw Error('Já existe movimentação compatível. Vincule-a antes de criar outra.');
+   operation=moveMoney({moveKind:kind,amount:Math.abs(e.amount)/100,date:e.date,account:e.account,reason:details.label,professional:details.professional},m);
+  }else throw Error('Selecione uma ação válida.');
+  const prior=new Set(oldRows.map(key38)),newRows=ledger(m).filter(x=>!prior.has(key38(x))&&x.account===e.account&&x.date===e.date&&x.amount===e.amount);
+  if(newRows.length!==1)throw Error('Não foi possível identificar exatamente o lançamento criado.');
+  r=newRows[0];
+ }
+ recordLink38(e,r,kind);
+ const expected=e.link.key;
+ return {message:'Conciliação confirmada. '+(kind==='link'?'Vínculo criado sem duplicar o caixa.':'Financeiro atualizado uma única vez.'),verify:s=>s.financeConfig[F].bank38.entries.some(x=>x.id===id&&x.link?.key===expected)&&(!operation?.verify||operation.verify(s))};
+}
+function batchBank38(acct,m){
+ const all=strongMatches38(m,acct);
+ if(!all.length)throw Error('Nenhuma correspondência inequívoca. Revise as sugestões individuais.');
+ const results=all.map(x=>reconcileBank38(x.e.id,x.choice,m));
+ return {message:results.length+' movimentação(ões) vinculada(s), sem alterar os valores do caixa.',verify:s=>results.every(x=>x.verify(s))};
+}
+function undoBank38(id,m,reason){
+ const b=bank38(m),e=b.entries.find(x=>x.id===id);if(!e||!e.link||!reason?.trim())throw Error('Informe motivo para desvincular.');
+ b.history.push({id,link:e.link,reason:clean38(reason),at:now(),by:by()});delete e.link;
+ return {message:'Vínculo removido; o lançamento financeiro foi preservado. Use o fluxo original se precisar estornar.',verify:s=>s.financeConfig[F].bank38.entries.some(x=>x.id===id&&!x.link)};
+}
+function bankView38(rows,m){
+ const u=bankUX38(),b=bank38(m),a=account(u.account,m),all=b.entries.filter(x=>x.account===u.account),pending=all.filter(x=>!x.link),done=all.filter(x=>linked38(x,rows)),broken=all.filter(x=>x.link&&!linked38(x,rows)),suggest=strongMatches38(m,u.account);
+ const selected=all.find(x=>x.id===u.selected),history=b.imports.filter(x=>x.account===u.account).slice().reverse(),last=history.find(x=>x.closing),cmp=last?.closing&&balance(a,rows,last.closing.date);
+ let out='<div class="f33-hero"><div><p>LIRA · Banco PJ</p><h2>'+ (configured(a)?price(balance(a,rows)):'Configure a conta PJ')+'</h2><span>Saldo registrado no ERP · não é consulta ao banco em tempo real</span></div><div class="f33-hero-actions">'+B('go','Configurar contas','data-tab="config"')+B('go','Repasses / histórico','data-tab="reconcile"')+B('b38-export','Exportar conciliação')+'</div></div>';
+ out+='<div class="f33-kpis">'+kpi('A conferir',String(pending.length),price(sum(pending,x=>Math.abs(x.amount)))+' em movimentos','warn')+kpi('Conciliados',String(done.length),'Sem duplicar o caixa','positive')+kpi('Sugestões rápidas',String(suggest.length),'Mesmo valor, data e descrição','blue')+kpi('Vínculos divergentes',String(broken.length),'Conferir alterações no ERP',broken.length?'negative':'')+'</div>';
+ out+=card('1 · Importar extrato', '<div class="f33-form">'+field('Conta de destino',sel('b38-account',accOpts(true),u.account))+field('Extrato OFX ou CSV','<input type="file" id="f33-b38-file" accept=".ofx,.qfx,.csv,text/csv,application/x-ofx" '+(!configured(a)||ux.busy||u.loading?'disabled':'')+'>')+'</div><p class="f33-hint">Baixe o extrato da sua conta PJ no aplicativo do banco. O arquivo é lido no navegador, sem senha bancária, integração paga ou envio a serviços externos. O ERP salva os movimentos aceitos nesta conta interna. Antes de usar extratos reais, confirme a proteção do armazenamento financeiro no Supabase. Confira a conta e os sinais antes de importar.</p>'+(!configured(a)?'<div class="f33-alert warning">Defina a data e o saldo de abertura da conta (saldo imediatamente anterior aos movimentos dessa data).</div>':'')+(u.loading?'<p>Conferindo arquivo…</p>':''));
+ if(u.preview){const p=u.preview;let q;try{q=inspectBank38(p,u.account,m);}catch(e){q=null;out+='<div class="f33-alert warning">'+H(e.message)+'</div>';}
+  if(q){out+=card('Prévia · '+H(p.format),'<div class="f33-summary"><span>Novas linhas</span><strong>'+q.fresh.length+'</strong><span>Créditos novos</span><strong>'+price(sum(q.fresh,x=>x.amount>0?x.amount:0))+'</strong><span>Débitos novos</span><strong>'+price(-sum(q.fresh,x=>x.amount<0?x.amount:0))+'</strong><span>Já importadas / repetidas</span><strong>'+q.duplicates.length+'</strong><span>Possíveis duplicidades / fora da data-base</span><strong>'+q.conflicts.length+'</strong><span>Linhas inválidas</span><strong>'+p.errors.length+'</strong></div><div class="f33-list">'+q.fresh.slice(0,6).map(x=>'<article class="f33-row"><div class="f33-row-main"><strong>'+H(x.desc)+'</strong><small>'+H(displayDate(x.date))+'</small></div><strong>'+price(x.amount)+'</strong></article>').join('')+'</div>'+p.errors.slice(0,8).map(x=>'<p class="f33-hint">Linha '+x.line+': '+H(x.error)+'</p>').join('')+q.conflicts.slice(0,8).map(x=>'<p class="f33-hint">'+H(displayDate(x.row.date)+' · '+x.row.desc+' · '+price(x.row.amount)+' — '+x.reason)+'</p>').join('')+(p.errors.length?'<div class="f33-alert warning">Reexporte o arquivo sem erros. A importação foi bloqueada para não perder linhas.</div>':'')+(!p.errors.length&&q.fresh.length?B('b38-import','Confirmar importação','','primary'):'')+B('b38-cancel','Descartar prévia'),'Nenhum saldo muda nesta etapa. '+(q.conflicts.length?'As linhas em conflito não serão adicionadas; confira no extrato e no histórico.':''));}}
+ if(last&&cmp!==null&&cmp!==false&&cmp!==undefined)out+=card('Conferência de saldo · '+displayDate(last.closing.date),'<div class="f33-summary"><span>Saldo informado no OFX</span><strong>'+price(last.closing.amount)+'</strong><span>Saldo ERP naquela data</span><strong>'+price(cmp)+'</strong><span>Diferença (banco − ERP)</span><strong>'+price(last.closing.amount-cmp)+'</strong></div>','A diferença pode incluir movimentos ainda não lançados, datas distintas ou saldo de abertura incorreto. Não gera ajuste automático.');
+ out+=card('2 · Conciliar movimentos', '<div class="f33-form">'+field('Exibir',sel('b38-filter',[['pending','A conferir'],['done','Conciliados'],['broken','Vínculos divergentes'],['all','Todos'] ],u.filter))+field('Busca',input('b38-search',u.search))+'</div>'+B('b38-search','Filtrar')+(suggest.length?B('b38-batch','Vincular '+suggest.length+' correspondências seguras','','primary'):'')+'<p class="f33-hint">A associação automática em lote só vincula movimentos já existentes, únicos, de mesma data, valor e descrição identificável. Não cria receita nem despesa.</p>');
+ const filtered=all.filter(x=>(u.filter==='all'||u.filter==='pending'&&!x.link||u.filter==='done'&&linked38(x,rows)||u.filter==='broken'&&x.link&&!linked38(x,rows))&&(!u.search||fold38(x.desc+' '+x.date+' '+(x.amount/100)).includes(fold38(u.search)))).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ const pages=Math.max(1,Math.ceil(filtered.length/35));u.page=Math.max(0,Math.min(u.page,pages-1));
+ out+= '<div class="f33-list">'+(filtered.length?filtered.slice(u.page*35,u.page*35+35).map(e=>{const ps=e.link?[]:proposals38(e,m,rows),match=ps[0],status=e.link?(linked38(e,rows)?tag('Conciliado','good'):tag('Divergente','warn')):match?tag(ps.length===1?'Sugestão':'Conferir '+ps.length,'warn'):tag('Sem vínculo','muted');
+ return '<article class="f33-row"><span class="f33-mark '+(e.amount>0?'pos':'neg')+'">'+(e.amount>0?'↙':'↗')+'</span><div class="f33-row-main"><strong>'+H(e.desc)+'</strong><small>'+H(displayDate(e.date)+(match?' · '+match.label:''))+'</small></div><strong class="f33-money '+(e.amount>0?'pos':'neg')+'">'+price(e.amount)+'</strong>'+status+B('b38-select',e.link?'Detalhes':'Conferir',dAttr(e.id),e.link?'ghost':'primary')+'</article>';}).join(''):emptyView('Nenhum movimento neste filtro.'))+'</div><div class="f33-head">'+B('b38-prev','Anterior')+'<small>Página '+(u.page+1)+' de '+pages+' · '+filtered.length+' linhas</small>'+B('b38-next','Próxima')+'</div>';
+ if(selected){
+  if(selected.link)out+=card('Detalhe do vínculo', '<p>'+H(selected.desc)+' · '+price(selected.amount)+' · '+H(displayDate(selected.date))+'</p><p class="f33-hint">Vínculo: '+H(selected.link.key)+' · '+H(selected.link.by)+'</p>'+field('Motivo para desvincular',input('b38-reason',''))+B('b38-unlink','Desvincular',dAttr(selected.id))+B('b38-close','Fechar'),'Desvincular não estorna nem exclui o lançamento no caixa.');
+  else{const ps=proposals38(selected,m,rows),opts=[['','Selecione a operação'],...ps.map(x=>[x.kind+'|'+x.id,x.label])];
+   if(!ps.length){if(selected.amount<0)opts.push(['newexpense','Registrar despesa paga']);else opts.push(['newreceipt','Registrar recebimento de paciente']);}
+   if(!ps.some(x=>x.kind==='link'))opts.push([selected.amount>0?'ownerIn':'ownerOut',selected.amount>0?'Aporte de sócio':'Retirada de sócio']);
+   out+=card('3 · Confirmar movimentação','<p><strong>'+H(selected.desc)+'</strong> · '+price(selected.amount)+' · '+H(displayDate(selected.date))+'</p><div class="f33-form">'+field('Operação',sel('b38-choice',opts,ps.length===1?opts[1][0]:''),true)+field('Descrição / justificativa',input('b38-label',selected.desc),true)+field('Categoria (nova despesa)',sel('b38-category',categories,'Outros'))+field('Paciente (novo recebimento)',sel('b38-patient',[['','Selecione'],...(store.patients||[]).map(p=>[p.id,p.name])],''))+field('Forma (recebimento)',sel('b38-method',['Pix','Transferência','Boleto','Outro'],'Pix'))+field('Sócio (aporte / retirada)',sel('b38-professional',profOpts(),''))+'</div><label class="f33-check"><input id="f33-b38-confirm" type="checkbox"> Conferi a origem do movimento, o paciente/conta e que não será duplicado. Fatura, transferência ou reembolso não é nova receita/despesa automaticamente.</label><div class="f33-head">'+B('b38-confirm','Confirmar e salvar',dAttr(selected.id),'primary')+B('b38-close','Cancelar')+'</div><p class="f33-hint">Acordos e parcelas da área Cobranças devem ser baixados no fluxo original. Transferências entre contas, estornos e ajustes também devem ser registrados primeiro no módulo original; depois volte para vincular. Débitos parciais exigem confirmação do paciente.</p>', '',B('go','Receber por paciente','data-tab="receive"'));}
+ }
+ out+=card('Histórico de importações',history.length?'<div class="f33-list">'+history.slice(0,12).map(x=>'<article class="f33-row"><div class="f33-row-main"><strong>'+H(x.format+' · '+displayDate(x.from)+' a '+displayDate(x.to))+'</strong><small>'+H(x.at.slice(0,10)+' · '+x.count+' importadas · '+(x.duplicates+x.conflicts)+' ignoradas/conflitos')+'</small></div>'+tag('Importado','good')+'</article>').join('')+'</div>':emptyView('Nenhum extrato importado.'));
+ return out;
+}
+async function bankFile38(file){
+ const u=bankUX38(),owner=by(),acct=u.account;if(!ADMIN()||ux.busy||!file)return;
+ u.preview=null;if(file.size>2*1024*1024)return tell('Arquivo acima de 2 MB. Exporte períodos menores.','warning');u.loading=true;repaint();
+ try{const s=decodeBank38(await file.arrayBuffer()).replace(/^\ufeff/,'');const p=/<OFX(?:\s|>)/i.test(s)?parseOFX38(s):parseCSV38(s);if(!ADMIN()||owner!==by()||u!==bankUX38()||acct!==u.account)return;u.preview=p;ux.notice='Prévia pronta. Confira a conta e as linhas.';ux.level='';}
+ catch(e){if(ADMIN()&&owner===by()){ux.notice=e.message;ux.level='warning';}}finally{u.loading=false;if(ADMIN()&&owner===by())repaint();}
+}
+function bankEvent38(a,id){
+ const u=bankUX38();
+ if(a==='b38-export'){return exportBank38(u.account);}
+ if(a==='b38-cancel'){u.preview=null;repaint();return;}
+ if(a==='b38-import'){if(!u.preview)return;const p=clone(u.preview),acct=u.account;if(!confirm('Confira os sinais dos valores (créditos positivos, débitos negativos). Importar as novas linhas para '+accountName(acct)+'? Nenhum lançamento de caixa será criado.'))return;return mutate('importou extrato PJ 3.8',m=>importBank38(p,acct,m)).then(()=>{if(ux.level==='success'&&u===bankUX38()){u.preview=null;u.filter='pending';u.page=0;repaint();}});}
+ if(a==='b38-batch'){const acct=u.account;if(!confirm('Vincular somente correspondências fortes e únicas com lançamentos existentes? Nenhum valor será lançado novamente.'))return;return mutate('conciliou extrato em lote 3.8',m=>batchBank38(acct,m));}
+ if(a==='b38-search'){u.search=E('f33-b38-search')?.value||'';u.filter=E('f33-b38-filter')?.value||'pending';u.page=0;repaint();return;}
+ if(a==='b38-prev'||a==='b38-next'){u.page+=a==='b38-prev'?-1:1;repaint();return;}
+ if(a==='b38-close'){u.selected='';repaint();return;}
+ if(a==='b38-select'){u.selected=id;repaint();setTimeout(()=>{const el=E('f33-b38-choice')||E('f33-b38-reason');el?.scrollIntoView({block:'center',behavior:'smooth'});},0);return;}
+ if(a==='b38-unlink'){const reason=E('f33-b38-reason')?.value;if(!reason?.trim())return tell('Informe o motivo.','warning');if(confirm('Remover apenas o vínculo? O caixa não será alterado.'))return mutate('desvinculou extrato 3.8',m=>undoBank38(id,m,reason));return;}
+ if(a==='b38-confirm'){
+  const v=E('f33-b38-choice')?.value||'',split=v.indexOf('|'),kind=split<0?v:v.slice(0,split),choice={kind,id:split<0?'':v.slice(split+1)},details={label:E('f33-b38-label')?.value,category:E('f33-b38-category')?.value,patient:E('f33-b38-patient')?.value,method:E('f33-b38-method')?.value,professional:E('f33-b38-professional')?.value};
+  if(!kind||!E('f33-b38-confirm')?.checked)return tell('Selecione a operação e confirme a conferência.','warning');
+  return mutate('conciliou movimento PJ 3.8',m=>reconcileBank38(id,choice,m,details),kind==='newreceipt'||kind==='debt').then(()=>{if(ux.level==='success'&&u===bankUX38()){u.selected='';repaint();}});
+ }
+}
+
+function bankFields38(){
+ const el=E('f33-b38-choice');if(!el)return;
+ const k=el.value.split('|')[0];
+ for(const [id,allow] of Object.entries({label:['newreceipt','newexpense','ownerIn','ownerOut'],category:['newexpense'],patient:['newreceipt'],method:['newreceipt','debt'],professional:['ownerIn','ownerOut']})){
+   const field=E('f33-b38-'+id)?.closest('label');if(field)field.style.display=allow.includes(k)?'':'none';
+ }
+}
+
+function exportBank38(acct){
+ const entries=bank38().entries.filter(x=>x.account===acct),rows=ledger();
+ if(!entries.length)return tell('Não há extratos importados nesta conta.','warning');
+ const data=[['Data banco','Conta','Descrição','Valor (R$)','Situação','Data ERP','Vínculo','Importação'],...entries.map(e=>[e.date,accountName(acct),e.desc,(e.amount/100).toFixed(2).replace('.',','),e.link?(linked38(e,rows)?'Conciliado':'Divergente'):'A conferir',e.link?.ledgerDate||'',e.link?.key||'',e.batch])].map(r=>r.map(csvCell).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ILR_Conciliacao_PJ_'+T()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function home(rows,m){const stats=monthStats(ux.month,rows),todayRows=rows.filter(r=>r.date===T()),accounts=m.accounts.map(a=>[a,balance(a,rows)]),allConfigured=accounts.every(x=>x[1]!==null),saldo=sum(accounts,x=>x[1]),waiting=cardPending(),pending=pendingPayments(),due=pendingExpenses(),pends=sum(pending,remaining),payable=sum(due,x=>cents(x.value)),charges=sum(state.chargeItems||[],x=>cents(chargeRemaining(x))),s=session(T(),m),oldN=payRows().filter(legacyPay).length+expRows().filter(legacyExp).length;
  let out='<div class="f33-hero"><div><p>Hoje · '+H(displayDate(T()))+'</p><h2>'+ (allConfigured?price(saldo):'Configure suas contas')+'</h2><span>'+(allConfigured?'Saldo registrado nas contas; sem acesso ao extrato bancário.':'Informe o saldo inicial para acompanhar o dinheiro real.')+'</span></div><div class="f33-hero-actions">'+B('go','＋ Receber','data-tab="receive"','primary')+B('new-expense','＋ Despesa')+B('go','⇄ Transferir','data-tab="cash" data-newmove="1"')+'</div></div>';
  out+='<div class="f33-kpis">'+kpi('Entradas hoje',price(sum(todayRows,r=>income(r)?r.amount:0)),'Recebimentos efetivos','positive')+kpi('Saídas hoje',price(-sum(todayRows,r=>outgo(r)?r.amount:0)),'Despesas efetivas','negative')+kpi('A receber',price(pends+(ux.chargesReady?charges:0)),ux.chargesReady?'Clientes · saldo registrado':'Recebíveis avulsos · cobranças não conferidas','warn')+kpi('Cartões a depositar',price(sum(waiting,({x})=>x.gross-x.fee)),'Previsão de repasse','blue')+'</div>';
  out+='<div class="f33-pair">'+card('Caixa físico', '<div class="f33-big-line">'+tag(s?.status==='open'?'ABERTO':s?.status==='closed'?'FECHADO':'NÃO ABERTO',s?.status==='open'?'good':'muted')+'<strong>'+(s?.status==='open'?price(cashSessionCalc(s,rows).expected):s?.close?price(s.close.actual):balance(account('cash'),rows)===null?'—':price(balance(account('cash'),rows)))+'</strong></div><p class="f33-hint">Somente dinheiro físico, não Pix ou cartão.</p>'+B('go',s?.status==='open'?'Conferir e fechar caixa':'Abrir / consultar caixa','data-tab="cash"','primary'),'',B('go','Histórico','data-tab="cash"'))+card('Contas e pendências','<div class="f33-summary"><span>Despesas a pagar</span><strong>'+price(payable)+'</strong><span>Vencidas</span><strong class="neg">'+price(sum(due.filter(e=>expDue(e)<T()),e=>cents(e.value)))+'</strong><span>Registros antigos a conferir</span><strong>'+oldN+'</strong></div>'+B('go','Contas a pagar','data-tab="pay"')+B('go','Conciliação','data-tab="reconcile"'),'','')+'</div>';
+ out+=card('Banco PJ', '<div class="f33-summary"><span>Extrato a conferir</span><strong>'+bank38(m).entries.filter(e=>!e.link).length+'</strong><span>Vínculos divergentes</span><strong>'+bank38(m).entries.filter(e=>e.link&&!linked38(e,rows)).length+'</strong></div>', 'Importe OFX ou CSV e confira os pagamentos sem duplicar lançamentos.',B('go','Importar / conciliar','data-tab="bank38"','primary'));
  out+=card('Planejamento mensal', '<div class="f33-summary"><span>Compromissos informados</span><strong>'+price(sum(planMonth37(ux.month,m),x=>x.amount))+'</strong><span>Contas previstas sem lançamento</span><strong>'+planMonth37(ux.month,m).filter(x=>!x.matches.length).length+'</strong></div>', 'Inclui faturas previstas; confira antes de lançar.',B('go','Gestão financeira','data-tab="management"','primary'));
  out+=card('Movimentações recentes',ledgerTable(rows.slice(0,6)), '', B('go','Ver extrato','data-tab="moves"'));
  out+=card('Fluxo previsto',chart(ux.month), 'Três meses a partir da competência selecionada.',B('go','Relatórios','data-tab="reports"'));out+=dueCalendar();
@@ -4940,6 +5211,7 @@ function printReport(full=false){const stats=monthStats(ux.month),rows=full?stat
 function printReceipt(id){const p=payment(id);if(!p||nativeVoid(p)||!pays(p).length||collected(p)<=0)return;printableSheet('Comprovante interno de recebimento','<p>Paciente / referência: '+H(receiptName(p))+'</p><p>Descrição: '+H(p.f33?.description||p.notes||'Serviço odontológico')+'</p><p>Valor recebido do paciente: <strong>'+price(collected(p))+'</strong></p><p>Saldo da conta: '+price(remaining(p))+'</p><p>Datas dos recebimentos: '+H([...new Set(pays(p).filter(x=>!x.reversal&&!x.cancelled).map(x=>displayDate(partDate(p,x))))].join(', '))+'</p><p>Forma(s): '+H([...new Set(pays(p).map(x=>x.method))].join(', '))+'</p><p>Referência: '+H(p.id)+'</p><p>Comprovante interno, não substitui documento fiscal aplicável. Cartões representam autorização do paciente; o crédito bancário é conferido separadamente.</p>');}
 function go(tab){ux.tab=tab;ux.form=null;ux.notice='';ux.level='';state.finTab='resumo';repaint();if(['home','receive','reports','management'].includes(tab))readCharges();}
 function eventHandler(e){const b=e.target.closest('[data-f33]');if(!b||!ADMIN()||ux.busy)return;const a=b.dataset.f33,id=b.dataset.id;
+ if(a.startsWith('b38-'))return bankEvent38(a,id);
  if(a==='go'){go(b.dataset.tab);if(b.dataset.newmove)openForm({kind:'move',moveKind:'transfer',from:'cash',to:'bank',account:'bank',amount:'',date:T(),reason:'',professional:''});return;}
  if(a==='month-apply'){const mo=E('f33-month')?.value;if(/^\d{4}-\d{2}$/.test(mo||'')){ux.month=mo;state.financeMonth=mo;repaint();}return;}
  if(a==='date-apply'){const d=E('f33-cash-view-date')?.value;if(dateOK(d)&&d<=T()){ux.date=d;repaint();}return;}
@@ -4977,7 +5249,7 @@ function eventHandler(e){const b=e.target.closest('[data-f33]');if(!b||!ADMIN()|
  if(a==='save-form')return saveForm();
 }
 function bind(){
- resetOwner();if(!ADMIN())return;const root=document.querySelector('[data-f33-root]');if(root&&root.dataset.bound!=='1'){root.dataset.bound='1';root.addEventListener('click',eventHandler);root.addEventListener('input',e=>{if(ux.form?.kind==='receipt'&&e.target.id?.startsWith('f33-'))receiptPreview();});root.addEventListener('change',e=>{if(e.target.id==='f33-account-patient'&&!ux.form){ux.selected=e.target.value;ux.notice='';repaint();return;}if(!ux.form)return;const id=e.target.id||'';if(ux.form.kind==='receipt'){
+ resetOwner();if(!ADMIN())return;const root=document.querySelector('[data-f33-root]');if(root&&root.dataset.bound!=='1'){root.dataset.bound='1';root.addEventListener('click',eventHandler);root.addEventListener('input',e=>{if(ux.form?.kind==='receipt'&&e.target.id?.startsWith('f33-'))receiptPreview();});root.addEventListener('change',e=>{if(e.target.id==='f33-b38-account'){const u=bankUX38();u.account=e.target.value;u.preview=null;u.selected='';u.page=0;repaint();return;}if(e.target.id==='f33-b38-file'){bankFile38(e.target.files?.[0]);return;}if(e.target.id==='f33-b38-filter'){const u=bankUX38();u.filter=e.target.value;u.search=E('f33-b38-search')?.value||'';u.page=0;repaint();return;}if(e.target.id==='f33-b38-choice'){bankFields38();return;}if(e.target.id==='f33-account-patient'&&!ux.form){ux.selected=e.target.value;ux.notice='';repaint();return;}if(!ux.form)return;const id=e.target.id||'';if(ux.form.kind==='receipt'){
    const method=id.match(/^f33-method-(\d+)$/);captureReceipt();if(method){const c=ux.form.components[Number(method[1])],cfg=mergeFinanceConfig(store.financeConfig);c.account=c.method==='Dinheiro'?'cash':'bank';c.count=1;c.rate=isCard(c.method)?paymentFeeRate({method:c.method,installments:1},cfg):0;const date=dateOK(ux.form.paymentDate)?ux.form.paymentDate:T();c.date=c.method==='Crédito'?addDays(date,30):c.method==='Débito'?addDays(date,1):date;repaint();}
    else if(id==='f33-status')repaint();else if(/^f33-count-/.test(id)){const i=Number(id.split('-').at(-1)),c=ux.form.components[i];if(c?.method==='Crédito'){c.rate=paymentFeeRate({method:c.method,installments:Number(c.count)||1},mergeFinanceConfig(store.financeConfig));repaint();}}
    else if(['f33-gross','f33-discount','f33-receivedAmount'].includes(id)){
@@ -4986,12 +5258,12 @@ function bind(){
    }else if(id==='f33-paymentDate'){const date=ux.form.paymentDate;if(dateOK(date)){for(const c of ux.form.components)c.date=c.method==='Crédito'?addDays(date,30):c.method==='Débito'?addDays(date,1):date;repaint();}}
 
   }else if(['f33-paid','f33-moveKind','f33-status'].includes(id)){readForm(ux.form);repaint();}
- });root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='f33-patient-query'){e.preventDefault();ux.patientSearch=e.target.value;repaint();return;}if(e.key==='Escape'&&ux.form&&!ux.busy){ux.form=null;repaint();}});receiptPreview();}
+ });root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='f33-patient-query'){e.preventDefault();ux.patientSearch=e.target.value;repaint();return;}if(e.key==='Escape'&&ux.form&&!ux.busy){ux.form=null;repaint();}});receiptPreview();bankFields38();}
  document.querySelectorAll('[data-f34-patient]').forEach(b=>{b.onclick=()=>{if(!ADMIN()||state.recordOnly)return;const id=b.dataset.f34Patient;if(!patientById(id))return;if(E('ev-description'))scheduleEvolutionDraftSave();state.directAttendance=false;state.staffTab='financeiro';state.finTab='recebimentos';ux.selected=id;ux.tab='receive';ux.form=null;repaint();readCharges(true);};});
  document.querySelectorAll('[data-f33-next]').forEach(b=>{b.onclick=()=>{if(!ADMIN())return;const id=b.dataset.f33Next;if(E('ev-description'))scheduleEvolutionDraftSave();state.directAttendance=false;state.recordOnly=false;state.staffTab='financeiro';state.finTab='recebimentos';newReceipt(id);};});
  if(active()&&!ux.chargesReady&&!ux.readBusy&&!ux.chargeError){setTimeout(()=>{if(active())readCharges();},0);}
 }
-const tabs=[['home','◉','Visão geral'],['management','▥','Gestão financeira'],['cash','▣','Caixa e contas'],['moves','⇄','Extrato'],['receive','↙','Receber por paciente'],['pay','↗','Pagar'],['reconcile','▤','Conciliação'],['reports','▥','Relatórios'],['config','⚙','Configurações']];
+const tabs=[['home','◉','Visão geral'],['management','▥','Gestão financeira'],['cash','▣','Caixa e contas'],['moves','⇄','Extrato'],['receive','↙','Receber por paciente'],['pay','↗','Pagar'],['bank38','⇄','Banco PJ'],['reconcile','▤','Cartões e histórico'],['reports','▥','Relatórios'],['config','⚙','Configurações']];
 renderFinanceiro=function(){
  if(!ADMIN())return '<div class="clinical-alert warning">Acesso ao financeiro restrito à administração.</div>';
  resetOwner();if(state.financeDraft){const d=state.financeDraft;state.financeDraft=null;const a=d.appointmentId&&getAppt(d.appointmentId);if(a){const p=activePayFor(a.id);if(p?.status==='pago'){ux.tab='moves';ux.query=receiptName(p);ux.notice='Recebimento já registrado.';}else{const person=appointmentPatient(a),g=Number(d.gross)||0;ux.tab='receive';ux.form={formKey:uid('form'),kind:'receipt',apptId:a.id,payId:p?.id||'',patientId:person?.id||'',patientName:a.name,description:procById(a.procedureId).name,professional:a.professionalId,gross:g,discount:Number(d.discount||0),saleDate:a.date||T(),due:T(),status:'receive',paymentDate:T(),receivedAmount:p?remaining(p)/100:Math.max(0,g-Number(d.discount||0)),components:[{method:'Pix',value:p?remaining(p)/100:Math.max(0,g-Number(d.discount||0)),account:'bank',rate:0,count:1,date:T()}]};}}}
@@ -5000,7 +5272,7 @@ renderFinanceiro=function(){
  head+='<nav class="f33-nav">'+tabs.map(([t,icon,label])=>'<button type="button" data-f33="go" data-tab="'+t+'" aria-pressed="'+(ux.tab===t)+'" '+(ux.busy?'disabled':'')+'><span>'+icon+'</span>'+label+'</button>').join('')+'</nav>';
  if(ux.notice&&!ux.form)head+='<div role="status" class="f33-alert '+ux.level+'">'+H(ux.notice)+'</div>';
  if(ux.tab==='legacy'){const safe=['config','dre','rentabilidade','doutores','impostos','fluxo','resumo'];if(!safe.includes(state.finTab))state.finTab='config';const beforeTabs=financeTabs;try{financeTabs=()=>'<div class="finance-tabs">'+[['config','Taxas e parâmetros'],['dre','Resumo gerencial anterior'],['rentabilidade','Rentabilidade anterior'],['doutores','Doutores'],['impostos','Estimativa tributária']].map(([t,l])=>'<button data-action="finance-tab" data-id="'+t+'" class="'+(state.finTab===t?'active':'')+'">'+l+'</button>').join('')+'</div>';return head+'<div class="f33-alert">Relatórios e parâmetros anteriores: incluem histórico não conciliado e custos/provisões estimados. Consulte a central nova para o caixa real. '+B('back-new','Voltar às configurações')+'</div>'+oldRenderFinance()+'</div>';}finally{financeTabs=beforeTabs;}}
- const view={home:()=>home(rows,m),management:()=>managementView37(rows,m),cash:()=>cashView(rows,m),moves:()=>movesView(rows),receive:receiveView,pay:payView,reconcile:reconcileView,reports:()=>reportsView(rows),config:()=>configs(rows,m)}[ux.tab]||(()=>home(rows,m));
+ const view={home:()=>home(rows,m),management:()=>managementView37(rows,m),cash:()=>cashView(rows,m),moves:()=>movesView(rows),receive:receiveView,pay:payView,bank38:()=>bankView38(rows,m),reconcile:reconcileView,reports:()=>reportsView(rows),config:()=>configs(rows,m)}[ux.tab]||(()=>home(rows,m));
  return head+view()+formView(ux.form)+'</div>';
 };
 preparePayment=function(id){if(!ADMIN())return oldPrepare(id);const a=getAppt(id);if(!a)return;state.directAttendance=false;state.staffTab='financeiro';state.finTab='recebimentos';newReceipt(id);};
@@ -5011,6 +5283,11 @@ const beforeFinRender=render;
 render=function(){const modal=document.querySelector('[data-f33-form-key]');if(!renderingFin&&active()&&ux.form&&modal&&modal.dataset.f33FormKey===ux.form.formKey)readForm(ux.form);beforeFinRender();};
 // Interface de comando local: somente navegação; nenhuma gravação implícita.
 window.ILRFinance33Open=function(tab='home',action=''){if(!ADMIN()||state.recordOnly)return false;state.directAttendance=false;state.staffTab='financeiro';resetOwner();go(tab);if(action==='receipt'){if(state.recordPatientId&&patientById(state.recordPatientId))ux.selected=state.recordPatientId;ux.tab='receive';repaint();}if(action==='expense')newExpense();return true;};
+window.ILRBank38Open=function(){return window.ILRFinance33Open('bank38');};
+if(typeof renderHoje==='function'){
+ const oldToday38=renderHoje;renderHoje=function(){const h=oldToday38();if(!ADMIN()||state.recordOnly)return h;const b=bank38(),rows=ledger(),count=b.entries.filter(e=>!e.link||!linked38(e,rows)).length;if(!count)return h;return '<div class="alert-box warn" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>Banco PJ · '+count+' movimento(s) a conferir</strong><button type="button" class="btn btn-sm btn-primary" data-bank38-home>Conciliar</button></div>'+h;};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-bank38-home]')&&ADMIN()&&!state.recordOnly)window.ILRBank38Open();});
+}
 window.ILRFinance33Snapshot=function(){if(!ADMIN())return null;const s=monthStats(T().slice(0,7)),m=model(),accounts=m.accounts.map(a=>balance(a)),payables=sum(pendingExpenses(),e=>cents(e.value)),cards=sum(cardPending(),({x})=>x.gross-x.fee);return {balance:accounts.every(a=>a!==null)?sum(accounts,a=>a)/100:null,receipts:s.receipts/100,expenses:s.expenses/100,payables:payables/100,cards:cards/100,opened:session(T())?.status==='open'};};
 })();
 
@@ -5351,7 +5628,7 @@ function finance(){
  const g=group();for(const [l,v] of [['Saldo disponível',f.balance],['Recebido no mês',f.receipts],['Despesas pagas',f.expenses],['Contas a pagar',f.payables],['Cartões a depositar',f.cards]]){const cell=node('div','',g,'lira-kpi');node('small',l,cell);node('strong',v===null?'Configurar contas':fmtMoney(v),cell);}
  const go=(tab,action='')=>{if(!warnNav())return;if(window.ILRFinance33Open(tab,action))close();else note('Saia da ficha individual para abrir o financeiro.','warn');};
  btn(content(),f.opened?'Conferir caixa aberto':'Abrir caixa',()=>go('cash'),'lira-primary');
- btn(content(),'Registrar recebimento',()=>go('receive','receipt'));btn(content(),'Registrar despesa',()=>go('pay','expense'));btn(content(),'Conferir cartões e repasses',()=>go('reconcile'));btn(content(),'Ver relatórios',()=>go('reports'));btn(content(),'Abrir central financeira',()=>go('home'));
+ btn(content(),'Registrar recebimento',()=>go('receive','receipt'));btn(content(),'Registrar despesa',()=>go('pay','expense'));btn(content(),'Banco PJ · importar e conciliar',()=>go('bank38'),'lira-primary');btn(content(),'Conferir cartões e repasses',()=>go('reconcile'));btn(content(),'Ver relatórios',()=>go('reports'));btn(content(),'Abrir central financeira',()=>go('home'));
 }
 function booking(){if(state.role!=='patient')return;clear();heading('Vamos agendar?','Selecione o motivo da sua visita e o profissional. O calendário oficial mostrará os horários realmente disponíveis.');const p=field(content(),'Procedimento','',[['','Selecione'],...PROCEDURES.map(x=>[x.id,x.name])]);const prof=field(content(),'Profissional','any',[['any','Sem preferência'],...PROFESSIONALS.map(x=>[x.id,x.name])]);btn(content(),'Consultar horários',()=>{if(state.role!=='patient'||!p.value){note('Selecione um procedimento.','warn');return;}const b=state.booking;if(b.step!==1||b.done||b.procedureId){if(!confirm('Iniciar uma nova busca de horários? Isso redefine a seleção anterior, sem cancelar consultas já marcadas.'))return;}state.publicPage='home';state.booking={step:3,procedureId:p.value,professionalId:prof.value,date:null,time:null,name:'',phone:'',preReason:'',done:false,error:null};state.bookingMonth=todayISO().slice(0,7);render();close();el('agendamento')?.scrollIntoView({block:'start'});},'lira-primary');btn(content(),'Voltar',home);}
 /* LIRA 3.1: clinical workbench, personal reusable templates and reception commands. */
@@ -5622,7 +5899,7 @@ function home(){
  if(session)btn(content(),'Limpar sessão LIRA',()=>{if(confirm('Apagar somente as sugestões temporárias da LIRA? Registros do ERP permanecem intactos.')){session=null;home();}});
  }else {note('Abra uma ficha clínica para habilitar o preenchimento integrado.');if(canTemplates())btn(content(),'Gerenciar protocolos por doutor',()=>protocolPage(), 'lira-primary');if(allowedStaffTabs().includes('recepcao'))btn(content(),'Comandos rápidos da recepção',receptionCommands,'lira-primary');}
  const g=group();for(const [tab,icon,label] of [['agenda','◷','Agenda'],['recepcao','⌂','Recepção'],['pacientes','♧','Central do paciente'],['retornos','↻','Retornos'],['orcamentos','▥','Orçamentos']])if(allowedStaffTabs().includes(tab))card(g,icon,label,'Abrir módulo',()=>nav(tab));
- if(allowedStaffTabs().includes('estoque'))card(g,'▦','Estoque','Saldo e consumo padrão',()=>stock());if(allowedStaffTabs().includes('financeiro'))card(g,'R$','Financeiro','Resumo do mês',finance);
+ if(allowedStaffTabs().includes('estoque'))card(g,'▦','Estoque','Saldo e consumo padrão',()=>stock());if(allowedStaffTabs().includes('financeiro')){card(g,'R$','Financeiro','Resumo do mês',finance);card(g,'⇄','Banco PJ','Importar e conciliar extrato',()=>{if(!warnNav())return;if(window.ILRBank38Open())close();else note('Saia da ficha individual para abrir o financeiro.','warn');});}
  }else if(state.role==='patient'){
  heading('Olá! Sou a LIRA.','Como podemos facilitar sua visita ao Instituto Lins Rabello?');const g=group();card(g,'◷','Agendar consulta','Escolher horário',booking);card(g,'↻','Remarcar consulta','Falar com a recepção',()=>publicPage('contact'));card(g,'▤','Anamnese e contratos','Como preencher',()=>{clear();heading('Documentos individuais','Solicite à equipe seu link de preenchimento. Não compartilhe dados clínicos neste assistente público.');btn(content(),'Falar com a equipe',()=>publicPage('contact'),'lira-primary');});card(g,'?','Dúvidas frequentes','Consultar informações',()=>publicPage('faq'));card(g,'♡','SAC','Elogios, críticas e sugestões',()=>publicPage('sac'));card(g,'☎','Contato','Falar com a clínica',()=>publicPage('contact'));
  }
@@ -5633,7 +5910,7 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.5',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.8',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
  panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
 window.ILR35OpenClinical=function(page='workspace'){if(!clinical())return false;show();if(page==='models')protocolPage(getSession());else workspace(getSession());return true;};
