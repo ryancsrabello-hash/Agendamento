@@ -987,6 +987,24 @@ body.ilr-premium #root{max-width:none!important;width:auto!important;margin:0!im
 @media(max-width:620px){.crm39-board,.crm39-form{grid-template-columns:minmax(0,1fr)}.crm39-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.crm39-hero{padding:16px}.crm39-card{padding:12px}.crm39-funnel-row{grid-template-columns:minmax(85px,1.3fr) minmax(35px,1fr) 25px 39px;gap:5px;font-size:10px}.crm39-hero .btn{width:100%}.crm39-nav .btn{flex:1 0 42%}.crm39-lead-head{align-items:flex-start}}
 
 </style>
+<style>
+/* LIRA 4.0, scoped to the clinical workspace. */
+.l40{--navy:#17344d;--gold:#b28b43;--pale:#f5f7fa;color:#203449;margin:12px 0 0;}
+.l40-hero{background:linear-gradient(125deg,#132d43,#254b63);color:#fff;border-radius:18px;padding:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 22px #18334b1c;}
+.l40-hero h3{color:#fff;font-size:25px;margin:6px 0;line-height:1.18}.l40-hero p{margin:4px 0;color:#e1e8f0;font-size:13px}.l40-brand{font-size:11px;font-weight:800;letter-spacing:1.7px;color:#e7c58c}
+.l40-progress{min-width:180px;flex:0 1 240px}.l40-progress strong{font-size:24px}.l40-progress small{display:block;color:#e1e8f0;margin-top:5px}.l40-track{height:7px;border-radius:20px;background:#ffffff2e;overflow:hidden;margin-top:7px}.l40-track div{height:100%;background:#e6c186;border-radius:20px}
+.l40-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px;margin:12px 0}.l40-shortcuts button{border:1px solid #dce5ec;border-radius:13px;padding:11px 9px;background:#fff;color:#203449;text-align:left;display:flex;align-items:center;gap:9px;font-weight:700;font-size:12px;min-height:51px;cursor:pointer}.l40-shortcuts button:hover,.l40-shortcuts button[aria-current=true]{border-color:#b28b43;background:#fff8eb}.l40-icon{font-size:20px;line-height:1;color:#98733a;min-width:22px;text-align:center}
+.l40-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,340px);align-items:start;gap:14px}.l40-main,.l40-side{display:grid;gap:12px}
+.l40-card{border:1px solid #dce5ec;border-radius:16px;background:#fff;padding:17px;min-width:0;box-shadow:0 3px 10px #243e5410}.l40-card h3{font-size:16px;color:var(--navy);margin:0 0 11px}.l40-card p{font-size:13px;line-height:1.45;margin:6px 0;color:#526578}
+.l40-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.l40-form .full{grid-column:1/-1}.l40 label{font-weight:650;font-size:12px;color:#304760}.l40 input:not([type=checkbox]),.l40 select,.l40 textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #cbd7e3;border-radius:9px;background:#fbfcfd;color:#1d3347;padding:9px 10px;font:inherit;font-size:13px}.l40 textarea{min-height:86px;resize:vertical}.l40 textarea:focus,.l40 input:focus,.l40 select:focus{outline:2px solid #b28b43;outline-offset:1px}
+.l40-check{display:flex;align-items:flex-start;gap:7px;margin-top:9px;font-size:13px}.l40-check input{margin-top:3px;flex:0 0 auto}.l40-card details{margin-top:10px}.l40-card summary{cursor:pointer;color:#34556b;font-weight:700;font-size:13px}
+.l40-stock-row{display:grid;grid-template-columns:minmax(90px,1fr) 79px 32px;align-items:center;gap:6px;border-bottom:1px solid #edf1f5;padding:8px 0}.l40-stock-row strong,.l40-stock-row small{display:block;font-size:12px}.l40-stock-row small{color:#67798b}.l40-stock-row button{border:0;background:transparent;color:#9e4545;font-size:18px;cursor:pointer}
+.l40-inline{display:flex;align-items:center;gap:6px;margin-top:8px}.l40-inline select{flex:1}.l40-flag{font-size:12px;font-weight:700;color:#287454}.l40-warn{color:#936019!important;background:#fff6e5;border-radius:9px;padding:9px!important}.l40-success{color:#23613e!important;background:#eaf6ee;border-radius:12px;padding:12px!important}.l40-finish{position:sticky;bottom:10px;z-index:5;background:#fff;border:1px solid #dce5ec;border-radius:15px;box-shadow:0 5px 20px #14324e23;padding:13px;margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.l40-finish p{font-size:12px;margin:0;color:#526578}.l40-finish .btn{background:#17344d;color:white;padding:13px 18px;min-height:45px}.l40-finish .btn[disabled]{opacity:.6}
+.l40-legacy{margin:10px 0;clear:both}.l40-legacy>summary{font-size:12px;color:#536d80;cursor:pointer;padding:7px}.l40-section-link{margin-bottom:9px;display:flex;gap:7px;flex-wrap:wrap}.l40-busy .l40-card{opacity:.8}.l40-tooth-row{border:1px solid #e0e6ec;border-radius:10px;padding:10px;margin:8px 0}.l40-tooth-row .l40-form{grid-template-columns:1fr 1fr}.l40-face-help{font-size:11px;color:#576a7c}
+@media(max-width:900px){.l40-layout{grid-template-columns:1fr}.l40-side{grid-template-columns:repeat(2,minmax(0,1fr))}.l40-progress{flex:1}.l40-finish{bottom:0}}
+@media(max-width:540px){.l40-hero{padding:17px}.l40-hero h3{font-size:21px}.l40-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.l40-side,.l40-form{grid-template-columns:1fr}.l40-card{padding:13px}.l40-finish .btn{width:100%}.l40-tooth-row .l40-form{grid-template-columns:1fr 1fr}}
+
+</style>
 </head>
 <body>
 <div id="root"><div class="loading">Carregando Instituto Lins Rabello…</div></div>
@@ -1583,7 +1601,7 @@ function renderHeader(){
   '<div class="topbar">' +
     '<div class="brand">' +
       '<div class="brand-mark"><img src="'+LOGO_ICON+'" alt="Instituto Lins Rabello"></div>' +
-      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 2.5</span></div><div class="sub">Odontologia integrada</div></div>' +
+      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.0</span></div><div class="sub">Odontologia integrada</div></div>' +
     '</div>' +
     '<div style="display:flex;align-items:center;gap:8px;"><button class="btn btn-ghost btn-sm install-app" data-action="install-app">Instalar app</button><div class="role-toggle">' +
       '<button data-role="patient" class="'+(state.role==='patient'?'active':'')+'">Sou paciente</button>' +
@@ -2718,6 +2736,7 @@ function renderClinicalRecord(){
   else if(state.recordTab==='lembretes') out+=renderPatientReminders(p);
   else if(state.recordTab==='formularios') out+=renderUnifiedForms(p);
   else if(state.recordTab==='odontograma') out+='<div class="row-actions"><button class="btn btn-primary" data-action="quote-new-patient" data-id="'+escAttr(p.id)+'">Planejar tratamento / novo orçamento</button></div>'+renderOdontogram();
+  else if(state.recordTab==='atendimento40')out+=window.ILR40Render(p);
   else if(state.recordTab==='evolucoes')out+=renderDirectAttendanceBody(p);
   else if(state.recordTab==='documentos') out+=renderClinicalDocuments(p);
   else if(state.recordTab==='timeline') out+=renderPatientTimeline(p);
@@ -5333,6 +5352,41 @@ setupQuietInterface=function(){oldSetup();bind();};
 const beforeFinRender=render;
 render=function(){const modal=document.querySelector('[data-f33-form-key]');if(!renderingFin&&active()&&ux.form&&modal&&modal.dataset.f33FormKey===ux.form.formKey)readForm(ux.form);beforeFinRender();};
 // Interface de comando local: somente navegação; nenhuma gravação implícita.
+/* Bridge LIRA 4.0: reuse the existing financial engine, not a second ledger. */
+window.ILR40Finance={
+ allowed:()=>ADMIN()&&!state.recordOnly,
+ options:(apptId)=>{
+  if(!ADMIN()||state.recordOnly)return null;
+  const a=getAppt(apptId),p=a&&activePayFor(a.id);
+  return {existing:p?{id:p.id,status:p.status,remaining:remaining(p)/100}:null,accounts:model().accounts.filter(configured).map(x=>({id:x.id,label:x.label,type:x.type}))};
+ },
+ async refresh(){
+  if(!ADMIN()||state.recordOnly)throw Error('Somente administração pode receber.');
+  const who=resetOwner(),c=pendingClient();
+  if(!c||ux.busy||state.chargePaying)throw Error('Financeiro indisponível ou em gravação.');
+  const r=await c.from('pending_items').select('*').eq('type','financeiro').order('due_date',{ascending:true,nullsFirst:false});
+  if(r.error||!ADMIN()||who!==by())throw Error('Não foi possível conferir as parcelas existentes.');
+  state.chargeItems=(r.data||[]).filter(x=>!!chargeData(x));ux.chargesReady=true;
+ },
+ apply(apptId,patientId,d){
+  if(!ADMIN()||state.recordOnly||!ux.chargesReady||ux.busy||state.chargePaying)throw Error('Recebimento não autorizado ou cobranças ainda não conferidas.');
+  const a=getAppt(apptId),p=a&&appointmentPatient(a),old=a&&activePayFor(a.id);
+  if(!a||!p||!sameId(p.id,patientId))throw Error('O recebimento não pertence a este paciente.');
+  if(d.confirm!==true||!['Pix','Dinheiro'].includes(d.method))throw Error('Confirme o pagamento efetivamente recebido.');
+  if(old&&(!sameId(old.id,d.payId)||old.status!=='pendente'))throw Error('O lançamento da consulta mudou ou já foi pago.');
+  if(!old&&d.payId)throw Error('O lançamento original não existe mais.');
+  if(!old&&(state.chargeItems||[]).some(c=>sameId(c.patient_id,patientId)&&chargeRemaining(c)>0))throw Error('Existem parcelas em aberto. Receba pela conta do paciente, sem duplicar a receita.');
+  if(!old&&pendingPayments().some(x=>belongs(x,p)))throw Error('Existem outras contas em aberto. Receba pela conta do paciente.');
+  const value=Number(d.value);if(!Number.isFinite(value)||value<=0||Math.round(value*100)!==value*100&&Math.abs(Math.round(value*100)-value*100)>1e-7)throw Error('Valor recebido inválido.');
+  if(!old&&a.quoteId)throw Error('Consulta vinculada a orçamento: use a conta do paciente para identificar a parcela correta.');
+  return saveReceipt({status:'receive',apptId:a.id,payId:old?.id||'',patientId:p.id,description:'Recebimento · '+procById(a.procedureId).name,gross:old?.gross||value,discount:old?.discount||0,saleDate:a.date,due:a.date,paymentDate:d.date,receivedAmount:value,components:[{method:d.method,value,rate:0,count:1,date:d.date,account:d.account}]});
+ },
+ open(patientId){
+  if(!ADMIN()||state.recordOnly)return false;
+  state.directAttendance=false;state.staffTab='financeiro';resetOwner();ux.selected=patientId;go('receive');return true;
+ }
+};
+
 window.ILRFinance33Open=function(tab='home',action=''){if(!ADMIN()||state.recordOnly)return false;state.directAttendance=false;state.staffTab='financeiro';resetOwner();go(tab);if(action==='receipt'){if(state.recordPatientId&&patientById(state.recordPatientId))ux.selected=state.recordPatientId;ux.tab='receive';repaint();}if(action==='expense')newExpense();return true;};
 window.ILRBank38Open=function(){return window.ILRFinance33Open('bank38');};
 if(typeof renderHoje==='function'){
@@ -5961,7 +6015,7 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.9',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 4.0',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
  panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
 window.ILR35OpenClinical=function(page='workspace'){if(!clinical())return false;show();if(page==='models')protocolPage(getSession());else workspace(getSession());return true;};
@@ -6359,6 +6413,222 @@ const oldOpp=openOpportunityContact;openOpportunityContact=function(id){const q=
 const oldSearch=renderUnifiedResults;renderUnifiedResults=function(query){const h=oldSearch(query);if(!allowed()||norm(query).length<2)return h;const n=norm(query),hits=leads().filter(l=>norm(l.name+' '+l.phone).includes(n)).slice(0,5);return h+(norm('captação funil relacionamento campanhas').includes(n)?'<button class="btn btn-ghost btn-sm" data-crm39="open">Central de captação</button>':'')+(hits.length?'<div class="mini-note">Contatos da captação: '+hits.map(l=>B('open-lead',l.name,l.id)).join(' ')+'</div>':'');};
 document.addEventListener('click',onClick);document.addEventListener('input',onField);document.addEventListener('change',onField);
 const beforeRender=render;render=function(){scope();beforeRender();};
+})();
+
+/* LIRA 4.0 — atendimento unificado. Existing clinical and financial records remain authoritative. */
+(function(){
+'use strict';
+const h=esc, A=escAttr, cp=x=>JSON.parse(JSON.stringify(x)), same=(a,b)=>a!=null&&b!=null&&String(a)===String(b), now=()=>new Date().toISOString(), T=()=>todayISO();
+const conditions=['Saudável','Cárie','Restauração','Coroa','Endodontia','Fratura','Ausente/extraído','Implante','Prótese','Mobilidade','Outro'];
+const validTooth=t=>/^(?:[1-4][1-8]|[5-8][1-5])$/.test(String(t||'')), allowedFaces=t=>['V','M',Number(String(t)[1])<=3?'I':'O','D',[1,2,5,6].includes(Number(String(t)[0]))?'P':'L'];
+const stable=x=>x&&typeof x==='object'?(Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}'):JSON.stringify(x);
+const sig=s=>stable({appointments:s.appointments||[],patients:s.patients||[],quotes:s.quotes||[],inventory:s.inventory||[],inventoryMovements:s.inventoryMovements||[],procedureRecipes:s.procedureRecipes||{},followups:s.followups||[],payments:s.payments||[],financeConfig:s.financeConfig||{},blocks:s.blocks||[],waitlist:s.waitlist||[]});
+const role=()=>state.role==='staff'&&state.staffEmail&&state.staffUser&&state.staffProfile&&canAccessClinical()&&!state.recordOnly;
+const key=()=>role()?String(state.staffUser)+'|'+currentStaffRole():'';
+const appt=id=>(store.appointments||[]).find(x=>same(x.id,id));
+const match=(a,pid)=>{if(!a||!same(patientForAppointment(a)?.id,pid))return false;if(a.patientId)return same(a.patientId,pid);const phone=normalizePhone(a.phone),matches=(store.patients||[]).filter(x=>phone&&normalizePhone(x.phone)===phone);return matches.length===1&&same(matches[0].id,pid)&&String(a.name||'').trim().toLowerCase()===String(matches[0].name||'').trim().toLowerCase();};
+const context=()=>{if(!role()||state.recordLoading||state.recordError||!state.recordPatientId)return null;const a=appt(state.recordAppointmentId);return a&&match(a,state.recordPatientId)&&['atendimento','realizado'].includes(a.status)?{a,p:patientById(state.recordPatientId),owner:key()}:null;};
+const marker=a=>'[LIRA 4.0 consulta '+String(a.id)+']';
+const integrated=(r,a)=>(r.evolucoes||[]).filter(x=>String(x.observacoes||'').split('\n').includes(marker(a)));
+const recentEvos=(r,a)=>(r.evolucoes||[]).filter(x=>String(x.data_atendimento||'').slice(0,10)===String(a.date)&&x.id);
+const plans=(p,a)=>treatmentItems(p.id).filter(x=>x.item.status==='aceito'&&(a.quoteId||a.quoteItemId?same(x.quote.id,a.quoteId)&&same(x.item.id,a.quoteItemId):same(x.item.procedureId,a.procedureId)));
+const findItem=(p,a,v)=>plans(p,a).find(x=>JSON.stringify([x.quote.id,x.item.id])===v);
+const inventory=id=>(store.inventory||[]).find(i=>same(i.id,id));
+const recipe=a=>{const r=Array.isArray(a.stockActualRecipe)?a.stockActualRecipe:(store.procedureRecipes||{})[a.procedureId]||[],m=new Map();for(const x of r){const id=String(x.itemId);m.set(id,(m.get(id)||0)+Number(x.qty||0));}return [...m].map(([itemId,qty])=>({itemId,qty:String(qty)}));};
+const toothRecord=(r,t)=>(r.odontograma||[]).find(x=>same(x.dente,t))||null;
+function toothPayload(r,row){const old=toothRecord(r,row.tooth),notes=String(old?.observacoes||'').replace(/^Faces: [A-Z]+(?:\r?\n|$)/i,'').trim(),extra=String(row.notes||'').trim(),all=extra&&!notes.split('\n').includes(extra)?[notes,extra].filter(Boolean).join('\n'):notes,faces=allowedFaces(row.tooth).filter(f=>String(row.faces||'').toUpperCase().includes(f)).join('');return {condicao:row.condition,observacoes:(['Cárie','Restauração'].includes(row.condition)?'Faces: '+faces+'\n':'')+all};}
+function blank(c){const {a,p}=c,f=window.ILR40Finance.options(a.id),pending=f?.existing;return {procedure:procById(a.procedureId).name,description:'',conduct:'',notes:'',reviewed:false,evolution:'new',plan:'',executionTime:a.time||'',stock:recipe(a),stockConfirm:false,teeth:[],next:'none',nextDate:'',nextProf:a.professionalId,nextProc:a.procedureId,nextTime:'',nextNotes:'',performed:'',instructions:'',careReviewed:false,payment:false,payId:pending?.id||'',value:'',paymentDate:T(),method:'Pix',account:'',payConfirm:false,notice:'',level:'',sent:false};}
+let owner='',drafts=new Map(),busy=false;
+function session(c){const k=key();if(k!==owner){owner=k;drafts.clear();}if(!c||!k)return null;const id=String(c.p.id)+'|'+String(c.a.id);if(!drafts.has(id))drafts.set(id,blank(c));return drafts.get(id);}
+const current=c=>{const x=context();return x&&same(c.a.id,x.a.id)&&same(c.p.id,x.p.id)&&x.owner===c.owner;};
+const text=(v)=>String(v??'').trim();
+const btn=(label,action,cls='btn btn-ghost btn-sm',extra='')=>'<button type="button" class="'+cls+'" data-l40="'+action+'" '+extra+'>'+h(label)+'</button>';
+const field=(label,name,v,type='text',ex='')=>'<label>'+h(label)+'<input type="'+type+'" data-l40-field="'+name+'" value="'+A(v??'')+'" '+ex+'></label>';
+const area=(label,name,v,placeholder='')=>'<label class="full">'+h(label)+'<textarea data-l40-field="'+name+'" placeholder="'+A(placeholder)+'">'+h(v||'')+'</textarea></label>';
+const select=(label,name,v,opts,ex='')=>'<label>'+h(label)+'<select data-l40-field="'+name+'" '+ex+'>'+opts.map(([k,t])=>'<option value="'+A(k)+'" '+(String(v)===String(k)?'selected':'')+'>'+h(t)+'</option>').join('')+'</select></label>';
+const checked=(label,name,v)=>'<label class="l40-check"><input type="checkbox" data-l40-field="'+name+'" '+(v?'checked':'')+'> <span>'+h(label)+'</span></label>';
+const card=(id,title,html)=>'<section class="l40-card" id="l40-'+id+'"><h3>'+h(title)+'</h3>'+html+'</section>';
+const optionsProf=()=>PROFESSIONALS.map(p=>[p.id,p.name]),optionsProc=()=>PROCEDURES.map(p=>[p.id,p.name]);
+function header(c){
+ const {a,p}=c,items=treatmentItems(p.id),done=items.filter(x=>x.item.status==='realizado').length,pending=items.filter(x=>x.item.status==='aceito').length,percent=done+pending?Math.round(100*done/(done+pending)):0;
+ const shortcuts=[['⌂','Atendimento','home'],['✎','Evolução','evolution'],['▦','Odontograma','teeth'],['▤','Anamnese','anamnese'],['▧','Fotografias','photos'],['✚','Receituário','rx'],['▣','Materiais','stock'],['◷','Próxima consulta','next'],['▤','Documentos','documents']];
+ if(window.ILR40Finance.allowed())shortcuts.splice(6,0,['＄','Recebimento','payment']);
+ return '<div class="l40"><div class="l40-hero"><div><span class="l40-brand">✦ LIRA 4.0 · '+(a.status==='realizado'?'ATENDIMENTO ENCERRADO':'ATENDIMENTO EM ANDAMENTO')+'</span><h3>'+h(procById(a.procedureId).name)+'</h3><p>'+h(p.name)+' · '+h(dayDisplay(a.date))+' às '+h(a.time)+' · '+h(profById(a.professionalId).name)+'</p></div><div class="l40-progress"><strong>'+(done+pending?percent+'%':'Sem plano ativo')+'</strong><div class="l40-track"><div style="width:'+percent+'%"></div></div><small>'+done+' concluído(s) · '+pending+' pendente(s)</small></div></div><nav class="l40-shortcuts" aria-label="Atalhos do atendimento">'+shortcuts.map(([icon,label,act])=>'<button type="button" data-l40="'+act+'" aria-current="'+(act==='home'&&state.recordTab==='atendimento40')+'"><span class="l40-icon" aria-hidden="true">'+icon+'</span>'+h(label)+'</button>').join('')+'</nav></div>';
+}
+function renderStock(a,d){
+ if(a.stockPostedAt||a.stockPlanKey)return '<p class="l40-success">Consumo já vinculado a esta consulta. Não haverá nova baixa automática. Confira as movimentações no estoque.</p>';
+ const rows=d.stock.map((r,i)=>{const x=inventory(r.itemId),available=x?usableStockQty(x,T()):0,warning=!x||Number(r.qty)>available;return '<div class="l40-stock-row"><div><strong>'+h(x?.name||'Material não localizado')+'</strong><small '+(warning?'class="l40-warn"':'')+'>'+h(x?.unit||'')+' · '+h(available)+' disponível(s)</small></div><input aria-label="Consumo de '+A(x?.name||r.itemId)+'" type="number" min="0" step="0.000001" data-l40-stock="'+i+'" value="'+A(r.qty)+'">'+btn('×','remove-stock','', 'data-index="'+i+'" aria-label="Remover material"')+'</div>';}).join('');
+ return (rows||'<p>Nenhuma ficha de consumo cadastrada. Adicione os materiais efetivamente usados ou confirme que não houve consumo.</p>')+'<div class="l40-inline"><select id="l40-material"><option value="">Adicionar material</option>'+ (store.inventory||[]).filter(x=>!d.stock.some(r=>same(r.itemId,x.id))).map(x=>'<option value="'+A(x.id)+'">'+h(x.name+' · '+x.unit)+'</option>').join('')+'</select>'+btn('+','add-stock','btn btn-ghost btn-sm','aria-label="Adicionar material"')+'</div>'+checked('Conferi as quantidades efetivamente utilizadas nesta sessão (inclusive zero).','stockConfirm',d.stockConfirm)+'<p>Baixa pelos lotes válidos; falta de saldo é registrada para conferência, sem saldo negativo.</p>';
+}
+function renderTeeth(d){
+ return '<p>Opcional: selecione os dentes que realmente tiveram alteração. O odontograma gráfico original permanece disponível.</p><div class="l40-section-link">'+btn('Abrir odontograma gráfico','native-odontogram')+'</div>'+d.teeth.map((r,i)=>'<div class="l40-tooth-row"><div class="l40-form"><label>Dente (FDI)<input data-l40-tooth="'+i+'" data-prop="tooth" inputmode="numeric" maxlength="2" value="'+A(r.tooth)+'" placeholder="36"></label><label>Condição<select data-l40-tooth="'+i+'" data-prop="condition"><option value="">Selecionar</option>'+conditions.map(c=>'<option '+(r.condition===c?'selected':'')+'>'+h(c)+'</option>').join('')+'</select></label><label class="full">Faces (V M D I O P L)<input data-l40-tooth="'+i+'" data-prop="faces" value="'+A(r.faces)+'" maxlength="7" placeholder="Ex.: MOD"></label><label class="full">Observações adicionais<input data-l40-tooth="'+i+'" data-prop="notes" value="'+A(r.notes)+'"></label></div><p class="l40-face-help">Para cárie ou restauração, informe apenas as faces válidas deste dente. A condição atual será atualizada.</p>'+btn('Remover dente','remove-tooth','btn btn-ghost btn-sm','data-index="'+i+'"')+'</div>').join('')+btn('+ Adicionar alteração','add-tooth');
+}
+function renderPayment(c,d){
+ if(!window.ILR40Finance.allowed())return '<p>Recebimentos são registrados pela administração na conta do paciente, em qualquer data.</p>';
+ const f=window.ILR40Finance.options(c.a.id),p=f?.existing;
+ if(p&&p.status!=='pendente')return '<p class="l40-success">Já existe lançamento para esta consulta. Não registre novo recebimento aqui.</p>'+btn('Abrir conta do paciente','financial');
+ return '<p>O atendimento pode ser concluído sem pagamento.</p>'+checked('Registrar pagamento realmente recebido agora','payment',d.payment)+(d.payment?'<div class="l40-form" style="margin-top:9px">'+field(p?'Valor recebido (saldo '+fmtMoney(p.remaining)+')':'Valor integral recebido','value',d.value,'number','min="0.01" step="0.01"')+field('Data do recebimento','paymentDate',d.paymentDate,'date')+select('Forma','method',d.method,[['Pix','Pix'],['Dinheiro','Dinheiro']])+select('Conta de destino','account',d.account,[['','Selecione a conta'],...(f?.accounts||[]).filter(x=>d.method==='Dinheiro'?x.type==='cash':x.type!=='cash').map(x=>[x.id,x.label])])+'</div>'+checked('Confirmo que o valor entrou nesta conta.','payConfirm',d.payConfirm):'')+'<p>Parcelas, acordos, cartão e outros pagamentos: use a conta do paciente.</p>'+btn('Abrir conta do paciente','financial');
+}
+function renderNext(a,d){
+ return select('Próxima etapa','next',d.next,[['none','Definir depois'],['retorno','Retorno'],['continuar','Continuar tratamento']])+(d.next!=='none'?'<div class="l40-form" style="margin-top:9px">'+field('Data pretendida','nextDate',d.nextDate,'date','min="'+A(T())+'"')+select('Profissional','nextProf',d.nextProf,optionsProf())+select('Procedimento','nextProc',d.nextProc,optionsProc())+select('Horário (opcional)','nextTime',d.nextTime,[['','Somente lembrete'],...timeSlots().map(t=>[t,t])])+area('Observação','nextNotes',d.nextNotes)+'</div><p>Com horário, o ERP confere a cadeira e agenda. Sem horário, cria um lembrete em Retornos.</p>':'<p>Os recalls já existentes continuam funcionando.</p>');
+}
+function renderWorkspace(p){
+ const c=context();if(!c||!same(c.p.id,p.id))return '<div class="clinical-alert warning">Abra uma consulta em andamento pela agenda para utilizar o atendimento integrado.</div>';
+ const {a}=c,d=session(c),saved=integrated(state.recordData||{},a);
+ if(a.status==='realizado')return '<div class="l40"><div class="l40-card"><h3>Atendimento '+(d.level==='warning'?'· confira a sincronização':'concluído')+'</h3>'+(d.level==='warning'?'<p class="l40-warn">'+h(d.notice)+'</p>':'')+'<p class="'+(d.level==='warning'?'l40-warn':'l40-success')+'">'+(d.level==='warning'?'Não repita a baixa ou o recebimento antes de conferir a agenda, o financeiro e o estoque.':a.lira40?'Encerramento integrado registrado. Nenhuma segunda baixa ou receita será criada.':'Consulta finalizada pelo fluxo existente.')+'</p>'+ (a.nextStep?'<p>Próxima etapa: '+h(a.nextStep.kind)+' · '+h(a.nextStep.dueDate||'')+(a.nextStep.appointmentId?' · Agendada':'')+'</p>':'')+'<div class="l40-section-link">'+btn('Histórico de evoluções','legacy-evolution')+btn('Orientações pós-consulta','closeout')+btn('Voltar à agenda','back')+'</div></div></div>';
+ const candidates=plans(p,a),existing=recentEvos(state.recordData||{},a);
+ const evoOptions=[['new','Nova evolução revisada'],...existing.map(x=>[String(x.id),'Utilizar evolução salva: '+String(x.procedimento||'Evolução')+' · '+String(x.descricao||'').slice(0,64)])];
+ const selected=saved.length===1?saved[0]:null;
+ const reused=selected||existing.find(x=>same(x.id,d.evolution));
+ const evo='<div class="l40-form">'+(selected?'<p class="full l40-warn">A evolução integrada já está salva. Confira e retome apenas as etapas restantes.</p>':select('Registro clínico','evolution',d.evolution,evoOptions))+(reused?'<div class="full"><strong>'+h(reused.procedimento||'Evolução')+'</strong><p>'+h(reused.descricao)+'</p><p>'+h(reused.conduta||'')+'</p><p>'+h(reused.observacoes||'')+'</p></div>':field('Procedimento','procedure',d.procedure)+area('Evolução clínica *','description',d.description,'Registre somente o que foi observado e realizado nesta consulta.')+area('Conduta / próximos cuidados','conduct',d.conduct)+area('Observações','notes',d.notes))+'</div>'+checked('Conferi o registro clínico e confirmo que corresponde a esta consulta.','reviewed',d.reviewed)+'<p>Data de atendimento: '+h(dayDisplay(a.date))+'</p><div class="l40-section-link">'+btn('Modelos LIRA e histórico','legacy-evolution')+'</div>';
+ const plan=select('Conclusão de item do plano','plan',d.plan,[['','Não concluir item (sessão / sem plano)'],...candidates.map(x=>[JSON.stringify([x.quote.id,x.item.id]),(x.item.description||procById(x.item.procedureId).name)+' · '+(x.item.tooth||'Sem dente')+' · qtd. '+(x.item.qty||1)])])+(d.plan?'<div style="margin-top:8px">'+field('Horário real da conclusão','executionTime',d.executionTime,'time')+'<p>O item inteiro será marcado realizado. Confirme apenas se a quantidade completa foi executada.</p></div>':'<p>O plano permanece pendente quando o atendimento representa apenas uma sessão.</p>');
+ const care='<div class="l40-form">'+area('O que foi realizado','performed',d.performed)+area('Orientações revisadas ao paciente','instructions',d.instructions)+'</div>'+checked('Revisei as orientações acima.','careReviewed',d.careReviewed)+'<p>Opcional. Salvas no resumo pós-consulta, sem prescrição automática ou envio sem autorização.</p>';
+ return '<section class="l40 '+(busy?'l40-busy':'')+'">'+(d.notice?'<div role="status" class="'+(d.level==='success'?'l40-success':'l40-warn')+'">'+h(d.notice)+'</div>':'')+(saved.length>1?'<p class="l40-warn">Há mais de uma evolução integrada registrada. Confira o histórico antes de encerrar.</p>':'')+'<div class="l40-layout"><div class="l40-main">'+card('evolution','Evolução clínica',evo)+card('plan','Tratamento e progresso',plan)+card('teeth','Odontograma · alterações desta sessão',renderTeeth(d))+card('care','Resumo e cuidados pós-consulta',care)+'</div><aside class="l40-side">'+card('stock','Materiais utilizados',renderStock(a,d))+card('payment','Recebimento',renderPayment(c,d))+card('next','Próxima consulta',renderNext(a,d))+'</aside></div><div class="l40-finish"><div><strong>Encerrar atendimento</strong><p>Uma confirmação para as etapas selecionadas. Sem cobrança obrigatória.</p></div>'+btn(busy?'Conferindo e sincronizando…':'Revisar e finalizar','finish','btn btn-primary',busy||state.storeSaving?'disabled':'')+'</div></section>';
+}
+function normalizeInput(c,d,r){
+ const {a,p}=c;if(a.status!=='atendimento'||!match(a,p.id)||!validExecutionDate(a.date)||a.date>T())throw Error('Consulta inválida ou já encerrada.');
+ if(!d.reviewed)throw Error('Confirme a revisão da evolução clínica.');
+ const prev=integrated(r,a);if(prev.length>1)throw Error('Existem evoluções integradas duplicadas. Confira o histórico.');
+ let ev=prev[0]||recentEvos(r,a).find(x=>same(x.id,d.evolution));if(d.evolution!=='new'&&!ev)throw Error('A evolução selecionada não existe mais.');
+ if(!ev&&(!text(d.description)||!text(d.procedure)))throw Error('Informe o procedimento e a evolução.');
+ if(!ev&&[d.description,d.notes,d.conduct].some(t=>String(t||'').includes(marker(a))))throw Error('Não inclua o marcador interno nas anotações.');
+ let item=d.plan?findItem(p,a,d.plan):null;if(d.plan&&!item)throw Error('O item selecionado mudou ou não pertence ao plano deste paciente.');
+ if(item&&(!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.executionTime)||!PROFESSIONALS.some(x=>x.id===a.professionalId)))throw Error('Confira o horário e profissional da conclusão.');
+ const teeth=[],seen=new Set();for(const t of d.teeth){const tooth=text(t.tooth),f=text(t.faces).toUpperCase();if(!validTooth(tooth)||!conditions.includes(t.condition)||seen.has(tooth))throw Error('Confira os dentes e condições; não repita o mesmo dente.');if(['Cárie','Restauração'].includes(t.condition)&&(!f||[...f].some(x=>!allowedFaces(tooth).includes(x))))throw Error('Faces inválidas no dente '+tooth+'.');seen.add(tooth);teeth.push({tooth,payload:toothPayload(r,{...t,tooth})});}
+ const stock=[];if(!a.stockPostedAt&&!a.stockPlanKey){if(!d.stockConfirm)throw Error('Confirme os materiais realmente utilizados.');const ids=new Set();for(const x of d.stock){const qty=Number(String(x.qty).replace(',','.'));if(!inventory(x.itemId)||ids.has(String(x.itemId))||!text(x.qty)||!Number.isFinite(qty)||qty<0||qty>1000000||Math.abs(qty*1e6-Math.round(qty*1e6))>1e-5)throw Error('Revise os materiais e quantidades.');ids.add(String(x.itemId));if(qty>0)stock.push({itemId:inventory(x.itemId).id,qty});}}
+ let next=null;if(d.next!=='none'){if(!['retorno','continuar'].includes(d.next)||!validExecutionDate(d.nextDate)||d.nextDate<T()||!PROFESSIONALS.some(x=>x.id===d.nextProf)||!PROCEDURES.some(x=>x.id===d.nextProc))throw Error('Confira a próxima etapa, data e profissional.');if(a.nextStep?.appointmentId&&(store.appointments||[]).some(x=>same(x.id,a.nextStep.appointmentId)&&!['cancelado','falta'].includes(x.status)))throw Error('Já existe próxima consulta agendada. Confira a agenda antes de alterar.');if(d.nextTime){const x=slotAvailability(d.nextProf,d.nextDate,d.nextTime,procById(d.nextProc).duration);if(!x.free)throw Error('Próximo horário indisponível: '+x.reason);if(d.nextDate===a.date&&d.nextTime<=a.time)throw Error('Escolha um horário posterior à consulta atual.');}next={kind:d.next,dueDate:d.nextDate,professionalId:d.nextProf,procedureId:d.nextProc,notes:text(d.nextNotes),time:d.nextTime};}
+ let care=null;if(text(d.performed)||text(d.instructions)){if(!d.careReviewed||!text(d.performed)||!text(d.instructions)||/\[PREENCHER[^\]]*\]/i.test(d.instructions))throw Error('Complete e revise o resumo e as orientações, ou deixe os dois campos vazios.');care={performed:text(d.performed),instructions:text(d.instructions),nextInfo:next?'Acompanhamento previsto para '+dayDisplay(next.dueDate)+'.':'',reviewedAt:now(),professional:state.staffEmail};}
+ if(d.payment&&(!window.ILR40Finance.allowed()||!d.payConfirm||!d.account||!validExecutionDate(d.paymentDate)||d.paymentDate>T()))throw Error('Confirme o recebimento real, data e conta de destino.');
+ return {ev,item,teeth,stock,next,care,payment:d.payment?{payId:d.payId,confirm:d.payConfirm,value:d.value,date:d.paymentDate,method:d.method,account:d.account}:null};
+}
+function updateNext(a,p,n){
+ if(!n)return;
+ const stamp=now(),id='next-step-'+a.id;store.followups=store.followups||[];
+ if(a.nextStep?.followupId){const f=store.followups.find(x=>x.id===a.nextStep.followupId);if(f){f.status='resolvido';f.resolution='Próxima etapa atualizada.';}}
+ a.nextStep={kind:n.kind,dueDate:n.dueDate,professionalId:n.professionalId,procedureId:n.procedureId,notes:n.notes,status:'aberto',updatedAt:stamp,followupId:id};
+ const reminder={id,patientId:p.id,patientName:p.name,phone:p.phone||a.phone,title:n.kind==='retorno'?'Organizar retorno após a consulta':'Organizar continuidade do tratamento',dueDate:n.dueDate,status:'aberto',sourceAppointmentId:a.id,createdAt:stamp};
+ if(n.time){
+  const availability=slotAvailability(n.professionalId,n.dueDate,n.time,procById(n.procedureId).duration);if(!availability.free)throw Error('Horário da próxima consulta não está mais disponível.');
+  const created={id:newId('l40-next-'),name:p.name,phone:p.phone||a.phone,patientId:p.id,procedureId:n.procedureId,professionalId:n.professionalId,date:n.dueDate,time:n.time,status:'confirmado',createdAt:stamp,sourceAppointmentId:a.id};
+  if(!created.phone)throw Error('Paciente sem telefone para agendar.');
+  store.appointments.push(created);a.nextStep.appointmentId=created.id;a.nextStep.status='agendado';reminder.status='resolvido';reminder.resolution='Consulta agendada pelo atendimento integrado.';
+ }
+ store.followups=store.followups.filter(x=>x.id!==id);store.followups.push(reminder);
+}
+function commit(c,validated,evId,d,preview=false){
+ const a=appt(c.a.id),p=patientById(c.p.id),v=validated;if(!a||a.status!=='atendimento'||!p||!match(a,p.id))throw Error('Consulta ou paciente mudou.');
+ const receipt=v.payment?window.ILR40Finance.apply(a.id,p.id,v.payment):null;
+ let item=v.item?findItem(p,a,d.plan):null;if(v.item&&!item)throw Error('O item do plano mudou.');
+ const stamp=now();
+ if(item){const q=item.quote,i=item.item,k='plano:'+q.id+':'+i.id;i.status='realizado';i.execution={date:a.date,time:d.executionTime,professionalId:a.professionalId,confirmedAt:stamp};i.changeReason='Conclusão vinculada à evolução '+evId;q.status=q.items.some(x=>['aceito','proposto'].includes(x.status))?'parcial':'concluido';q.updatedAt=stamp;q.history=(q.history||[]).concat([{at:stamp,status:q.status,itemId:i.id,itemStatus:i.status,source:'evolucao',evolutionId:evId}]);if(q.status==='concluido')createCompletionRecall(q);
+  if(!a.stockPostedAt&&!a.stockPlanKey){
+   a.stockPlanKey=k;a.stockActualRecipe=v.stock;
+   if(v.stock.length){i.execution.stockRecipe=cp(v.stock);i.execution.stockAppointmentId=a.id;i.execution.stockPending=true;}
+   else{a.stockPostedAt=stamp;i.execution.stockPostedAt=stamp;i.execution.stockPending=false;}
+  }
+ }
+ a.patientId=p.id;a.status='realizado';a.finishedAt=stamp;a.flowUpdatedAt=stamp;
+ if(!a.stockPostedAt&&!a.stockPlanKey){a.stockActualRecipe=v.stock;if(!preview)applyProcedureStock(a);else a.stockPostedAt=stamp;}
+ if(v.care)a.closeout=v.care;
+ updateNext(a,p,v.next);
+ a.lira40={version:1,operation:marker(a),patientId:p.id,evolutionId:evId,closedAt:stamp,stockConfirmed:!a.stockPlanKey||!!a.stockPostedAt||!!item,toothIds:v.teeth.map(x=>x.tooth),quoteId:item?.quote.id||null,quoteItemId:item?.item.id||null,receipt:!!receipt,next:!!v.next,care:!!v.care};
+ const target=a.nextStep?.appointmentId;
+ return {verify:s=>{const x=(s.appointments||[]).find(z=>same(z.id,a.id));const i=item&&(s.quotes||[]).find(q=>same(q.id,item.quote.id))?.items?.find(i=>same(i.id,item.item.id));return !!x&&x.status==='realizado'&&x.lira40?.operation===marker(a)&&same(x.lira40.evolutionId,evId)&&(!item||(i?.status==='realizado'&&i.execution?.confirmedAt===stamp))&&(!receipt||receipt.verify(s))&&(!v.next||x.nextStep?.dueDate===v.next.dueDate&&(!target||(s.appointments||[]).some(n=>same(n.id,target)&&same(n.patientId,p.id))))&&(!v.care||x.closeout?.instructions===v.care.instructions)&&(!!x.stockPostedAt||(!!x.stockPlanKey&&(!item||i?.execution?.stockPending===true||!!i?.execution?.stockPostedAt)));},receipt:!!receipt};
+}
+async function finalize(c,d){
+ if(busy||state.storeSaving||state.evolutionSaving||state.chargePaying||!current(c))return false;
+ const draft=cp(d),api=await waitForSupabase(5000);if(!api||!api.loadStore||!api.loadClinicalRecord||!api.addEvolution||!api.saveTooth){d.notice='Conexão clínica indisponível. Nada foi enviado.';d.level='warning';render();return false;}
+ if(busy||!current(c)||state.storeSaving)return false;busy=true;d.notice='Conferindo prontuário e registros…';d.level='';render();
+ let clinicalSaved=false,submitted=false,baseline=sig(store);
+ try{
+  if(state.patientUpdateAvailable)throw Error('Há atualização pendente. Atualize a ficha antes de finalizar.');
+  const raw=await api.loadStore();if(!raw||!current(c)||state.storeSaving)throw Error('Não foi possível validar os dados atuais.');
+  const remote=normalizeStore(raw),ra=remote.appointments.find(x=>same(x.id,c.a.id));
+  if(ra?.status==='realizado'&&ra.lira40?.operation===marker(c.a)){store=remote;writeLocalStore(store);api.acceptStateSnapshot?.(store);d.notice='Atendimento já finalizado. Nenhuma gravação repetida.';return true;}
+  if(sig(remote)!==baseline||sig(store)!==baseline){d.stockConfirm=false;d.payConfirm=false;store=remote;writeLocalStore(store);api.acceptStateSnapshot?.(store);throw Error('Os dados foram atualizados por outro acesso. Confira novamente o atendimento e os materiais.');}
+  store=remote;api.acceptStateSnapshot?.(store);
+  let record=await api.loadClinicalRecord(c.p.id);if(!record||!current(c)||sig(store)!==baseline)throw Error('Prontuário indisponível ou sessão alterada.');
+  // Do not overwrite a tooth changed by another clinical access since the reviewed screen.
+  if(draft.teeth.some(t=>{const a=toothRecord(state.recordData||{},t.tooth),b=toothRecord(record,t.tooth);return stable([a?.condicao||'',a?.observacoes||''])!==stable([b?.condicao||'',b?.observacoes||'']);})){state.recordData=record;throw Error('O odontograma foi atualizado. Confira as condições atuais no odontograma gráfico antes de retomar.');}
+  if(draft.evolution!=='new'&&!integrated(record,c.a).length){const a=(state.recordData?.evolucoes||[]).find(x=>same(x.id,draft.evolution)),b=(record.evolucoes||[]).find(x=>same(x.id,draft.evolution));if(stable(a)!==stable(b)){state.recordData=record;d.reviewed=false;throw Error('A evolução selecionada mudou. Revise novamente.');}}
+  const v=normalizeInput(c,draft,record);
+  if(v.payment)await window.ILR40Finance.refresh();
+  if(!current(c)||sig(store)!==baseline)throw Error('Os dados mudaram durante a conferência.');
+  // Validate all non-clinical changes on a temporary clone before any record is written.
+  const keep=store;
+  try{store=cp(keep);commit(c,v,v.ev?.id||'preview',draft,true);}finally{store=keep;}
+  const shortage=v.stock.filter(x=>Number(x.qty)>usableStockQty(inventory(x.itemId),T())+1e-8).map(x=>inventory(x.itemId).name).join(', ');
+  if(!confirm('Finalizar atendimento de '+c.p.name+'?\n\n'+(v.ev?'Utilizar evolução já registrada':'Salvar evolução revisada')+(v.teeth.length?' · '+v.teeth.length+' dente(s)':'')+(v.item?' · concluir item inteiro do plano':'')+'\nMateriais: '+(c.a.stockPostedAt||c.a.stockPlanKey?'já contabilizados':v.stock.length+' item(ns)')+(shortage?'\nATENÇÃO: saldo insuficiente para '+shortage+'. O estoque manterá o aviso de pendência/consumo não atendido.':'')+'\nRecebimento: '+(v.payment?fmtMoney(Number(v.payment.value))+' · '+v.payment.method:'nenhum lançamento')+'\nPróxima consulta: '+(v.next?v.next.dueDate+(v.next.time?' às '+v.next.time:' (lembrete)'):'definir depois')+'\n\nConfirme somente após revisão.')){d.notice='Finalização cancelada. Nenhuma alteração enviada.';return false;}
+  if(!current(c)||sig(store)!==baseline)throw Error('Os dados mudaram antes da gravação.');
+  let ev=v.ev;
+  if(!ev){
+   const notes=[text(draft.notes),v.item?'Vínculo com plano: '+v.item.quote.id+' / '+v.item.item.id+' — Conclusão confirmada':'',marker(c.a)].filter(Boolean).join('\n');
+   clinicalSaved=true;
+   ev=await api.addEvolution(c.p.id,{data_atendimento:c.a.date,procedimento:text(draft.procedure),descricao:text(draft.description),conduta:text(draft.conduct),observacoes:notes});
+   if(!ev?.id)throw Error('Evolução enviada, mas não confirmada. Será conferida antes de qualquer nova tentativa.');
+  }
+  clinicalSaved=true;
+  for(const t of v.teeth){
+   if(!current(c)||sig(store)!==baseline)throw Error('Sessão ou dados alterados durante a gravação clínica.');
+   const old=toothRecord(record,t.tooth);if(old?.condicao===t.payload.condicao&&String(old?.observacoes||'')===t.payload.observacoes)continue;
+   const saved=await api.saveTooth(c.p.id,t.tooth,t.payload);if(!saved||!same(saved.dente,t.tooth)||saved.condicao!==t.payload.condicao)throw Error('Não foi possível confirmar o dente '+t.tooth+'. Confira o odontograma antes de retomar.');
+  }
+  const verifiedRecord=await api.loadClinicalRecord(c.p.id);if(!verifiedRecord||!(verifiedRecord.evolucoes||[]).some(x=>same(x.id,ev.id))||!v.teeth.every(t=>{const z=toothRecord(verifiedRecord,t.tooth);return z?.condicao===t.payload.condicao&&String(z.observacoes||'')===t.payload.observacoes;}))throw Error('A sincronização clínica ainda não foi confirmada. Confira o prontuário.');
+  if(!current(c)||sig(store)!==baseline)throw Error('Houve outra alteração durante a gravação. A evolução pode estar salva; confira a ficha.');
+  state.recordData=verifiedRecord;
+  const raw2=await api.loadStore();if(!raw2||!current(c)||sig(store)!==baseline)throw Error('Não foi possível conferir os módulos após a gravação clínica.');
+  const latest=normalizeStore(raw2);if(sig(latest)!==baseline){d.stockConfirm=false;d.payConfirm=false;store=latest;writeLocalStore(store);api.acceptStateSnapshot?.(store);throw Error('Outro acesso alterou a agenda, o estoque ou o financeiro. Evolução salva; confira antes de retomar.');}
+  if(v.payment)await window.ILR40Finance.refresh();
+  if(!current(c)||sig(store)!==baseline)throw Error('Os dados mudaram antes do encerramento.');
+  store=latest;api.acceptStateSnapshot?.(store);
+  const recovery=cp(store);let result;try{result=commit(c,v,ev.id,draft);}catch(e){store=recovery;throw e;}
+  submitted=true;const ok=await persist();
+  if(!ok)throw Error('Encerramento enviado, mas não confirmado. Confira a agenda antes de repetir.');
+  const check=await api.loadStore();if(!check)throw Error('Não foi possível verificar o encerramento no servidor.');
+  const normalized=normalizeStore(check);
+  if(!result.verify(normalized)){store=normalized;writeLocalStore(store);api.acceptStateSnapshot?.(store);throw Error('O servidor não confirmou todos os registros. Não repita pagamentos ou baixas sem conferência.');}
+  if(role()&&key()===c.owner){store=normalized;writeLocalStore(store);api.acceptStateSnapshot?.(store);d.notice='Atendimento finalizado e confirmado.';d.level='success';auditAction('finalizou atendimento integrado LIRA 4.0','agendamento',c.a.id,{evolutionId:ev.id,receipt:result.receipt});
+   // Existing recall engine is separate from the state snapshot; the explicit return is already persisted.
+   const done=appt(c.a.id);if(done)try{await finishAppointmentFlow(done);}catch(e){console.warn('Confira os retornos automáticos',e);}
+  }
+  return true;
+ }catch(e){d.notice=(submitted?'Atenção: envio efetuado. ':clinicalSaved?'Atenção: a evolução pode já estar salva. ':'')+(e.message||'Não foi possível finalizar.')+(clinicalSaved&&!submitted?' Ao retomar, a LIRA verifica o registro existente para não duplicá-lo.':'');d.level='warning';if(current(c)&&clinicalSaved)try{state.recordData=await api.loadClinicalRecord(c.p.id)||state.recordData;}catch(_){}return false;}
+ finally{busy=false;if(current(c))render();}
+}
+function goto(c,tab,anchor){if(!current(c)||busy)return;if(tab==='atendimento40'){if(state.recordTab==='evolucoes'&&document.getElementById('ev-description'))scheduleEvolutionDraftSave();state.recordTab=tab;render();}else{const fake=document.createElement('button');fake.dataset.action='record-tab';fake.dataset.id=tab;document.getElementById('root').appendChild(fake);fake.click();fake.remove();}if(anchor)setTimeout(()=>document.querySelector(anchor)?.scrollIntoView({behavior:'smooth',block:'start'}),120);}
+const oldNav=renderAttendanceNavigation;renderAttendanceNavigation=function(){const c=context();if(!c){const active=role()&&!state.recordLoading&&!state.recordError?(store.appointments||[]).filter(x=>x.status==='atendimento'&&match(x,state.recordPatientId)):[];return (active.length?'<div class="l40 l40-card"><h3>Atendimento em andamento</h3>'+active.map(a=>'<button type="button" class="btn btn-primary" data-action="reception-record" data-id="'+A(a.id)+'">Abrir LIRA 4.0 · '+h(dayDisplay(a.date)+' '+a.time+' · '+procById(a.procedureId).name)+'</button>').join(' ')+'</div>':'')+oldNav();}return header(c)+'<details class="l40-legacy" '+(state.recordTab!=='atendimento40'?'open':'')+'><summary>Outros módulos da Central do Paciente</summary>'+oldNav()+'</details>';};
+const open= openReceptionRecord;openReceptionRecord=function(id,tab,direct){const a=appt(id);return open(id,a&&role()&&((direct&&tab==='evolucoes'&&['atendimento','realizado'].includes(a.status))||(!tab&&a.status==='atendimento'))?'atendimento40':tab,direct);};
+window.ILR40Render=renderWorkspace;
+function onField(e){const t=e.target;if(!t.closest?.('.l40')||busy)return;const c=context(),d=session(c);if(!d)return;
+ if(t.dataset.l40Field){const k=t.dataset.l40Field;if(!Object.prototype.hasOwnProperty.call(d,k))return;d[k]=t.type==='checkbox'?t.checked:t.value;if(['evolution','description','procedure','conduct','notes'].includes(k))d.reviewed=false;if(['performed','instructions'].includes(k))d.careReviewed=false;if(['value','method','account','paymentDate'].includes(k))d.payConfirm=false;if(k==='method')d.account='';if(e.type==='change'&&['evolution','plan','next','payment','method'].includes(k))render();}
+ else if(t.dataset.l40Stock!==undefined&&d.stock[Number(t.dataset.l40Stock)]){d.stock[Number(t.dataset.l40Stock)].qty=t.value;d.stockConfirm=false;}
+ else if(t.dataset.l40Tooth!==undefined&&d.teeth[Number(t.dataset.l40Tooth)]&&['tooth','condition','faces','notes'].includes(t.dataset.prop))d.teeth[Number(t.dataset.l40Tooth)][t.dataset.prop]=t.value;
+ // Reflect confirmation invalidation without rerendering or losing focus.
+ for(const k of ['reviewed','careReviewed','payConfirm','stockConfirm']){const x=document.querySelector('[data-l40-field="'+k+'"]');if(x)x.checked=!!d[k];}
+}
+function onClick(e){const t=e.target.closest?.('[data-l40]');if(!t)return;e.preventDefault();e.stopPropagation();const c=context(),d=session(c),action=t.dataset.l40;if(!c||!d||busy)return;
+ if(action==='home')return goto(c,'atendimento40');
+ if(['evolution','teeth','stock','payment','next'].includes(action))return goto(c,'atendimento40','#l40-'+action);
+ if(action==='anamnese')return goto(c,'formularios');
+ if(action==='photos')return goto(c,'documentos','#upload-type');
+ if(action==='rx')return goto(c,'documentos','#doc-type');
+ if(action==='documents')return goto(c,'documentos');
+ if(action==='native-odontogram')return goto(c,'odontograma');
+ if(action==='legacy-evolution')return goto(c,'evolucoes');
+ if(action==='financial'){if(confirm('Abrir a conta do paciente? O rascunho integrado permanece nesta sessão.'))window.ILR40Finance.open(c.p.id);return;}
+ if(action==='back'){document.querySelector('.record-head [data-action="close-record"]')?.click();return;}
+ if(action==='closeout'){openCloseout(c.a.id);return;}
+ if(action==='add-tooth'){d.teeth.push({tooth:'',condition:'',faces:'',notes:''});render();return;}
+ if(action==='remove-tooth'){d.teeth.splice(Number(t.dataset.index),1);render();return;}
+ if(action==='add-stock'){const id=document.getElementById('l40-material')?.value;if(id&&inventory(id)&&!d.stock.some(x=>same(x.itemId,id))){d.stock.push({itemId:id,qty:'1'});d.stockConfirm=false;render();}return;}
+ if(action==='remove-stock'){d.stock.splice(Number(t.dataset.index),1);d.stockConfirm=false;render();return;}
+ if(action==='finish'){
+  if(navigator.locks?.request)navigator.locks.request('ilr40-'+String(c.a.id),{ifAvailable:true},lock=>{if(!lock){d.notice='Outro painel está finalizando esta consulta.';render();return;}return finalize(c,d);}).catch(err=>{d.notice=err.message;render();});else finalize(c,d);
+ }
+}
+document.addEventListener('input',onField);document.addEventListener('change',onField);document.addEventListener('click',onClick,true);
+document.addEventListener('click',e=>{if(busy&&e.target.closest?.('button,a,[data-action],[data-stafftab]')){e.preventDefault();e.stopImmediatePropagation();}},true);
+const oldRender=render;render=function(){session(context());return oldRender();};
 })();
 
 /* ---------------- boot ---------------- */
