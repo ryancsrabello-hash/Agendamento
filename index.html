@@ -937,6 +937,56 @@ body.ilr-premium #root{max-width:none!important;width:auto!important;margin:0!im
 @media(prefers-reduced-motion:reduce){.l35-navcard,.l35-btn{transition:none}}
 
 </style>
+<style>
+/* LIRA 3.9 scoped visual system */
+.crm39{--crm-navy:#153249;--crm-gold:#b39148;--crm-line:#e1e8ee;--crm-soft:#f5f8fa;display:grid;gap:14px;color:var(--ink,#183447);min-width:0}
+.crm39 *{box-sizing:border-box}
+.crm39-hero{background:linear-gradient(120deg,#122d43,#204862);color:white;padding:22px;border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 8px 22px #102a4320}
+.crm39-hero h2{font-size:clamp(22px,4vw,31px);margin:5px 0;color:white}
+.crm39-hero small{font-size:10px;letter-spacing:1.8px;color:#e3c67d;font-weight:750}
+.crm39-hero p{margin:4px 0;color:#e4edf4;font-size:13px}
+.crm39-hero .btn-primary{background:#b39148;color:#112c3e;border-color:#b39148}
+.crm39-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.crm39-kpi{background:#fff;border:1px solid var(--crm-line);border-radius:13px;display:flex;flex-direction:column;gap:4px;padding:13px 14px;min-width:0;border-top:3px solid #7c94a8}
+.crm39-kpi strong{font-size:clamp(18px,2vw,24px);line-height:1.2;color:var(--crm-navy);overflow-wrap:anywhere}
+.crm39-kpi span{font-size:12px;color:#50667a;font-weight:700}.crm39-kpi small{font-size:11px;color:#718396;min-height:1em}
+.crm39-kpi.blue{border-top-color:#3979b1}.crm39-kpi.gold{border-top-color:#b39148}.crm39-kpi.teal{border-top-color:#269b96}.crm39-kpi.green{border-top-color:#29945e}
+.crm39-kpis.small{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;margin:10px 0}.crm39-kpis.small .crm39-kpi{padding:9px;background:#f8fafb}.crm39-kpis.small .crm39-kpi strong{font-size:17px}
+.crm39-nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--crm-line);padding:0 0 10px}
+.crm39-period{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.crm39-period .crm39-field{max-width:230px;min-width:140px;flex:1}.crm39-period .btn{align-self:flex-end}
+#crm39-view{display:grid;gap:12px;min-width:0}
+.crm39-card{background:#fff;border:1px solid var(--crm-line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 3px 10px #14324b08}
+.crm39-card>header{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin:0 0 12px}
+.crm39-card h3{font-size:17px;margin:0;color:var(--crm-navy)}.crm39-card header p,.crm39-note{font-size:12px;color:#64788a;margin:6px 0;line-height:1.55}
+.crm39-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.crm39-actions .btn,.crm39 .btn{white-space:normal;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.crm39-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.crm39-field{display:flex;flex-direction:column;min-width:0;gap:5px;font-size:12px;font-weight:700;color:#50667a}.crm39-field.wide{grid-column:1/-1}
+.crm39-field input,.crm39-field select{width:100%;min-width:0;min-height:42px;border:1px solid #d4e0e9;border-radius:10px;padding:9px 10px;background:white;color:#17354b;font-size:14px}
+.crm39-field input:focus,.crm39-field select:focus{outline:2px solid #b3914860;outline-offset:1px}
+.crm39-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45;padding:8px 0}.crm39-check input{width:18px;height:18px;flex:none;margin-top:2px}
+.crm39-lead{display:grid;gap:8px;border:1px solid var(--crm-line);border-left:4px solid var(--stage,#b39148);border-radius:11px;background:#fff;padding:12px;min-width:0}
+.crm39-lead-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}.crm39-lead-head>div{min-width:0;flex:1}.crm39-lead-head strong{display:block;font-size:14px;color:#19374d;overflow-wrap:anywhere}.crm39-lead-head small{display:block;color:#657d8e;font-size:11px;overflow-wrap:anywhere;margin-top:4px}
+.crm39-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.crm39-meta{font-size:11px;display:flex;gap:7px;flex-wrap:wrap;color:#5e7485}.crm39-due{color:#a86113;font-weight:750}
+.crm39-detail{font-size:12px;color:#52697b;border-top:1px solid var(--crm-line);margin-top:4px;padding-top:6px;overflow-wrap:anywhere}.crm39-detail p{margin:6px 0}.crm39-detail summary{cursor:pointer;font-weight:700}
+.crm39-badge{font-size:10px;padding:5px 8px;border-radius:999px;font-weight:750;max-width:100%;background:#edf2f6;color:#53697a;line-height:1.2}
+.crm39-badge.good{background:#def4e6;color:#176937}.crm39-badge.blue{background:#e5effb;color:#23588e}.crm39-badge.gold{background:#fff1cf;color:#8b5a12}.crm39-badge.bad{background:#fbe4e4;color:#9d3437}
+.crm39-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.crm39-column{background:#edf3f6;border-radius:13px;padding:10px;display:grid;gap:9px;min-width:0}
+.crm39-column>header{border-top:4px solid var(--stage,#b39148);border-radius:8px;background:white;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#17354b;font-size:13px}
+.crm39-column>header span{font-size:12px;font-weight:750;background:#e5edf2;padding:3px 7px;border-radius:20px}
+.crm39-column .crm39-lead{padding:9px}.crm39-column .btn{font-size:11px;padding:7px 9px}
+.crm39-empty{text-align:center;font-size:12px;padding:18px 10px;color:#708798;border:1px dashed #dbe4e9;border-radius:10px}
+.crm39-track{height:9px;border-radius:999px;background:#e8eff3;overflow:hidden;min-width:0}
+.crm39-track i{height:100%;display:block;border-radius:999px;background:#b39148}
+.crm39-funnel{display:grid;gap:12px}.crm39-funnel-row{display:grid;grid-template-columns:minmax(95px,1.25fr) minmax(40px,2fr) 36px 52px;gap:8px;align-items:center;font-size:12px;color:#435e72}.crm39-funnel-row strong{text-align:right}.crm39-funnel-row small{text-align:right;color:#64788a}
+.crm39-progress{margin:10px 0;display:grid;gap:5px}.crm39-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
+.crm39-table{overflow:auto;max-width:100%}.crm39-table table{min-width:500px;width:100%;border-collapse:collapse;font-size:12px}.crm39-table td,.crm39-table th{text-align:left;padding:10px;border-bottom:1px solid #e6edf2}.crm39-table th{background:#f4f7f9;color:#53697a}
+.crm39-notice{padding:12px 14px;border-radius:10px;background:#e8effa;color:#234e78;font-size:13px}.crm39-notice.warning{background:#fff3d5;color:#8a5315}.crm39-notice.success{background:#e1f5e8;color:#166438}
+.crm39-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fff8e8;border:1px solid #e7d8ae;border-radius:12px;color:#73501b;padding:12px;margin-bottom:12px}
+@media(max-width:950px){.crm39-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.crm39-board,.crm39-form{grid-template-columns:minmax(0,1fr)}.crm39-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.crm39-hero{padding:16px}.crm39-card{padding:12px}.crm39-funnel-row{grid-template-columns:minmax(85px,1.3fr) minmax(35px,1fr) 25px 39px;gap:5px;font-size:10px}.crm39-hero .btn{width:100%}.crm39-nav .btn{flex:1 0 42%}.crm39-lead-head{align-items:flex-start}}
+
+</style>
 </head>
 <body>
 <div id="root"><div class="loading">Carregando Instituto Lins Rabello…</div></div>
@@ -1935,9 +1985,9 @@ function roleLabel(r){ return {admin:'Administrador',dentista:'Dentista',recepca
 function canAccessClinical(){ return currentStaffRole()==='admin'||currentStaffRole()==='dentista'; }
 function allowedStaffTabs(){
   var role=currentStaffRole();
-  if(role==='recepcao') return ['hoje','recepcao','agenda','pacientes','cobrancas','retornos','confirmacoes','faltas','estoque'];
-  if(role==='dentista') return ['hoje','visao','orcamentos','oportunidades','retornos','cobrancas','laboratorios','pendencias','sac','preconsultas','marketing','recepcao','agenda','pacientes','confirmacoes','faltas','estoque','relatorios'];
-  return ['hoje','visao','orcamentos','oportunidades','retornos','cobrancas','laboratorios','pendencias','sac','preconsultas','marketing','recepcao','agenda','precificacao','financeiro','estoque','pacientes','confirmacoes','faltas','relatorios','administracao','auditoria'];
+  if(role==='recepcao') return ['hoje','recepcao','agenda','pacientes','cobrancas','retornos','confirmacoes','faltas','estoque','captacao'];
+  if(role==='dentista') return ['hoje','visao','orcamentos','oportunidades','retornos','cobrancas','laboratorios','pendencias','sac','preconsultas','marketing','recepcao','agenda','pacientes','confirmacoes','faltas','estoque','relatorios','captacao'];
+  return ['hoje','visao','orcamentos','oportunidades','retornos','cobrancas','laboratorios','pendencias','sac','preconsultas','marketing','recepcao','agenda','precificacao','financeiro','estoque','pacientes','confirmacoes','faltas','relatorios','administracao','auditoria','captacao'];
 }
 function auditAction(action,entity,entityId,details){
   waitForSupabase(1500).then(function(api){if(api&&api.writeAudit)return api.writeAudit(action,entity,entityId,details||{});}).catch(function(e){console.warn('Auditoria não registrada',e);});
@@ -2102,7 +2152,7 @@ function renderStaff(){
   if(state.staffTab!=='pacientes')out+=renderUnifiedSearch();
   if(state.storeSaving)out+='<div class="mini-note">Salvando alterações…</div>';
   if(state.syncError)out+='<div class="clinical-alert warning">'+esc(state.syncError)+' <button class="btn btn-ghost btn-sm" data-action="download-unsynced">Baixar cópia da alteração</button></div>';
-  var allTabs = [['hoje','Hoje'],['visao','Visão geral'],['agenda','Agenda'],['recepcao','Recepção'],['pacientes','Central do Paciente'],['orcamentos','Orçamentos'],['oportunidades','Propostas em aberto'],['retornos','Retornos'],['confirmacoes','Confirmações'],['faltas','Faltas'],['pendencias','Pendências'],['precificacao','Precificação'],['financeiro','Financeiro'],['cobrancas','Boletos'],['estoque','Estoque'],['laboratorios','Laboratórios–Prótese'],['relatorios','Relatórios'],['sac','SAC'],['preconsultas','Pré-consultas'],['marketing','Marketing'],['administracao','Administração'],['auditoria','Auditoria']];
+  var allTabs = [['hoje','Hoje'],['visao','Visão geral'],['agenda','Agenda'],['recepcao','Recepção'],['pacientes','Central do Paciente'],['orcamentos','Orçamentos'],['oportunidades','Propostas em aberto'],['captacao','Captação'],['retornos','Retornos'],['confirmacoes','Confirmações'],['faltas','Faltas'],['pendencias','Pendências'],['precificacao','Precificação'],['financeiro','Financeiro'],['cobrancas','Boletos'],['estoque','Estoque'],['laboratorios','Laboratórios–Prótese'],['relatorios','Relatórios'],['sac','SAC'],['preconsultas','Pré-consultas'],['marketing','Marketing'],['administracao','Administração'],['auditoria','Auditoria']];
   var allowed=allowedStaffTabs();
   if(allowed.indexOf(state.staffTab)<0) state.staffTab=allowed[0];
   out += '<div class="tabs staff-tabs" role="navigation" aria-label="Módulos internos">';
@@ -2111,7 +2161,7 @@ function renderStaff(){
   allTabs.filter(function(t){return allowed.indexOf(t[0])>=0&&primary.indexOf(t[0])>=0||allowed.indexOf(t[0])>=0;}).forEach(function(t){ out += '<button data-stafftab="'+t[0]+'" class="'+(state.staffTab===t[0]?'active':'')+'" aria-current="'+(state.staffTab===t[0]?'page':'false')+'">'+t[1]+'</button>'; });
   var moduleGroups=[
     ['Atendimento e indicadores',['visao']],
-    ['Relacionamento com pacientes',['retornos','confirmacoes','faltas','pendencias','sac','preconsultas']],
+    ['Relacionamento com pacientes',['captacao','retornos','confirmacoes','faltas','pendencias','sac','preconsultas']],
     ['Gestão clínica',['orcamentos','oportunidades','laboratorios','estoque']],
     ['Financeiro',['precificacao','financeiro','cobrancas']],
     ['Gestão e administração',['relatorios','marketing','administracao','auditoria']]
@@ -2133,6 +2183,7 @@ function renderStaff(){
   else if(state.staffTab==='cobrancas') out += renderCobrancas();
   else if(state.staffTab==='orcamentos')out+=renderOrcamentos();
   else if(state.staffTab==='oportunidades')out+=renderOportunidades();
+  else if(state.staffTab==='captacao')out+=window.ILRCRM39Render();
   else if(state.staffTab==='retornos')out+=renderRetornos();
   else if(state.staffTab==='marketing') out += renderMarketing();
   else if(state.staffTab==='recepcao') out += renderRecepcao();
@@ -5899,7 +5950,7 @@ function home(){
  if(session)btn(content(),'Limpar sessão LIRA',()=>{if(confirm('Apagar somente as sugestões temporárias da LIRA? Registros do ERP permanecem intactos.')){session=null;home();}});
  }else {note('Abra uma ficha clínica para habilitar o preenchimento integrado.');if(canTemplates())btn(content(),'Gerenciar protocolos por doutor',()=>protocolPage(), 'lira-primary');if(allowedStaffTabs().includes('recepcao'))btn(content(),'Comandos rápidos da recepção',receptionCommands,'lira-primary');}
  const g=group();for(const [tab,icon,label] of [['agenda','◷','Agenda'],['recepcao','⌂','Recepção'],['pacientes','♧','Central do paciente'],['retornos','↻','Retornos'],['orcamentos','▥','Orçamentos']])if(allowedStaffTabs().includes(tab))card(g,icon,label,'Abrir módulo',()=>nav(tab));
- if(allowedStaffTabs().includes('estoque'))card(g,'▦','Estoque','Saldo e consumo padrão',()=>stock());if(allowedStaffTabs().includes('financeiro')){card(g,'R$','Financeiro','Resumo do mês',finance);card(g,'⇄','Banco PJ','Importar e conciliar extrato',()=>{if(!warnNav())return;if(window.ILRBank38Open())close();else note('Saia da ficha individual para abrir o financeiro.','warn');});}
+ if(allowedStaffTabs().includes('captacao'))card(g,'◎','Captação','Funil e novos pacientes',()=>{if(!warnNav())return;if(window.ILRCRM39Open?.())close();else note('Abra a área da equipe para acessar a captação.','warn');});if(allowedStaffTabs().includes('estoque'))card(g,'▦','Estoque','Saldo e consumo padrão',()=>stock());if(allowedStaffTabs().includes('financeiro')){card(g,'R$','Financeiro','Resumo do mês',finance);card(g,'⇄','Banco PJ','Importar e conciliar extrato',()=>{if(!warnNav())return;if(window.ILRBank38Open())close();else note('Saia da ficha individual para abrir o financeiro.','warn');});}
  }else if(state.role==='patient'){
  heading('Olá! Sou a LIRA.','Como podemos facilitar sua visita ao Instituto Lins Rabello?');const g=group();card(g,'◷','Agendar consulta','Escolher horário',booking);card(g,'↻','Remarcar consulta','Falar com a recepção',()=>publicPage('contact'));card(g,'▤','Anamnese e contratos','Como preencher',()=>{clear();heading('Documentos individuais','Solicite à equipe seu link de preenchimento. Não compartilhe dados clínicos neste assistente público.');btn(content(),'Falar com a equipe',()=>publicPage('contact'),'lira-primary');});card(g,'?','Dúvidas frequentes','Consultar informações',()=>publicPage('faq'));card(g,'♡','SAC','Elogios, críticas e sugestões',()=>publicPage('sac'));card(g,'☎','Contato','Falar com a clínica',()=>publicPage('contact'));
  }
@@ -5910,7 +5961,7 @@ function mount(){
  // Do not retain clinical suggestions if the record is no longer accessible.
  if(session&&!clinical()){session=null;panel?.remove();panel=null;open=false;}
  if(!el('lira-launch')){const b=btn(document.body,'',()=>open?close():show());b.id='lira-launch';b.setAttribute('aria-label','Abrir assistente LIRA');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','lira-panel');node('span','✦',b,'lira-orb');const name=node('span','LIRA',b,'lira-brand');node('small','Assistente digital',name);}
- if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.8',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
+ if(!panel){panel=node('section','',document.body);panel.id='lira-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistente LIRA');const h=node('header','',panel);const brand=node('div','',h);node('strong','✦ LIRA 3.9',brand);node('small','Instituto Lins Rabello',brand);btn(h,'×',close).setAttribute('aria-label','Fechar assistente');const menu=node('div','',panel,'lira-top');btn(menu,'⌂ Menu',home,'lira-menu');node('span','● Processamento local',menu,'lira-local');const c=node('div','',panel);c.id='lira-content';}
  panel.hidden=!open;el('lira-launch').setAttribute('aria-expanded',String(open));if(session&&clinical())syncFlowLink(session);
 }
 window.ILR35OpenClinical=function(page='workspace'){if(!clinical())return false;show();if(page==='models')protocolPage(getSession());else workspace(getSession());return true;};
@@ -5931,6 +5982,383 @@ function panel(){const r=rows(),buy=r.filter(x=>x.buy>0),expired=r.filter(x=>x.e
 const old=renderEstoque;renderEstoque=function(){let html=old();if(state.stockTab==='compras'){const start=html.indexOf('<div class="card"><h3 style="margin-top:0;">Lista inteligente de reposição</h3>'),end=html.indexOf('<section class="card"><h3>Pedidos de compra</h3>',start);if(start>=0&&end>start)html=html.slice(0,start)+html.slice(end);}return panel()+html;};
 const oldToday=renderHoje;renderHoje=function(){const h=oldToday();if(!allowedStaffTabs().includes('estoque'))return h;const r=rows(),count=r.filter(x=>x.buy>0).length,expired=r.filter(x=>x.expired>0).length;return (count||expired?'<div class="alert-card">Estoque: '+count+' itens com reposição sugerida · '+expired+' com lotes vencidos. Consulte a aba Estoque.</div>':'')+h;};
 document.addEventListener('click',function(e){const b=e.target.closest('[data-ilr36="csv"]');if(!b||state.staffTab!=='estoque'||!allowedStaffTabs().includes('estoque'))return;const cell=x=>'"'+String(x??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';const data=[['Material','Unidade','Fornecedor','Comprar','Custo estimado'],...rows().filter(x=>x.buy>0).map(x=>[x.i.name,x.i.unit,x.i.supplier,fmt(x.buy),fmt(x.buy*num(x.i.cost))])].map(r=>r.map(cell).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='reposicao-'+todayISO()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+})();
+
+/* LIRA 3.9 — Central de captação. Funil de relacionamento, agenda e propostas. */
+(function(){
+'use strict';
+const E=id=>document.getElementById(id), H=x=>esc(String(x??'')), A=x=>escAttr(String(x??'')), T=()=>clinicToday(), now=()=>new Date().toISOString(), clone=x=>JSON.parse(JSON.stringify(x)), uid=p=>newId('crm39-'+p+'-');
+const ROLES=['admin','dentista','recepcao'], allowed=()=>state.role==='staff'&&!!state.staffEmail&&!!state.staffUser&&ROLES.includes(state.staffProfile?.role)&&allowedStaffTabs().includes('captacao')&&!state.recordOnly;
+const admin=()=>allowed()&&state.staffProfile.role==='admin', clinical=()=>allowed()&&allowedStaffTabs().includes('orcamentos');
+const by=()=>String(state.staffUser||state.staffEmail||''), dayOK=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&validExecutionDate(d), monthOK=m=>/^\d{4}-\d{2}$/.test(m||'')&&dayOK(m+'-01');
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const phone=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length>=12&&d.startsWith('55'))d=d.slice(2);return /^\d{10,11}$/.test(d)?d:'';};
+const identity=(name,p)=>norm(name)+'|'+phone(p), same=(a,b)=>String(a??'')===String(b??'');
+const clean=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,n), money=x=>fmtMoney((Number(x)||0)/100);
+const cents=x=>{if(x===null||x===undefined||String(x).trim()==='')return null;const v=String(x).trim();if(!/^\d+(?:[.,]\d{1,2})?$/.test(v))return null;const n=Math.round(Number(v.replace(',','.'))*100);return Number.isSafeInteger(n)&&n<=1e10?n:null;};
+const SOURCES=['Instagram','Google / Maps','Indicação','Site','WhatsApp','Presencial','Reativação','Outro','A confirmar'];
+const INTERESTS=['Avaliação','Implantes','Lentes / estética','Clareamento','Reabilitação / prótese','Outros','Não informado'];
+const PERM={unknown:'A confirmar',yes:'Contato autorizado / solicitado',no:'Não contatar'};
+const OUTCOMES={answered:'Respondeu / em conversa',noanswer:'Sem resposta',schedule:'Interessado em agendar',later:'Retomar na data combinada',lost:'Encerrou interesse',pause:'Pausar acompanhamento',optout:'Solicitou não receber contatos'};
+const REASONS=['Não informado','Horário','Aguardando decisão','Condições de pagamento','Preferiu outra opção','Sem interesse','Outro'];
+const STAGES=[['new','Novo','#64748b'],['contact','Em contato','#2563eb'],['scheduled','Agendado','#b39148'],['attended','Compareceu','#0d9488'],['quote','Proposta','#7c3aed'],['won','Aprovou','#15803d']];
+function normalized39(v){const x=v&&v.version===1?v:{};return {version:1,leads:Array.isArray(x.leads)?x.leads:[],campaigns:Array.isArray(x.campaigns)?x.campaigns:[],goals:x.goals&&typeof x.goals==='object'&&!Array.isArray(x.goals)?x.goals:{},optouts:Array.isArray(x.optouts)?x.optouts:[],ops:Array.isArray(x.ops)?x.ops:[]};}
+const oldSeed=seedStore, oldNormalize=normalizeStore;
+seedStore=function(){const s=oldSeed();s.crm39=normalized39(s.crm39);return s;};
+normalizeStore=function(x){const s=oldNormalize(x);s.crm39=normalized39(x?.crm39);return s;};
+const model=(s=store)=>normalized39(s?.crm39), writable=()=>{store.crm39=normalized39(store.crm39);return store.crm39;};
+const leads=(s=store)=>model(s).leads, lead=(id,s=store)=>leads(s).find(x=>same(x.id,id)), campaign=(id,s=store)=>model(s).campaigns.find(x=>same(x.id,id));
+const named=(p)=>clean(p?.name,100), pArray=(s=store)=>(s.patients||[]).filter(p=>p.id&&!String(p.id).startsWith('auto-'));
+const pPhones=p=>[p?.phone,p?.sourcePhone,...(p?.previousPhones||[])].map(phone).filter(Boolean);
+const noContact=(p,m=model())=>!!phone(p)&&m.optouts.some(x=>phone(x.phone)===phone(p)&&!x.releasedAt);
+const personBlock=p=>pPhones(p).some(n=>noContact(n));
+function leadPatient(l,s=store){
+ const ps=pArray(s), exact=ps.filter(p=>norm(named(p))===norm(l.name)&&pPhones(p).includes(phone(l.phone)));
+ if(l.patientId){const p=ps.find(x=>same(x.id,l.patientId));return p||null;}
+ // Do not infer by phone alone: siblings and family may share a number.
+ if(exact.length!==1)return null;
+ if(leads(s).some(x=>x.id!==l.id&&(same(x.patientId,exact[0].id)||!x.patientId&&norm(x.name)===norm(exact[0].name)&&pPhones(exact[0]).includes(phone(x.phone)))))return null;
+ return exact[0];
+}
+function samePerson(l,a,s=store){
+ const p=leadPatient(l,s);
+ if(a.patientId)return !!p&&same(a.patientId,p.id);
+ return !!phone(a.phone)&&identity(a.name,a.phone)===identity(l.name,l.phone);
+}
+function leadAppts(l,s=store){
+ const ids=new Set(l.appointmentIds||[]),day=l.createdDay,p=leadPatient(l,s),otherIds=new Set(leads(s).filter(x=>x.id!==l.id).flatMap(x=>x.appointmentIds||[]));
+ const match=a=>a.patientId?!!p&&same(a.patientId,p.id):!!phone(a.phone)&&identity(a.name,a.phone)===identity(l.name,l.phone);
+ return (s.appointments||[]).filter(a=>same(a.crm39LeadId,l.id)||(!a.crm39LeadId&&ids.has(a.id)&&match(a))||
+  (!a.crm39LeadId&&!otherIds.has(a.id)&&match(a)&&a.date>=day&&String(a.createdAt||'').slice(0,10)>=day)).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));
+}
+const activeAppt=a=>a.date>=T()&&!['cancelado','falta','realizado'].includes(a.status);
+const attendedAppt=a=>['chegou','atendimento','realizado'].includes(a.status)&&a.date<=T();
+function quoteChoices(l,s=store){
+ const p=leadPatient(l,s);if(!p)return [];
+ const other=new Set(leads(s).filter(x=>x.id!==l.id&&x.quoteId).map(x=>String(x.quoteId)));
+ return (s.quotes||[]).filter(q=>same(q.patientId,p.id)&&dayOK(q.date)&&q.date>=l.createdDay&&(q.items||[]).length&&!other.has(String(q.id)));
+}
+function leadQuote(l,s=store){const list=quoteChoices(l,s);if(l.quoteId)return list.find(q=>same(q.id,l.quoteId))||null;return list.length===1?list[0]:null;}
+function quoteCents(q,type){if(!q)return 0;const items=(q.items||[]).filter(i=>type==='accepted'?['aceito','realizado'].includes(i.status):type==='proposed'?i.status==='proposto':i.status!=='nao_realizado');return items.reduce((n,i)=>{const v=Math.round(Number(i.qty)*Number(i.unitPrice)*100);return n+(Number.isSafeInteger(v)&&v>=0&&v<=1e10?v:0);},0);}
+function facts(l,s=store){
+ const appts=leadAppts(l,s),scheduled=appts.some(a=>activeAppt(a)||attendedAppt(a)),attended=appts.some(attendedAppt),q=leadQuote(l,s),quoted=!!q,won=!!q&&(q.items||[]).some(i=>['aceito','realizado'].includes(i.status));
+ const contacted=(l.history||[]).some(x=>x.kind==='contact'&&['answered','noanswer','schedule','later'].includes(x.result))||scheduled||attended||quoted||won;
+ const stage=won?'won':quoted?'quote':attended?'attended':scheduled?'scheduled':contacted?'contact':'new';
+ return {appts,scheduled,attended,q,quoted,won,contacted,stage,accepted:won?quoteCents(q,'accepted'):0,active:appts.find(activeAppt),missed:appts.slice().reverse().find(a=>['cancelado','falta'].includes(a.status))};
+}
+const dateOf=x=>x?.createdDay||'';
+function cohort(ref,s=store){return leads(s).filter(l=>dateOf(l).slice(0,7)===ref);}
+function metrics(ls,s=store){
+ const fs=ls.map(l=>facts(l,s)),ids=new Set();let accepted=0;
+ for(const f of fs)if(f.q&&f.won&&!ids.has(f.q.id)){ids.add(f.q.id);accepted+=f.accepted;}
+ return {total:ls.length,contact:fs.filter(x=>x.contacted).length,scheduled:fs.filter(x=>x.scheduled).length,attended:fs.filter(x=>x.attended).length,quote:fs.filter(x=>x.quoted).length,won:fs.filter(x=>x.won).length,accepted};
+}
+const pct=(a,b)=>b?Math.round(a*1000/b)/10:null;
+function leadDue(l,s=store){const f=facts(l,s);return l.status==='open'&&l.permission!=='no'&&!noContact(l.phone,model(s))&&!f.quoted&&!f.won&&!f.active&&dayOK(l.nextDate)&&l.nextDate<=T();}
+function dueLeads(s=store){return leads(s).filter(l=>leadDue(l,s)).sort((a,b)=>String(a.nextDate).localeCompare(String(b.nextDate))||String(a.createdAt).localeCompare(String(b.createdAt)));}
+function quoteQueue(s=store){
+ return (s.quotes||[]).filter(q=>['negociacao','parcial'].includes(q.status)||q.status==='nao_fechou'&&q.contactTracking?.result==='retomar').filter(q=>q.contactTracking?.result!=='pausado'&&(q.items||[]).some(i=>i.status==='proposto')&&(!q.contactDate||q.contactDate<=T())).map(q=>({q,p:pArray(s).find(p=>same(p.id,q.patientId))})).filter(x=>x.p&&!pPhones(x.p).some(n=>noContact(n,model(s)))).sort((a,b)=>String(a.q.contactDate||'').localeCompare(String(b.q.contactDate||'')));
+}
+function returnQueue(s=store){return (s.followups||[]).filter(x=>x.status==='aberto'&&dayOK(x.dueDate)&&x.dueDate<=T()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));}
+function inactive(s=store,days=180){
+ const limit=addDays(T(),-days),out=[],ls=leads(s),linked=new Set(ls.map(l=>leadPatient(l,s)?.id).filter(Boolean)),identities=new Set(ls.map(l=>identity(l.name,l.phone)));
+ for(const p of pArray(s)){
+  const n=phone(p.phone);if(!n||pPhones(p).some(x=>noContact(x,model(s)))||linked.has(p.id)||identities.has(identity(p.name,p.phone)))continue;
+  const visits=(s.appointments||[]).filter(a=>a.patientId?same(a.patientId,p.id):identity(a.name,a.phone)===identity(p.name,p.phone));
+  if(visits.some(activeAppt))continue;
+  const last=visits.filter(a=>a.status==='realizado'&&dayOK(a.date)&&a.date<=T()).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(last&&last.date<=limit)out.push({p,last});
+ }
+ return out.sort((a,b)=>a.last.date.localeCompare(b.last.date));
+}
+function incoming(s=store){
+ // Existing agenda only: import an explicit selected appointment, never copy health notes.
+ const min=addDays(T(),-30);
+ return (s.appointments||[]).filter(a=>a.date>=min&&a.date<=addDays(T(),90)&&['avaliacao'].includes(a.procedureId)&&!['cancelado','falta'].includes(a.status)&&phone(a.phone)&&!noContact(a.phone,model(s))&&!leads(s).some(l=>samePerson(l,a,s)||(l.appointmentIds||[]).includes(a.id)||same(a.crm39LeadId,l.id))).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));
+}
+function dateDefault(l){return dayOK(l?.nextDate)&&l.nextDate>=T()?l.nextDate:T();}
+function checkLeadData(d,m,old,s=store){
+ const name=clean(d.name,100),number=phone(d.phone),source=d.source,interest=d.interest,owner=d.owner;
+ if(norm(name).length<3||!number)throw Error('Informe nome e telefone com DDD válidos.');
+ if(!SOURCES.includes(source)||!INTERESTS.includes(interest)||!['team',...PROFESSIONALS.map(p=>p.id)].includes(owner)||!Object.keys(PERM).includes(d.permission))throw Error('Confira origem, interesse, responsável e permissão.');
+ if(m.leads.some(x=>!same(x.id,old?.id)&&identity(x.name,x.phone)===identity(name,number)))throw Error('Este contato já está no funil. Abra o cadastro existente em vez de duplicá-lo.');
+ if(d.permission==='yes'&&(noContact(number,m)||old?.permission==='no'))throw Error('Contato bloqueado. Uma nova autorização explícita precisa ser registrada pelo administrador.');
+ if(d.permission==='yes'&&old?.permission!=='yes'&&!d.authorized)throw Error('Confirme que houve solicitação de contato ou autorização.');
+ const p=d.patientId?pArray(s).find(p=>same(p.id,d.patientId)):null;
+ if(d.patientId&&(!p||identity(p.name,p.phone)!==identity(name,number)))throw Error('Paciente e contato não correspondem. Confira o cadastro antes de vincular.');
+ const matches=pArray(s).filter(x=>norm(x.name)===norm(name)&&pPhones(x).includes(number));const identified=p||(matches.length===1?matches[0]:null);if(identified&&m.leads.some(x=>x.id!==old?.id&&(same(x.patientId,identified.id)||norm(x.name)===norm(identified.name)&&pPhones(identified).includes(phone(x.phone)))))throw Error('Já há um contato associado a este paciente.');
+ const c=d.campaignId?m.campaigns.find(x=>same(x.id,d.campaignId)):null;
+ if(d.campaignId&&(!c||c.source!==source||c.month!==(old?.createdDay||T()).slice(0,7)))throw Error('Escolha campanha da mesma origem e do mês em que o contato foi cadastrado.');
+ if(d.nextDate&&!dayOK(d.nextDate))throw Error('Data de acompanhamento inválida.');
+ if(!old&&m.leads.length>=10000)throw Error('Limite de contatos atingido. Solicite revisão do armazenamento.');
+ if(old&&(old.patientId||leadAppts(old,s).length||leadQuote(old,s))&&identity(old.name,old.phone)!==identity(name,number))throw Error('Este contato já possui vínculo. Corrija os dados no cadastro original; não troque a identidade aqui.');
+ return {name,phone:number,source,campaignId:c?.id||'',interest,owner,permission:d.permission,patientId:p?.id||old?.patientId||'',nextDate:d.nextDate||T()};
+}
+function saveLead(d,m,s=store){
+ const old=d.id?m.leads.find(x=>same(x.id,d.id)):null;
+ if(d.id&&!old)throw Error('Contato não encontrado.');
+ const v=checkLeadData(d,m,old,s),stamp=now();
+ const l=old||{id:uid('lead'),createdAt:stamp,createdDay:T(),status:'open',history:[],appointmentIds:[]};
+ if(!old&&d.preconsultId){if(!allowedStaffTabs().includes('preconsultas'))throw Error('Acesso restrito às pré-consultas.');const x=(state.preConsultItems||[]).find(x=>same(x.id,d.preconsultId));if(!x||identity(x.patient_name,x.phone)!==identity(v.name,v.phone)||m.leads.some(z=>same(z.preconsultId,d.preconsultId)))throw Error('Pré-consulta mudou ou já foi cadastrada.');l.preconsultId=x.id;}
+ if(!old&&d.appointmentId){const a=(s.appointments||[]).find(x=>same(x.id,d.appointmentId));if(!a||identity(a.name,a.phone)!==identity(v.name,v.phone)||m.leads.some(x=>samePerson(x,a,s)||(x.appointmentIds||[]).includes(a.id)))throw Error('Agendamento já vinculado ou dados divergentes.');if(a.crm39LeadId)throw Error('Agendamento já vinculado.');l.appointmentIds.push(a.id);}
+ Object.assign(l,v,{updatedAt:stamp,updatedBy:by()});
+ if(v.permission==='no'){l.status='paused';l.nextDate='';if(!noContact(l.phone,m))m.optouts.push({phone:l.phone,at:stamp,by:by()});}
+ l.history=(l.history||[]).concat({id:uid('history'),kind:old?'edit':'create',at:stamp,by:by(),permission:l.permission});
+ if(!old)m.leads.push(l);
+ return {id:l.id,message:old?'Contato atualizado.':'Contato adicionado ao funil.',verify:x=>!!lead(l.id,x)&&lead(l.id,x).updatedAt===stamp};
+}
+function contactLead(id,d,m){
+ const l=m.leads.find(x=>same(x.id,id));if(!l)throw Error('Contato indisponível.');
+ if(!Object.keys(OUTCOMES).includes(d.result)||!REASONS.includes(d.reason))throw Error('Selecione o resultado e motivo.');
+ if(d.result!=='optout'&&(l.permission!=='yes'||noContact(l.phone,m)))throw Error('Confirme a permissão de contato antes de registrar uma conversa comercial.');
+ if(!['lost','pause','optout'].includes(d.result)&&(!dayOK(d.nextDate)||d.nextDate<T()))throw Error('Defina o próximo contato a partir de hoje.');
+ const h={id:uid('history'),kind:'contact',at:now(),by:by(),result:d.result,reason:d.reason,nextDate:['lost','pause','optout'].includes(d.result)?'':d.nextDate};
+ l.history=(l.history||[]).concat(h);l.lastContact=h.at;l.nextDate=h.nextDate;l.updatedAt=h.at;l.status=d.result==='lost'?'lost':['pause','optout'].includes(d.result)?'paused':'open';
+ if(d.result==='optout'){l.permission='no';if(!noContact(l.phone,m))m.optouts.push({phone:l.phone,at:h.at,by:by()});}
+ return {id:l.id,message:'Resultado registrado. '+(l.nextDate?'Próximo acompanhamento: '+display(l.nextDate)+'.':'Acompanhamento encerrado ou pausado.'),verify:s=>lead(l.id,s)?.history?.some(x=>x.id===h.id)};
+}
+function resumeLead(id,m,confirmed){
+ const l=m.leads.find(x=>same(x.id,id));if(!l||!confirmed)throw Error('Confirme a retomada solicitada pelo contato.');
+ if(noContact(l.phone,m)||l.permission==='no'){
+  if(!admin())throw Error('Somente o administrador pode registrar nova autorização após bloqueio.');
+  for(const x of m.optouts)if(phone(x.phone)===phone(l.phone)&&!x.releasedAt){x.releasedAt=now();x.releasedBy=by();}
+  l.permission='yes';
+ }else if(l.permission!=='yes')throw Error('Confirme a autorização antes de retomar.');
+ const h={id:uid('history'),kind:'resume',at:now(),by:by()};l.history.push(h);l.status='open';l.nextDate=T();l.updatedAt=h.at;
+ return {id:l.id,message:'Acompanhamento retomado com autorização registrada.',verify:s=>lead(l.id,s)?.history?.some(x=>x.id===h.id)};
+}
+function linkLeadQuote(id,qid,m,s=store){
+ if(!clinical())throw Error('Acesso ao orçamento restrito.');
+ const l=m.leads.find(x=>same(x.id,id));if(!l)throw Error('Contato não encontrado.');
+ const q=quoteChoices(l,s).find(x=>same(x.id,qid));if(!q)throw Error('Selecione um orçamento do paciente neste ciclo; confira os vínculos existentes.');
+ l.quoteId=q.id;l.updatedAt=now();return {id:l.id,message:'Orçamento vinculado. O funil acompanha a aceitação real dos itens.',verify:x=>lead(l.id,x)?.quoteId===q.id};
+}
+function bookLead(id,d,m,s=store){
+ const l=m.leads.find(x=>same(x.id,id));if(!l)throw Error('Contato não encontrado.');
+ if(!dayOK(d.date)||d.date<T()||!PROFESSIONALS.some(p=>p.id===d.prof)||!/^\d{2}:00$/.test(d.time||''))throw Error('Selecione uma data, profissional e horário válidos.');
+ if(l.status!=='open'||l.permission!=='yes'||noContact(l.phone,m))throw Error('Retome o acompanhamento e confirme a solicitação de agendamento.');
+ if(!d.confirmed)throw Error('Confirme que o paciente solicitou ou aceitou o horário.');
+ if(leadAppts(l,s).some(activeAppt)||(s.appointments||[]).some(a=>activeAppt(a)&&samePerson(l,a,s)))throw Error('Já existe consulta futura para este contato. Abra a agenda antes de reservar outra.');
+ const p=leadPatient(l,s),proc=PROCEDURES.find(x=>x.id==='avaliacao');if(!proc)throw Error('Procedimento de avaliação indisponível.');
+ // The existing patient lookup falls back to telephone; shared numbers must be resolved first.
+ if(!p&&pArray(s).some(x=>pPhones(x).includes(l.phone)))throw Error('Telefone já associado a outro cadastro. Confira a identidade na Central do Paciente antes de agendar.');
+ if(p&&identity(p.name,p.phone)!==identity(l.name,l.phone))throw Error('Dados do cadastro e contato divergentes. Confira a Central do Paciente.');
+ if(!p&&(s.appointments||[]).some(a=>phone(a.phone)===l.phone&&norm(a.name)!==norm(l.name)))throw Error('Telefone compartilhado no histórico. Confira a identidade antes de agendar.');
+ const avail=slotAvailability(d.prof,d.date,d.time,proc.duration);if(!avail.free)throw Error('Horário indisponível: '+avail.reason+'.');
+ if(d.date===T()){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const curr=(parts.find(x=>x.type==='hour')?.value||'00')+':'+(parts.find(x=>x.type==='minute')?.value||'00');if(d.time<=curr)throw Error('Escolha um horário futuro.');}
+ const stamp=now(),a={id:uid('appt'),name:l.name,phone:l.phone,procedureId:'avaliacao',professionalId:d.prof,date:d.date,time:d.time,status:'confirmado',createdAt:stamp,crm39LeadId:l.id};
+ if(p){a.patientId=p.id;l.patientId=p.id;}
+ s.appointments.push(a);l.appointmentIds=(l.appointmentIds||[]).concat(a.id);l.updatedAt=stamp;l.history=(l.history||[]).concat({id:uid('history'),kind:'booking',at:stamp,by:by(),appointmentId:a.id});
+ return {id:l.id,appointmentId:a.id,message:'Avaliação agendada para '+display(a.date)+' às '+a.time+'. A agenda foi atualizada; nenhum pagamento foi lançado.',verify:x=>lead(l.id,x)?.appointmentIds?.includes(a.id)&&(x.appointments||[]).some(z=>z.id===a.id&&z.crm39LeadId===l.id&&z.date===a.date&&z.time===a.time)};
+}
+function saveCampaign(d,m){
+ if(!admin())throw Error('Somente administração pode editar campanhas.');
+ const label=clean(d.label,80),month=d.month,source=d.source,spend=d.spend===''||d.spend==null?null:cents(d.spend),goal=d.goal===''||d.goal==null?0:Number(d.goal);
+ if(label.length<3||!monthOK(month)||!SOURCES.includes(source)||!Number.isInteger(goal)||goal<0||goal>100000||d.spend!==''&&d.spend!=null&&spend===null)throw Error('Confira nome, mês, origem, meta e investimento real.');
+ const old=d.id?m.campaigns.find(x=>same(x.id,d.id)):null;if(d.id&&!old)throw Error('Campanha não encontrada.');
+ if(m.campaigns.some(x=>x.id!==old?.id&&x.month===month&&x.source===source&&norm(x.label)===norm(label)))throw Error('Campanha já cadastrada neste mês.');
+ if(old&&m.leads.some(l=>l.campaignId===old.id)&&(old.source!==source||old.month!==month))throw Error('Campanha vinculada: mantenha mês e origem para preservar a atribuição.');
+ const c=old||{id:uid('campaign'),createdAt:now()};Object.assign(c,{label,month,source,spend,goal,updatedAt:now(),by:by()});if(!old)m.campaigns.push(c);
+ return {id:c.id,message:'Campanha atualizada. O investimento informado não gera uma despesa financeira.',verify:x=>campaign(c.id,x)?.updatedAt===c.updatedAt};
+}
+function saveGoal(d,m){
+ if(!admin()||!monthOK(d.month))throw Error('Acesso ou mês inválido.');
+ const ints=k=>{const n=d[k]===''?0:Number(d[k]);if(!Number.isInteger(n)||n<0||n>100000)throw Error('Informe metas inteiras positivas ou zero.');return n;};
+ const approved=d.approved===''?0:cents(d.approved);if(approved===null)throw Error('Valor-alvo inválido.');
+ const rec={leads:ints('leads'),visits:ints('visits'),wins:ints('wins'),approved,at:now(),by:by()};m.goals[d.month]=rec;return {message:'Metas comerciais salvas.',verify:x=>model(x).goals[d.month]?.at===rec.at};
+}
+const display=d=>dayOK(d)?dayDisplay(d)+'/'+d.slice(0,4):'Sem data';
+function stable(x){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';return JSON.stringify(x);}
+const fingerprint=s=>stable({crm39:model(s),appointments:s.appointments||[],patients:s.patients||[],quotes:s.quotes||[],blocks:s.blocks||[],waitlist:s.waitlist||[],followups:s.followups||[]});
+let ui={owner:'',tab:'today',ref:T().slice(0,7),query:'',source:'all',filter:'active',page:0,form:null,busy:false,message:'',level:'',days:180,load:false};
+function scope(){const key=allowed()?by()+'|'+state.staffProfile.role:'';if(ui.owner!==key)ui={owner:key,tab:'today',ref:T().slice(0,7),query:'',source:'all',filter:'active',page:0,form:null,busy:false,message:'',level:'',days:180,load:false};return key;}
+function paint(){if(allowed()&&state.staffTab==='captacao'&&!state.directAttendance)render();}
+function notify(msg,level=''){ui.message=msg;ui.level=level;paint();}
+async function mutate(label,fn){
+ if(!allowed()||state.staffTab!=='captacao'||ui.busy||state.storeSaving||state.chargePaying)return false;
+ const owner=scope();if(!owner)return false;
+ const baseline=fingerprint(store),marker=uid('op');ui.busy=true;ui.message='Conferindo e salvando…';ui.level='';paint();let committed=false;
+ try{
+  const api=await waitForSupabase(5000);if(!api||typeof api.loadStore!=='function')throw Error('Conexão indisponível. Nenhuma alteração enviada.');
+  const raw=await api.loadStore();if(!raw)throw Error('Não foi possível conferir os dados no servidor.');
+  if(!allowed()||scope()!==owner||state.storeSaving||state.chargePaying)throw Error('A sessão ou uma gravação mudou.');
+  const remote=normalizeStore(raw);
+  if(fingerprint(remote)!==baseline||fingerprint(store)!==baseline){store=remote;writeLocalStore(store);api.acceptStateSnapshot?.(store);throw Error('Outra sessão atualizou os dados. Confira e tente novamente se necessário.');}
+  store=remote;api.acceptStateSnapshot?.(store);const before=clone(store);
+  let result;
+  try{result=fn(writable(),store);writable().ops.push({id:marker,label,at:now(),by:by()});store.crm39.ops=store.crm39.ops.slice(-500);}catch(e){store=before;throw e;}
+  committed=true;const ok=await persist();if(!ok)throw Error('O servidor não confirmou a gravação. Confira antes de repetir.');
+  const rawCheck=await api.loadStore();if(!rawCheck)throw Error('Gravação enviada, mas a confirmação não foi obtida.');
+  const check=normalizeStore(rawCheck);
+  if(!model(check).ops.some(o=>o.id===marker)||!result?.verify?.(check)){store=check;writeLocalStore(store);throw Error('Os dados da LIRA 3.9 não foram confirmados. Confira o registro existente; não repita a operação automaticamente.');}
+  if(allowed()&&scope()===owner){store=check;writeLocalStore(store);api.acceptStateSnapshot?.(store);ui.form=null;ui.message=result.message;ui.level='success';auditAction(label,'captacao',result.id||marker,{module:'crm39',operation:marker});}
+  return true;
+ }catch(e){if(allowed()&&scope()===owner){ui.message=(committed?'Atenção: ':'')+(e.message||'Falha ao salvar.');ui.level='warning';if(committed)ui.form=null;}return false;}
+ finally{if(allowed()&&scope()===owner){ui.busy=false;paint();}}
+}
+function openWhats(l){
+ if(!l||l.permission!=='yes'||noContact(l.phone)||l.status!=='open')return notify('Contato sem autorização ou acompanhamento pausado.','warning');
+ const p=leadPatient(l);if(p&&identity(p.name,p.phone)!==identity(l.name,l.phone))return notify('Telefone ou identidade divergente. Confira o cadastro.','warning');
+ // Avoid the legacy lookup substituting a shared telephone. No sensitive procedure or value in a message.
+ const number=phone(l.phone);if(!number)return notify('Confira o telefone.','warning');
+ const f=facts(l),first=clean(l.name.split(/\s+/)[0],35),text='Olá, '+first+'! Aqui é do Instituto Lins Rabello. '+(f.quoted?'Ficou alguma dúvida sobre o atendimento que conversamos? Podemos ajudar com esclarecimentos e combinar um horário.':f.missed?'Podemos ajudar a combinar um novo horário, caso você deseje?':'Recebemos seu interesse em atendimento. Podemos ajudar a encontrar um horário e esclarecer suas dúvidas?')+' Se preferir não receber novos contatos, é só nos avisar.';
+ window.open('https://wa.me/55'+number+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+}
+const B=(a,t,id='',kind='ghost',extra='')=>'<button type="button" class="btn btn-'+kind+' btn-sm" data-crm39="'+a+'"'+(id?' data-id="'+A(id)+'"':'')+' '+extra+(ui.busy?' disabled':'')+'>'+H(t)+'</button>';
+const field=(t,x,wide=false)=>'<label class="crm39-field'+(wide?' wide':'')+'"><span>'+H(t)+'</span>'+x+'</label>';
+const input=(k,v,type='text',extra='')=>'<input data-crm39-field="'+A(k)+'" id="crm39-'+A(k)+'" type="'+type+'" value="'+A(v)+'" '+extra+'>';
+const options=(xs,v)=>xs.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return '<option value="'+A(a)+'"'+(same(a,v)?' selected':'')+'>'+H(b)+'</option>';}).join('');
+const sel=(k,xs,v)=>'<select id="crm39-'+A(k)+'" data-crm39-field="'+A(k)+'">'+options(xs,v)+'</select>';
+const check=(k,v,label)=>'<label class="crm39-check"><input type="checkbox" data-crm39-field="'+k+'" '+(v?'checked':'')+'>'+H(label)+'</label>';
+const badge=(t,kind='muted')=>'<span class="crm39-badge '+kind+'">'+H(t)+'</span>';
+const card=(title,body,subtitle='',actions='')=>'<section class="crm39-card"><header><div><h3>'+H(title)+'</h3>'+(subtitle?'<p>'+H(subtitle)+'</p>':'')+'</div><div class="crm39-actions">'+actions+'</div></header>'+body+'</section>';
+const kpi=(t,v,sub='',color='')=>'<div class="crm39-kpi '+color+'"><span>'+H(t)+'</span><strong>'+H(v)+'</strong><small>'+H(sub)+'</small></div>';
+const empty=t=>'<div class="crm39-empty">'+H(t)+'</div>';
+const ownerLabel=x=>x==='team'?'Equipe':PROFESSIONALS.find(p=>p.id===x)?.name||'Equipe';
+function leadForm(d){
+ const m=model(),pats=pArray(),co=m.campaigns.filter(c=>c.source===d.source&&c.month===(d.createdDay||T()).slice(0,7)),old=!!d.id;
+ return card(old?'Editar contato':'Novo interessado','<div class="crm39-form">'+(!old?field('Paciente já cadastrado (opcional)',sel('patientId',[['','Novo contato'],...pats.map(p=>[p.id,p.name+' · '+(p.phone||'Sem telefone')])],d.patientId),true):'')+field('Nome',input('name',d.name,'text','maxlength="100" autocomplete="off"'))+field('WhatsApp / telefone',input('phone',d.phone,'tel','maxlength="20"'))+field('Origem',sel('source',SOURCES,d.source))+field('Campanha (opcional)',sel('campaignId',[['','Sem campanha'],...co.map(c=>[c.id,c.label+' · '+c.month])],d.campaignId))+field('Interesse informado',sel('interest',INTERESTS,d.interest))+field('Responsável',sel('owner',[['team','Equipe'],...PROFESSIONALS.map(p=>[p.id,p.name])],d.owner))+field('Permissão para contato',sel('permission',Object.entries(PERM),d.permission))+field('Próximo contato',input('nextDate',d.nextDate,'date'))+'</div>'+check('authorized',d.authorized,'A pessoa solicitou ou autorizou o contato por este canal.')+'<p class="crm39-note">Não registre queixas, diagnósticos ou detalhes de saúde nesta central. A autorização de contato comercial não substitui consentimentos clínicos.</p><div class="crm39-actions">'+B('save','Salvar contato','','primary')+B('cancel','Cancelar')+'</div>','Cadastro enxuto. Se já existir paciente, preencha os dados a partir do cadastro.');
+}
+function contactForm(d){const l=lead(d.id);if(!l)return '';return card('Registrar conversa · '+l.name,'<div class="crm39-form">'+field('Resultado',sel('result',Object.entries(OUTCOMES),d.result))+field('Motivo / barreira (opcional)',sel('reason',REASONS,d.reason))+(!['lost','pause','optout'].includes(d.result)?field('Próximo contato',input('nextDate',d.nextDate,'date','min="'+A(T())+'"')):'')+'</div><p class="crm39-note">Registre o resultado real. Abrir o WhatsApp não significa que a mensagem foi enviada. O resultado não altera aceite ou financeiro.</p><div class="crm39-actions">'+B('save','Salvar resultado','','primary')+B('cancel','Cancelar')+'</div>');}
+function bookForm(d){const l=lead(d.id);if(!l)return '';let slots=[];if(dayOK(d.date)&&d.date>=T()&&PROFESSIONALS.some(p=>p.id===d.prof)){const proc=PROCEDURES.find(x=>x.id==='avaliacao');if(proc)slots=timeSlots().filter(t=>slotAvailability(d.prof,d.date,t,proc.duration).free);}
+ return card('Agendar avaliação · '+l.name,'<div class="crm39-form">'+field('Data',input('date',d.date,'date','min="'+A(T())+'"'))+field('Dentista',sel('prof',PROFESSIONALS.map(p=>[p.id,p.name]),d.prof))+field('Horário disponível',sel('time',[['','Selecione'],...slots.map(t=>[t,t])],d.time))+'</div>'+(!slots.length?empty('Sem horários disponíveis nesta seleção. Tente outra data ou profissional.'):'')+check('confirmed',d.confirmed,'A pessoa solicitou ou confirmou este horário.')+'<p class="crm39-note">Cadeira única, escala e bloqueios são conferidos na gravação. A reserva não gera cobrança, procedimento realizado ou baixa de estoque.</p><div class="crm39-actions">'+B('save','Confirmar avaliação','','primary')+B('cancel','Cancelar')+'</div>');
+}
+function linkForm(d){const l=lead(d.id);if(!l||!clinical())return '';const qs=quoteChoices(l);return card('Vincular proposta · '+l.name,qs.length?field('Plano de tratamento',sel('quoteId',[['','Selecione'],...qs.map(q=>[q.id,display(q.date)+' · '+(QUOTE_STATES[q.status]||q.status)+' · '+money(quoteCents(q,'all'))])],d.quoteId))+B('save','Vincular','','primary')+B('cancel','Cancelar'):empty('Nenhuma proposta elegível. Salve o cadastro do paciente e o orçamento no ERP.')+B('cancel','Fechar'),'Se houver alternativas, escolha apenas a proposta que deseja acompanhar no funil.');}
+function campaignForm(d){if(!admin())return '';return card(d.id?'Editar campanha':'Nova campanha','<div class="crm39-form">'+field('Nome da campanha',input('label',d.label,'text','maxlength="80"'))+field('Mês de referência',input('month',d.month,'month'))+field('Canal',sel('source',SOURCES,d.source))+field('Investimento real em mídia (R$)',input('spend',d.spend,'number','min="0" step="0.01" placeholder="Não informado"'))+field('Meta de contatos',input('goal',d.goal,'number','min="0" step="1"'))+'</div><p class="crm39-note">Informe gasto real de mídia, não valor previsto. Não lança despesa no financeiro; registre a saída efetiva lá.</p><div class="crm39-actions">'+B('save','Salvar campanha','','primary')+B('cancel','Cancelar')+'</div>');}
+function goalForm(d){return admin()?card('Metas do mês','<div class="crm39-form">'+field('Novos contatos',input('leads',d.leads,'number','min="0" step="1"'))+field('Avaliações com comparecimento',input('visits',d.visits,'number','min="0" step="1"'))+field('Contatos com proposta aprovada',input('wins',d.wins,'number','min="0" step="1"'))+field('Valor aprovado (R$)',input('approved',d.approved,'number','min="0" step="0.01"'))+'</div><p class="crm39-note">Valor aprovado é compromisso registrado nos itens do orçamento, não faturamento ou dinheiro recebido.</p><div class="crm39-actions">'+B('save','Salvar metas','','primary')+B('cancel','Cancelar')+'</div>'):'';}
+function formView(){const d=ui.form;if(!d)return '';return ({lead:leadForm,contact:contactForm,book:bookForm,link:linkForm,campaign:campaignForm,goal:goalForm}[d.kind]||(()=>''))(d);}
+function leadCard(l){
+ const f=facts(l),stage=STAGES.find(s=>s[0]===f.stage),blocked=l.permission==='no'||noContact(l.phone),p=leadPatient(l),q=f.q,c=campaign(l.campaignId);
+ const canMsg=l.status==='open'&&l.permission==='yes'&&!blocked;
+ const tag=l.status==='lost'?badge('Encerrado','muted'):blocked?badge('Não contatar','bad'):l.status==='paused'?badge('Pausado'):badge(stage[1],f.won?'good':f.stage==='scheduled'?'gold':'blue');
+ let buttons=B('detail','Detalhes',l.id)+(canMsg?B('whatsapp','WhatsApp',l.id,'primary')+B('contact','Registrar conversa',l.id)+B('quick-noanswer','Sem resposta · +2 dias',l.id):B('edit','Conferir contato',l.id));
+ if(l.status==='open'&&canMsg&&!f.active&&!f.won)buttons+=B('book','Agendar avaliação',l.id);
+ if(f.active)buttons+=B('agenda','Ver agenda',f.active.id);
+ if(l.status!=='open'&&(l.permission==='yes'&&!blocked||admin()))buttons+=B('resume','Retomar',l.id);
+ if(!blocked)buttons+=B('optout','Não contatar',l.id);
+ if(clinical()&&p&&quoteChoices(l).length>1&&!l.quoteId)buttons+=B('link','Vincular proposta',l.id);
+ if(clinical()&&q)buttons+=B('quote','Abrir orçamento',q.id);else if(clinical()&&p&&!quoteChoices(l).length)buttons+=B('new-quote','Novo orçamento',p.id);
+ const detail=ui.detail===l.id?'<div class="crm39-detail"><p><strong>Telefone:</strong> '+H(l.phone)+' · <strong>Responsável:</strong> '+H(ownerLabel(l.owner))+'</p><p><strong>Permissão:</strong> '+H(PERM[l.permission]||'A confirmar')+' · <strong>Vínculo:</strong> '+H(p?p.name:'Sem paciente cadastrado')+'</p>'+(clinical()&&q?'<p>Valor aprovado no plano: <strong>'+money(f.accepted)+'</strong> · Proposto: '+money(quoteCents(q,'proposed'))+'</p>':'')+'<details><summary>Histórico ('+(l.history||[]).length+')</summary>'+((l.history||[]).slice().reverse().slice(0,25).map(x=>'<p>'+H(String(x.at).slice(0,10)+' · '+(OUTCOMES[x.result]||({edit:'Cadastro atualizado',create:'Contato cadastrado',booking:'Avaliação agendada',resume:'Retomada',optout:'Bloqueio de contato'})[x.kind]||x.kind)+(x.nextDate?' · Próximo '+display(x.nextDate):'')+(x.reason?' · '+x.reason:''))+'</p>').join('')||'<p>Sem contatos registrados.</p>')+'</details>'+B('edit','Editar cadastro',l.id)+(clinical()&&quoteChoices(l).length?B('link','Escolher proposta',l.id):'')+'</div>':'';
+ return '<article class="crm39-lead" style="--stage:'+stage[2]+'"><div class="crm39-lead-head"><div><strong>'+H(l.name)+'</strong><small>'+H(l.source+' · '+l.interest+(c?' · '+c.label:''))+'</small></div>'+tag+'</div><div class="crm39-meta">'+(f.active?'<span>Agenda: '+H(display(f.active.date)+' '+f.active.time+(f.active.status==='pendente'?' · pendente de confirmação':''))+'</span>':f.missed?'<span>Última reserva: '+H(f.missed.status==='falta'?'Falta':'Cancelamento')+'</span>':'')+(!f.active&&l.nextDate&&l.status==='open'&&!f.won?'<span class="'+(l.nextDate<=T()?'crm39-due':'')+'">Contato: '+H(display(l.nextDate))+'</span>':'')+'</div><div class="crm39-actions">'+buttons+'</div>'+detail+'</article>';
+}
+function goalsBlock(met){
+ const g=model().goals[ui.ref]||{},rows=[['Contatos',met.total,g.leads],['Comparecimentos',met.attended,g.visits],['Aprovações',met.won,g.wins]];
+ if(clinical())rows.push(['Valor aprovado',met.accepted,g.approved,true]);
+ return card('Metas comerciais',rows.map(([t,v,g,m])=>'<div class="crm39-progress"><div><span>'+H(t)+'</span><strong>'+H((m?money(v):v)+(g?' / '+(m?money(g):g):' · sem meta'))+'</strong></div>'+(g?'<div class="crm39-track"><i style="width:'+Math.min(100,Math.round(100*v/g))+'%"></i></div>':'')+'</div>').join(''),'Coorte de novos contatos do mês escolhido. Não é meta de caixa.',admin()?B('goal','Ajustar metas','','primary'):'');
+}
+function funnelBar(ls){const met=metrics(ls),pairs=[['Novos contatos',met.total,'#64748b'],['Contato / interação',met.contact,'#2563eb'],['Agendamentos ativos ou atendidos',met.scheduled,'#b39148'],['Compareceram',met.attended,'#0d9488'],['Com proposta vinculada',met.quote,'#7c3aed'],['Aprovaram itens',met.won,'#15803d']];return card('Funil do mês','<div class="crm39-funnel">'+pairs.map(([t,n,c])=>'<div class="crm39-funnel-row"><span>'+H(t)+'</span><div class="crm39-track"><i style="background:'+c+';width:'+Math.min(100,met.total?n/met.total*100:0)+'%"></i></div><strong>'+n+'</strong><small>'+H(pct(n,met.total)===null?'—':pct(n,met.total)+'%')+'</small></div>').join('')+'</div>','Indicadores independentes baseados nos registros atuais. Uma proposta pode ser vinculada sem consulta registrada.');}
+function funnelView(){
+ const all=cohort(ui.ref),ls=all.filter(l=>(ui.source==='all'||l.source===ui.source)&&(!ui.query||norm(l.name+' '+l.phone+' '+l.interest+' '+l.source).includes(norm(ui.query)))&&(ui.filter==='all'||ui.filter==='active'&&l.status==='open'&&l.permission!=='no'&&!noContact(l.phone)||ui.filter==='closed'&&l.status!=='open'||ui.filter==='blocked'&&(l.permission==='no'||noContact(l.phone))||ui.filter==='due'&&leadDue(l)));
+ const byStage=Object.fromEntries(STAGES.map(s=>[s[0],ls.filter(l=>facts(l).stage===s[0])]));
+ let out=funnelBar(all)+card('Contatos do mês','<div class="crm39-form">'+field('Buscar nome, telefone ou interesse',input('query',ui.query,'search'))+field('Canal',sel('sourceFilter',[['all','Todos'],...SOURCES.map(s=>[s,s])],ui.source))+field('Situação',sel('filter',[['active','Ativos'],['all','Todos'],['due','A contatar'],['closed','Encerrados ou pausados'],['blocked','Não contatar']],ui.filter))+'</div>'+B('filter','Aplicar filtros')+'<p class="crm39-note">'+ls.length+' contato(s) neste filtro. Use as colunas para acompanhar o estágio real de cada contato.</p>');
+ const totalPages=Math.max(1,Math.ceil(ls.length/60));ui.page=Math.max(0,Math.min(ui.page,totalPages-1));
+ const pageIds=new Set(ls.slice(ui.page*60,ui.page*60+60).map(l=>l.id));
+ out+='<div class="crm39-board">'+STAGES.map(([id,label,c])=>'<section class="crm39-column"><header style="--stage:'+c+'"><strong>'+label+'</strong><span>'+byStage[id].length+'</span></header>'+((byStage[id].filter(l=>pageIds.has(l.id)).map(leadCard).join(''))||empty('Sem contatos'))+'</section>').join('')+'</div><div class="crm39-actions">'+B('prev','Anterior')+'<small>Página '+(ui.page+1)+' de '+totalPages+'</small>'+B('next','Próxima')+'</div>';
+ return out;
+}
+function todayView(){
+ const due=dueLeads(),qs=clinical()?quoteQueue():[],rets=returnQueue(),missed=typeof rescheduleRows==='function'?rescheduleRows().filter(x=>!x.linked&&!x.closed&&x.appointment.date<=T()&&x.appointment.date>=addDays(T(),-90)):[];
+ let out=card('Contatos para hoje',due.length?'<div class="crm39-list">'+due.slice(0,30).map(leadCard).join('')+'</div>':empty('Nenhum contato vencido ou agendado para hoje.'),'A fila exclui acompanhamentos pausados, consultas futuras e propostas já aprovadas.',B('new','Novo interessado','','primary'));
+ if(clinical())out+=card('Propostas em aberto',qs.length?'<div class="crm39-list">'+qs.slice(0,30).map(({q,p})=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(p.name)+'</strong><small>'+H(QUOTE_STATES[q.status]||q.status)+' · '+H(q.contactDate?display(q.contactDate):'Sem data de retorno')+'</small></div>'+badge('Proposto '+money(quoteCents(q,'proposed')),'gold')+'</div><div class="crm39-actions">'+B('quote','Abrir plano',q.id)+B('quote-track','Registrar acompanhamento',q.id,'primary')+'</div></article>').join('')+'</div>':empty('Sem propostas com contato pendente.'),'Itens propostos não são receitas nem dívidas. Propostas alternativas não são somadas como vendas.',B('nav','Todas as propostas','','ghost','data-tab="oportunidades" '));
+ out+=card('Retornos e revisões',rets.length?'<div class="crm39-list">'+rets.slice(0,25).map(r=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(r.patientName||'Paciente')+'</strong><small>Revisão · '+H(display(r.dueDate))+'</small></div>'+badge('Pendente','gold')+'</div><div class="crm39-actions">'+B('return','Remarcar',r.id,'primary')+'</div></article>').join('')+'</div>':empty('Nenhum retorno local vencido.'),'As pendências clínicas adicionais permanecem no módulo Retornos.',B('nav','Abrir retornos','','ghost','data-tab="retornos" '));
+ out+=card('Faltas e cancelamentos',missed.length?'<div class="crm39-list">'+missed.slice(0,20).map(({appointment:a})=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(appointmentDisplayName(a))+'</strong><small>'+H(display(a.date)+' · '+(a.status==='falta'?'Falta':'Cancelamento'))+'</small></div></div>'+B('reschedule','Remarcar',a.id,'primary')+'</article>').join('')+'</div>':empty('Nenhuma pendência recente de remarcação.'),'Últimos 90 dias. Mantém a consulta original e o fluxo de remarcação existente.',B('nav','Abrir faltas','','ghost','data-tab="faltas" '));
+ return out;
+}
+function sourcesView(){
+ const arr=incoming(),inactiveRows=inactive(store,ui.days);
+ let out=card('Avaliações da agenda ainda fora do funil',arr.length?'<div class="crm39-list">'+arr.slice(0,25).map(a=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(a.name)+'</strong><small>'+H(display(a.date)+' · '+a.time)+'</small></div>'+badge('Origem a confirmar')+'</div>'+B('from-appt','Adicionar ao funil',a.id,'primary')+'</article>').join('')+'</div>':empty('Nenhuma avaliação recente disponível para importar.'),'A origem do agendamento nem sempre é registrada pelo banco. Confirme o canal antes de atribuir uma campanha.');
+ out+=card('Pacientes sem consulta recente',field('Último atendimento há pelo menos',sel('days',[[90,'90 dias'],[180,'180 dias'],[365,'365 dias']],ui.days))+(inactiveRows.length?'<div class="crm39-list">'+inactiveRows.slice(0,30).map(({p,last})=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(p.name)+'</strong><small>Última consulta: '+H(display(last.date))+'</small></div></div>'+B('from-patient','Criar acompanhamento',p.id,'primary')+'</article>').join('')+'</div>':empty('Nenhum paciente atende aos critérios.')),'Apenas pacientes cadastrados, sem próxima consulta e sem bloqueio. A autorização para reativação deve ser registrada antes de contato.');
+ if(allowedStaffTabs().includes('preconsultas')){
+  const pre=(state.preConsultItems||[]).filter(x=>x.id&&phone(x.phone)&&x.patient_name&&!noContact(x.phone)&&!leads().some(l=>identity(l.name,l.phone)===identity(x.patient_name,x.phone)||(l.preconsultId&&same(l.preconsultId,x.id))));
+  out+=card('Pré-consultas recebidas',state.preConsultLoading?empty('Carregando pedidos…'):pre.length?'<div class="crm39-list">'+pre.slice(0,30).map(x=>'<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(x.patient_name)+'</strong><small>Solicitação pelo site</small></div></div>'+B('from-pre','Adicionar ao funil',x.id,'primary')+'</article>').join('')+'</div>':empty('Clique em Buscar pré-consultas para consultar os pedidos ainda não cadastrados.'),'Solicitações do site: somente nome e telefone são aproveitados. Queixas e dados clínicos permanecem na pré-consulta.',B('load-pre','Buscar pré-consultas','','primary')+B('nav','Módulo original','','ghost','data-tab="preconsultas" '));
+ }
+ return out;
+}
+function campaignsView(){
+ const ls=cohort(ui.ref),m=model(),metricsAll=metrics(ls);
+ const rows=SOURCES.map(source=>({source,...metrics(ls.filter(l=>l.source===source))})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
+ const sourceTable=rows.length?'<div class="crm39-table"><table><thead><tr><th>Origem</th><th>Contatos</th><th>Agenda</th><th>Compareceu</th><th>Aprovou</th><th>Conversão</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+H(x.source)+'</td><td>'+x.total+'</td><td>'+x.scheduled+'</td><td>'+x.attended+'</td><td>'+x.won+'</td><td>'+H(pct(x.won,x.total)+'%')+'</td></tr>').join('')+'</tbody></table></div>':empty('Cadastre contatos e sua origem para medir a conversão.');
+ let out=card('Desempenho por origem',sourceTable,'Contatos cadastrados no mês; evolução atual. Não atribui automaticamente resultados a anúncios.',B('export','Exportar resumo'))+goalsBlock(metricsAll);
+ const camps=m.campaigns.filter(x=>x.month===ui.ref);
+ out+=card('Campanhas',camps.length?'<div class="crm39-list">'+camps.map(c=>{const mc=metrics(ls.filter(l=>l.campaignId===c.id&&l.source===c.source)),sp=typeof c.spend==='number'?c.spend:null;return '<article class="crm39-lead"><div class="crm39-lead-head"><div><strong>'+H(c.label)+'</strong><small>'+H(c.source+' · '+c.month)+'</small></div>'+badge(mc.total+' contato(s)','blue')+'</div><div class="crm39-kpis small">'+kpi('Agendaram',mc.scheduled)+kpi('Compareceram',mc.attended)+kpi('Aprovaram',mc.won)+(clinical()?kpi('Valor aprovado',money(mc.accepted),'não é receita'):'')+(admin()?kpi('Investimento real',sp===null?'Não informado':money(sp))+kpi('Custo / contato',sp===null||!mc.total?'—':money(Math.round(sp/mc.total)))+kpi('Custo / comparecimento',sp===null||!mc.attended?'—':money(Math.round(sp/mc.attended))):'')+'</div>'+(c.goal?'<p class="crm39-note">Meta: '+mc.total+' / '+c.goal+' contatos</p>':'')+(admin()?B('edit-campaign','Editar',c.id):'')+'</article>';}).join('')+'</div>':empty('Nenhuma campanha cadastrada para este mês.'),'Exemplos: Instagram — Implantes, Indicação, Google Maps. Gasto informado manualmente, sem integração paga.',admin()?B('campaign','Nova campanha','','primary'):'');
+ return out;
+}
+function exportSummary(){
+ const all=cohort(ui.ref),rows=[['Mês','Grupo','Origem','Campanha','Contatos','Contatos realizados','Agenda','Compareceram','Propostas','Aprovações','Conversão (%)',...(clinical()?['Valor aprovado (R$)']:[]),...(admin()?['Investimento informado (R$)','Custo por contato (R$)','Custo por comparecimento (R$)']:[])]];
+ const mk=(group,source,label,ls,c=null)=>{const m=metrics(ls),sp=admin()&&typeof c?.spend==='number'?c.spend:null,fmt=x=>(x/100).toFixed(2).replace('.',',');return [ui.ref,group,source,label,m.total,m.contact,m.scheduled,m.attended,m.quote,m.won,pct(m.won,m.total)??'',...(clinical()?[fmt(m.accepted)]:[]),...(admin()?[sp===null?'':fmt(sp),sp===null||!m.total?'':fmt(Math.round(sp/m.total)),sp===null||!m.attended?'':fmt(Math.round(sp/m.attended))]:[])];};
+ rows.push(mk('Total','','',all));for(const src of SOURCES)rows.push(mk('Origem',src,'',all.filter(l=>l.source===src)));for(const c of model().campaigns.filter(x=>x.month===ui.ref))rows.push(mk('Campanha',c.source,c.label,all.filter(l=>l.campaignId===c.id&&l.source===c.source),c));
+ const cell=x=>{let s=String(x??'');if(/^[\s]*[=+\-@]|^[\t\r]/.test(s)&&!/^-?\d+(?:[,.]\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';},csv=rows.map(r=>r.map(cell).join(';')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ILR_Captacao_'+ui.ref+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderCRM(){
+ if(!allowed())return '<div class="clinical-alert warning">Acesso à captação restrito à equipe autorizada.</div>';
+ scope();const all=cohort(ui.ref),met=metrics(all),due=dueLeads().length;
+ let out='<div class="crm39" data-crm39-root><div class="crm39-hero"><div><small>INSTITUTO LINS RABELLO</small><h2>Central de captação</h2><p>Relacionamento, agenda e conversão</p></div><div class="crm39-actions">'+B('new','＋ Novo interessado','','primary')+'</div></div>';
+ out+='<div class="crm39-kpis">'+kpi('Novos no mês',met.total,'Entradas registradas','blue')+kpi('A contatar hoje',due,'Todas as competências','gold')+kpi('Compareceram',met.attended,pct(met.attended,met.total)===null?'Sem coorte':pct(met.attended,met.total)+'% dos novos','teal')+kpi('Aprovaram',met.won,pct(met.won,met.total)===null?'Sem coorte':pct(met.won,met.total)+'% dos novos','green')+(clinical()?kpi('Valor aprovado',money(met.accepted),'Itens aceitos, não receita','blue'):'')+'</div>';
+ out+='<nav class="crm39-nav">'+[['today','Hoje'],['funnel','Funil'],['sources','Novas oportunidades'],['campaigns','Campanhas e metas']].map(([k,t])=>B('tab',t,'',ui.tab===k?'primary':'ghost','data-tab="'+k+'" aria-pressed="'+(ui.tab===k)+'" ')).join('')+'</nav><div class="crm39-period">'+field('Mês da coorte',input('ref',ui.ref,'month'))+B('month','Aplicar')+'</div>';
+ if(ui.message)out+='<div role="status" class="crm39-notice '+ui.level+'">'+H(ui.message)+'</div>';
+ out+=formView()+'<div id="crm39-view">'+({today:todayView,funnel:funnelView,sources:sourcesView,campaigns:campaignsView}[ui.tab]||todayView)()+'</div></div>';return out;
+}
+function makeDraft(data={}){return {kind:'lead',id:'',name:'',phone:'',source:'A confirmar',campaignId:'',interest:'Não informado',owner:'team',permission:'unknown',authorized:false,nextDate:T(),patientId:'',...data};}
+function openForm(d){ui.form=d;ui.message='';ui.level='';paint();setTimeout(()=>{document.querySelector('[data-crm39-root] .crm39-card input')?.scrollIntoView({block:'center',behavior:'smooth'});},0);}
+function onField(e){
+ const el=e.target,k=el.dataset?.crm39Field;if(!k||!allowed()||state.staffTab!=='captacao'||ui.busy)return;
+ const v=el.type==='checkbox'?el.checked:el.value;
+ if(['query','sourceFilter','filter','ref','days'].includes(k)){if(k==='days'&&e.type==='change'){ui.days=Number(v);paint();}return;}
+ const d=ui.form;if(!d)return;d[k]=v;
+ if(e.type==='change'){
+  if(d.kind==='lead'&&k==='patientId'&&v){const p=pArray().find(x=>same(x.id,v));if(p){d.name=p.name;d.phone=p.phone||'';d.source=SOURCES.includes(p.marketingSource)?p.marketingSource:d.source;d.campaignId='';paint();}}
+  else if(d.kind==='lead'&&k==='source'){d.campaignId='';paint();}
+  else if(d.kind==='contact'&&k==='result'){d.nextDate=addDays(T(),v==='noanswer'?2:v==='later'?7:1);paint();}
+  else if(d.kind==='book'&&['date','prof'].includes(k)){d.time='';d.confirmed=false;paint();}
+ }
+}
+function nav(tab){if(!allowed()||!allowedStaffTabs().includes(tab)||state.storeSaving)return;ui.form=null;state.directAttendance=false;state.staffTab=tab;if(tab==='retornos')loadPendencias();else if(tab==='preconsultas')loadPreConsultas();else render();}
+function onClick(e){
+ const b=e.target.closest('[data-crm39]');if(!b||!allowed()||state.storeSaving||ui.busy)return;scope();const a=b.dataset.crm39,id=b.dataset.id,tab=b.dataset.tab,l=lead(id);
+ if(a==='open'){return openCRM();}
+ if(a==='open-lead'&&l){if(openCRM()){ui.tab='funnel';ui.ref=l.createdDay.slice(0,7);ui.query=l.phone;ui.source='all';ui.filter='all';ui.page=0;ui.detail=l.id;paint();}return;}
+ if(state.staffTab!=='captacao')return;
+ if(a==='tab'){if(ui.form&&!confirm('Descartar o formulário não salvo?'))return;ui.form=null;ui.tab=tab;ui.detail='';ui.page=0;ui.message='';paint();return;}
+ if(a==='export')return exportSummary();
+ if(a==='month'){const v=E('crm39-ref')?.value;if(monthOK(v)){ui.ref=v;ui.page=0;ui.query='';paint();}else notify('Mês inválido.','warning');return;}
+ if(a==='filter'){ui.query=E('crm39-query')?.value||'';ui.source=E('crm39-sourceFilter')?.value||'all';ui.filter=E('crm39-filter')?.value||'active';ui.page=0;paint();return;}
+ if(a==='prev'||a==='next'){ui.page+=a==='prev'?-1:1;paint();return;}
+ if(a==='detail'){ui.detail=ui.detail===id?'':id;paint();return;}
+ if(a==='new')return openForm(makeDraft());
+ if(a==='edit'&&l)return openForm(makeDraft({...clone(l),authorized:false}));
+ if(a==='quick-noanswer'&&l){if(!confirm('Confirma que tentou contato e ainda não recebeu resposta? Retomar em 2 dias.'))return;return mutate('registrou sem resposta LIRA 3.9',m=>contactLead(id,{result:'noanswer',reason:'Não informado',nextDate:addDays(T(),2)},m));}
+ if(a==='contact'&&l)return openForm({kind:'contact',id,result:'answered',reason:'Não informado',nextDate:addDays(T(),1)});
+ if(a==='book'&&l)return openForm({kind:'book',id,date:T(),prof:PROFESSIONALS.find(p=>p.id===l.owner)?.id||PROFESSIONALS[0].id,time:'',confirmed:false});
+ if(a==='link'&&l&&clinical())return openForm({kind:'link',id,quoteId:l.quoteId||leadQuote(l)?.id||''});
+ if(a==='whatsapp')return openWhats(l);
+ if(a==='resume'&&l){if(!confirm('Confirma que a pessoa pediu ou autorizou novamente o acompanhamento?'))return;return mutate('retomou acompanhamento LIRA 3.9',m=>resumeLead(id,m,true));}
+ if(a==='optout'&&l){if(!confirm('Registrar solicitação de não receber novos contatos comerciais? O telefone será bloqueado na central.'))return;return mutate('registrou oposição a contato LIRA 3.9',m=>contactLead(id,{result:'optout',reason:'Não informado'},m));}
+ if(a==='from-patient'){const p=pArray().find(p=>same(p.id,id));if(p)return openForm(makeDraft({name:p.name,phone:p.phone,patientId:p.id,source:'Reativação'}));}
+ if(a==='load-pre'&&allowedStaffTabs().includes('preconsultas'))return loadPreConsultas();
+ if(a==='from-pre'&&allowedStaffTabs().includes('preconsultas')){const x=(state.preConsultItems||[]).find(x=>same(x.id,id));if(x)return openForm(makeDraft({name:x.patient_name,phone:x.phone,source:'Site',preconsultId:x.id}));}
+ if(a==='from-appt'){const ap=(store.appointments||[]).find(x=>same(x.id,id));if(ap){const ps=pArray().filter(p=>identity(p.name,p.phone)===identity(ap.name,ap.phone));return openForm(makeDraft({name:ap.name,phone:ap.phone,patientId:ps.length===1?ps[0].id:'',appointmentId:ap.id,interest:'Avaliação'}));}}
+ if(a==='campaign'&&admin())return openForm({kind:'campaign',id:'',label:'',month:ui.ref,source:'Instagram',spend:'',goal:''});
+ if(a==='edit-campaign'&&admin()){const c=campaign(id);if(c)return openForm({...clone(c),kind:'campaign',spend:c.spend==null?'':c.spend/100});}
+ if(a==='goal'&&admin()){const g=model().goals[ui.ref]||{};return openForm({kind:'goal',month:ui.ref,leads:g.leads||'',visits:g.visits||'',wins:g.wins||'',approved:g.approved?g.approved/100:''});}
+ if(a==='cancel'){ui.form=null;paint();return;}
+ if(a==='agenda'){const ap=(store.appointments||[]).find(x=>same(x.id,id));if(ap){state.agendaDate=ap.date;nav('agenda');}return;}
+ if(a==='new-quote'&&clinical()){const p=pArray().find(p=>same(p.id,id));if(p){ui.form=null;state.recordPatientId=null;state.directAttendance=false;openQuote('',p.id);}return;}
+ if(a==='quote'&&clinical()){const q=quoteById(id);if(q){ui.form=null;state.recordPatientId=null;state.directAttendance=false;openQuote(q.id);}return;}
+ if(a==='quote-track'&&clinical()){const q=quoteById(id);if(q){ui.form=null;state.staffTab='oportunidades';state.contactEditingId=q.id;state.contactDraft=q.contactTracking||{};render();}return;}
+ if(a==='return'&&allowedStaffTabs().includes('recepcao'))return queueRecallBooking(id,false);
+ if(a==='reschedule'&&allowedStaffTabs().includes('recepcao'))return queueReschedule(id);
+ if(a==='nav')return nav(tab);
+ if(a==='save'&&ui.form){const d=clone(ui.form),fn={lead:m=>saveLead(d,m),contact:m=>contactLead(d.id,d,m),book:(m,s)=>bookLead(d.id,d,m,s),link:m=>linkLeadQuote(d.id,d.quoteId,m),campaign:m=>saveCampaign(d,m),goal:m=>saveGoal(d,m)}[d.kind];if(fn)return mutate('salvou '+d.kind+' LIRA 3.9',fn).then(ok=>{if(ok&&allowed()&&state.staffTab==='captacao'&&d.kind==='lead'&&!d.id){ui.ref=T().slice(0,7);ui.tab='funnel';ui.filter='all';ui.query=phone(d.phone);ui.source='all';ui.page=0;const x=leads().find(x=>identity(x.name,x.phone)===identity(d.name,d.phone));ui.detail=x?.id||'';paint();}});}
+}
+function openCRM(){if(!allowed())return false;if((state.directAttendance||state.quoteDraft||state.contactEditingId||document.querySelector('#ev-description,#q-patient,#ce-notes'))&&!confirm('Trocar de módulo? Salve os formulários abertos antes de continuar.'))return false;scope();state.directAttendance=false;state.staffTab='captacao';render();return true;}
+window.ILRCRM39Open=openCRM;window.ILRCRM39Snapshot=function(){if(!allowed())return null;return {due:dueLeads().length,month:metrics(cohort(T().slice(0,7))).total};};
+window.ILRCRM39Render=renderCRM;
+const oldToday=renderHoje;renderHoje=function(){const h=oldToday();if(!allowed())return h;const count=dueLeads().length;if(!count)return h;return '<div class="crm39-banner"><strong>Captação · '+count+' contato(s) para hoje</strong>'+B('open','Abrir central','','primary')+'</div>'+h;};
+const oldMarketing39=renderMarketing,oldOpportunities39=renderOportunidades;renderMarketing=function(){return (allowed()?'<div class="crm39-banner"><strong>Funil, conversão e campanhas</strong>'+B('open','Central de captação','','primary')+'</div>':'')+oldMarketing39();};renderOportunidades=function(){return (allowed()?'<div class="crm39-banner"><strong>Captação e propostas integradas</strong>'+B('open','Central de captação','','primary')+'</div>':'')+oldOpportunities39();};
+const oldOpp=openOpportunityContact;openOpportunityContact=function(id){const q=quoteById(id),p=q&&patientById(q.patientId);if(p&&personBlock(p)){alert('Este telefone está bloqueado para contato comercial na LIRA.');return;}return oldOpp(id);};
+const oldSearch=renderUnifiedResults;renderUnifiedResults=function(query){const h=oldSearch(query);if(!allowed()||norm(query).length<2)return h;const n=norm(query),hits=leads().filter(l=>norm(l.name+' '+l.phone).includes(n)).slice(0,5);return h+(norm('captação funil relacionamento campanhas').includes(n)?'<button class="btn btn-ghost btn-sm" data-crm39="open">Central de captação</button>':'')+(hits.length?'<div class="mini-note">Contatos da captação: '+hits.map(l=>B('open-lead',l.name,l.id)).join(' ')+'</div>':'');};
+document.addEventListener('click',onClick);document.addEventListener('input',onField);document.addEventListener('change',onField);
+const beforeRender=render;render=function(){scope();beforeRender();};
 })();
 
 /* ---------------- boot ---------------- */
