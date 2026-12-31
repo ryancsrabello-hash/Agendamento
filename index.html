@@ -774,7 +774,14 @@
 .month-day.weekend-open .w{color:#d9fff8!important}
 
 
-/* ===== ESCALA PADRÃO DOS DOUTORES + MESES ATÉ DEZEMBRO ===== */
+/* ===== ESCALA PADRÃO DOS DOUTORES + NAVEGAÇÃO CONTÍNUA ===== */
+.booking-month-jump{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;color:#fff;font-size:12px;font-weight:650;flex-wrap:wrap}
+.booking-month-jump input{min-height:38px;max-width:100%;width:185px;padding:6px 9px;border:1px solid #d8e1ea;border-radius:9px;background:#fff;color:#122e3c;font-size:13px}
+.agenda-year-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.agenda-year-nav strong{font-size:15px;color:var(--ink);white-space:nowrap}
+.agenda-year-nav .btn{min-height:40px;padding:8px 12px}
+.agenda-year-nav .btn:disabled{opacity:.38;cursor:not-allowed}
+@media(max-width:480px){.agenda-year-nav .btn{padding:8px;font-size:12px}.booking-month-jump input{flex:1;min-width:135px}}
 .agenda-months{margin-bottom:12px}
 .agenda-months>strong{font-size:12px;color:var(--ink-soft);display:block;margin-bottom:8px}
 .agenda-month-row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:3px}
@@ -1090,7 +1097,7 @@ var ACCESS_CODES = { ryan: '1957', amanda: '2831' };
 var state = {
   role: 'patient', // patient | gate | staff
   publicPage: 'home', // home | about | sac | cases | why | faq | contact
-  bookingMonth: todayISO().slice(0,7),
+  bookingMonth: clinicToday().slice(0,7),
   staffTab: 'hoje',
   gateError: false,
   gateLoading: false,
@@ -1100,7 +1107,7 @@ var state = {
   lookupPhone: '',
   lookupResults: [],
   lookupLoading: false,
-  agendaDate: todayISO(),
+  agendaDate: clinicToday(),
   agendaBlockProf: PROFESSIONALS[0].id,
   patientSearch: '',
   patientEditingId: null,
@@ -1134,7 +1141,7 @@ function addMonths(iso,n){ var d=parseISO(iso),day=d.getDate(); d.setDate(1); d.
 function isSameMonth(iso, ref){ return iso.slice(0,7) === ref.slice(0,7); }
 function weekdayShort(iso){ return parseISO(iso).toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''); }
 function dayDisplay(iso){ var d=parseISO(iso); return pad(d.getDate())+'/'+pad(d.getMonth()+1); }
-function fullDisplay(iso){ var d=parseISO(iso); return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}); }
+function fullDisplay(iso){ var d=parseISO(iso); return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}); }
 function nowStamp(){ var d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes())+' · '+pad(d.getDate())+'/'+pad(d.getMonth()+1); }
 function fmtMoney(v){ return 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function next14Days(){
@@ -1161,7 +1168,7 @@ function shiftMonth(monthRef,delta){
   return isoOf(d.getFullYear(),d.getMonth()+1,1).slice(0,7);
 }
 function isWeekend(iso){ var d=parseISO(iso).getDay(); return d===0 || d===6; }
-function isPastDay(iso){ return iso < todayISO(); }
+function isPastDay(iso){ return iso < clinicToday(); }
 
 
 function scheduleOverrideOpen(professionalId,date,time){
@@ -1215,14 +1222,34 @@ function professionalScheduleClosed(professionalId,date,time){
 function canEditScheduleExceptions(){
   return currentStaffRole && currentStaffRole()==='admin';
 }
-function monthRefsThroughYear(){
-  var now=new Date(), y=now.getFullYear(), start=now.getMonth()+1, out=[];
-  for(var m=start;m<=12;m++) out.push(y+'-'+String(m).padStart(2,'0'));
+// Use ISO dates throughout. Years roll over automatically; 9999 is only the
+// technical limit of the existing four-digit ISO date format.
+function isCalendarMonth(ref){
+  return typeof ref==='string' && /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(ref);
+}
+function isFutureCalendarMonth(ref){return isCalendarMonth(ref)&&ref>=clinicToday().slice(0,7);}
+function isFutureCalendarDate(date){return typeof date==='string'&&/^[1-9]\d{3}-(0[1-9]|1[0-2])-\d{2}$/.test(date)&&validExecutionDate(date)&&date>=clinicToday();}
+function currentCalendarMonth(ref){return isFutureCalendarMonth(ref)?ref:clinicToday().slice(0,7);}
+function calendarMonthsForYear(ref){
+  var selected=currentCalendarMonth(ref),year=selected.slice(0,4),now=clinicToday().slice(0,7),out=[];
+  for(var m=1;m<=12;m++){var mr=year+'-'+pad(m);if(mr>=now)out.push(mr);}
   return out;
 }
-function isMonthInCurrentYearRange(ref){
-  var now=new Date(), y=String(now.getFullYear());
-  return ref>=todayISO().slice(0,7) && ref<=y+'-12';
+function selectBookingMonth(ref){
+  if(!isFutureCalendarMonth(ref))return false;
+  if(state.bookingMonth!==ref){state.bookingMonth=ref;state.booking.date=null;state.booking.time=null;state.booking.error=null;}
+  return true;
+}
+function selectAgendaMonth(ref){
+  if(!isFutureCalendarMonth(ref))return false;
+  var first=ref+'-01',today=clinicToday();
+  state.agendaDate=first<today?today:first;return true;
+}
+function moveAgendaYear(offset){
+  var year=Number(currentCalendarMonth(String(state.agendaDate||'').slice(0,7)).slice(0,4))+offset;
+  var today=clinicToday(),current=Number(today.slice(0,4));
+  if(year<current||year>9999)return false;
+  return selectAgendaMonth(year===current?today.slice(0,7):year+'-01');
 }
 
 function isWeekendExceptionOpen(date){
@@ -1572,12 +1599,12 @@ function slotAvailability(professionalId,date,time,duration){
   duration=duration||60;
   time=canonicalTime(time);
 
+  if(!isFutureCalendarDate(date))return {free:false,reason:'Escolha uma data válida de hoje em diante'};
   if(isDayClosed(date)) return {free:false,reason:'Dia fechado'};
   if(isWeekend(date) && !isWeekendExceptionOpen(date)) return {free:false,reason:'Fim de semana fechado'};
   if(professionalScheduleClosed(professionalId,date,time)) return {free:false,reason:'Fechado pela escala'};
 
   var start=timeToMinutes(time),end=start+duration;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||date<clinicToday())return {free:false,reason:'Escolha uma data de hoje em diante'};
   if(!/^(0[8-9]|1[0-8]):00$/.test(time)||!Number.isFinite(start)||start<480||start>1080||end>1140)return {free:false,reason:'Fora do horário de atendimento'};
   if(start<780&&end>720)return {free:false,reason:'O procedimento atravessa o almoço (12h–13h)'};
 
@@ -1660,7 +1687,7 @@ function renderHeader(){
   '<div class="topbar">' +
     '<div class="brand">' +
       '<div class="brand-mark"><img src="'+LOGO_ICON+'" alt="Instituto Lins Rabello"></div>' +
-      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.3.1</span></div><div class="sub">Odontologia integrada</div></div>' +
+      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.3.2</span></div><div class="sub">Odontologia integrada</div></div>' +
     '</div>' +
     '<div style="display:flex;align-items:center;gap:8px;"><button class="btn btn-ghost btn-sm install-app" data-action="install-app">Instalar app</button><div class="role-toggle">' +
       '<button data-role="patient" class="'+(state.role==='patient'?'active':'')+'">Sou paciente</button>' +
@@ -1924,16 +1951,18 @@ function renderPatient(){
     out += '</div>';
   }
   else if(b.step===3){
-    var bm=state.bookingMonth||todayISO().slice(0,7);
+    var bm=currentCalendarMonth(state.bookingMonth);
+    if(state.bookingMonth!==bm)selectBookingMonth(bm);
+    if(b.date&&(!isFutureCalendarDate(b.date)||b.date.slice(0,7)!==bm)){b.date=null;b.time=null;}
     var days=monthDays(bm);
     var firstWd=parseISO(days[0]).getDay();
     var labels=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
     out += '<h3 style="margin-top:0;">2. Escolha o dia e o horário</h3>';
     out += '<div class="month-calendar"><div class="month-calendar-head">'+
-      '<button class="month-nav-btn" data-action="booking-month-prev" type="button" '+(bm<=todayISO().slice(0,7)?'disabled':'')+'>‹</button>'+
-      '<strong>'+monthLabel(bm)+'</strong>'+
-      '<button class="month-nav-btn" data-action="booking-month-next" type="button" '+(bm>=String(new Date().getFullYear())+'-12'?'disabled':'')+'>›</button>'+
-    '</div><div class="month-grid">';
+      '<button class="month-nav-btn" data-action="booking-month-prev" type="button" aria-label="Mês anterior" '+(!isFutureCalendarMonth(shiftMonth(bm,-1))?'disabled':'')+'>‹</button>'+
+      '<strong aria-live="polite">'+monthLabel(bm)+'</strong>'+
+      '<button class="month-nav-btn" data-action="booking-month-next" type="button" aria-label="Próximo mês" '+(!isFutureCalendarMonth(shiftMonth(bm,1))?'disabled':'')+'>›</button>'+
+    '</div><label class="booking-month-jump" for="booking-direct-month">Ir para mês e ano<input id="booking-direct-month" type="month" min="'+clinicToday().slice(0,7)+'" max="9999-12" value="'+bm+'"></label><div class="month-grid">';
     labels.forEach(function(x){out+='<div class="month-week">'+x+'</div>';});
     for(var e=0;e<firstWd;e++) out+='<div class="month-empty"></div>';
     days.forEach(function(d){
@@ -2471,11 +2500,12 @@ function miniReceptionKpi(value,label){return '<div class="mini-kpi"><div class=
 
 function renderAgenda(){
   var out = '<div class="section-title">Agenda por cadeira</div>';
-  if(state.agendaDate<todayISO()) state.agendaDate=todayISO();
-  out+='<div class="agenda-day-nav"><button class="btn btn-ghost" data-action="agenda-day-prev" '+(state.agendaDate<=todayISO()?'disabled':'')+'>Dia anterior</button><button class="btn btn-primary" data-action="agenda-today">Hoje</button><button class="btn btn-ghost" data-action="agenda-day-next">Próximo dia</button><label>Ir para a data<input id="agenda-direct-date" type="date" min="'+todayISO()+'" value="'+escAttr(state.agendaDate)+'"></label></div>';
-  var admMonth=state.agendaDate.slice(0,7);
-  out += '<div class="agenda-months"><strong>Meses</strong><div class="agenda-month-row">';
-  monthRefsThroughYear().forEach(function(mr){
+  var today=clinicToday();
+  if(!isFutureCalendarDate(state.agendaDate)) state.agendaDate=today;
+  out+='<div class="agenda-day-nav"><button class="btn btn-ghost" data-action="agenda-day-prev" '+(state.agendaDate<=today?'disabled':'')+'>Dia anterior</button><button class="btn btn-primary" data-action="agenda-today">Hoje</button><button class="btn btn-ghost" data-action="agenda-day-next" '+(state.agendaDate==='9999-12-31'?'disabled':'')+'>Próximo dia</button><label>Ir para a data<input id="agenda-direct-date" type="date" min="'+today+'" max="9999-12-31" value="'+escAttr(state.agendaDate)+'"></label></div>';
+  var admMonth=state.agendaDate.slice(0,7),admYear=Number(admMonth.slice(0,4));
+  out += '<div class="agenda-months"><div class="agenda-year-nav"><button type="button" class="btn btn-ghost" data-action="agenda-year-prev" aria-label="Ano anterior" '+(admYear<=Number(today.slice(0,4))?'disabled':'')+'>‹ '+(admYear-1)+'</button><strong aria-live="polite">Ano '+admYear+'</strong><button type="button" class="btn btn-ghost" data-action="agenda-year-next" aria-label="Próximo ano" '+(admYear>=9999?'disabled':'')+'>'+(admYear+1)+' ›</button></div><div class="agenda-month-row">';
+  calendarMonthsForYear(admMonth).forEach(function(mr){
     out += '<button class="agenda-month-chip '+(admMonth===mr?'active':'')+'" data-action="agenda-month" data-id="'+mr+'">'+monthLabel(mr)+'</button>';
   });
   out += '</div></div>';
@@ -2483,7 +2513,7 @@ function renderAgenda(){
   monthDays(admMonth).filter(function(d){
     // Na tela de abrir/fechar agenda, não mostramos datas que já passaram.
     // O histórico de atendimentos continua preservado nas demais áreas do ERP.
-    return d>=todayISO();
+    return d>=today;
   }).forEach(function(d){
     var closed=isDayClosed(d), weekend=isWeekend(d);
     out += '<button class="date-chip '+(state.agendaDate===d?'selected ':'')+(closed?'blocked':'')+'" data-action="agenda-date" data-id="'+d+'"><div class="wd">'+weekdayShort(d)+(weekend?' · fim de semana':'')+'</div><div class="dd">'+dayDisplay(d)+'</div></button>';
@@ -3116,31 +3146,28 @@ function attachEvents(){
     if(a==='pick-proc'){ b.procedureId = t.dataset.id; b.time=null; logMarketingEvent('procedure_interest',{procedure:b.procedureId}); if(b.step===1)logMarketingEvent('booking_started',{procedure:b.procedureId}); }
     else if(a==='pick-prof'){ b.professionalId = t.dataset.id; b.time=null; logMarketingEvent('professional_interest',{professional:b.professionalId}); }
     else if(a==='booking-month-prev'){
-      var pv=shiftMonth(state.bookingMonth||todayISO().slice(0,7),-1);
-      if(isMonthInCurrentYearRange(pv)) state.bookingMonth=pv;
+      var pv=shiftMonth(currentCalendarMonth(state.bookingMonth),-1);
+      selectBookingMonth(pv);
       render();return;
     }
     else if(a==='booking-month-next'){
-      var nx=shiftMonth(state.bookingMonth||todayISO().slice(0,7),1);
-      if(isMonthInCurrentYearRange(nx)) state.bookingMonth=nx;
+      var nx=shiftMonth(currentCalendarMonth(state.bookingMonth),1);
+      selectBookingMonth(nx);
       render();return;
     }
-    else if(a==='pick-date'){ b.date = t.dataset.id; b.time=null; }
+    else if(a==='pick-date'){ var date=t.dataset.id;if(!isFutureCalendarDate(date)||date.slice(0,7)!==currentCalendarMonth(state.bookingMonth)||isDayClosed(date)||(isWeekend(date)&&!isWeekendExceptionOpen(date)))return; b.date=date;b.time=null; }
     else if(a==='pick-time'){ b.time = t.dataset.id; if(b.professionalId==='any') b.professionalId = t.dataset.prof; }
     else if(a==='wiz-next'){if(b.step===1&&b.procedureId&&b.professionalId)b.step=3;else if(b.step===3&&b.date&&b.time)b.step=5;}
     else if(a==='wiz-back'){b.step=b.step===5?3:1;}
-    else if(a==='new-booking'){ state.booking = { step:1, procedureId:null, professionalId:null, date:null, time:null, name:'', phone:'', preReason:'', done:false, error:null }; }
+    else if(a==='new-booking'){ state.bookingMonth=clinicToday().slice(0,7);state.booking = { step:1, procedureId:null, professionalId:null, date:null, time:null, name:'', phone:'', preReason:'', done:false, error:null }; }
     else if(a==='wiz-confirm'){ confirmBooking(); return; }
     else if(a==='do-lookup'){ doLookup(); return; }
     else if(a==='do-gate'){ doGate(); return; }
     else if(a==='do-logout'){ doLogout(); return; }
     else if(a==='cycle-status' || a==='set-status'){ cycleOrSetStatus(t); return; }
-    else if(a==='agenda-month'){
-      var mr=t.dataset.id;
-      var first=monthDays(mr).find(function(d){return d>=todayISO();})||monthDays(mr)[0];
-      state.agendaDate=first;
-    }
-    else if(a==='agenda-date'){ state.agendaDate = t.dataset.id; }
+    else if(a==='agenda-month'){if(!selectAgendaMonth(t.dataset.id))return;}
+    else if(a==='agenda-year-prev'||a==='agenda-year-next'){if(!allowedStaffTabs().includes('agenda'))return;moveAgendaYear(a==='agenda-year-prev'?-1:1);}
+    else if(a==='agenda-date'){ if(!isFutureCalendarDate(t.dataset.id))return;state.agendaDate = t.dataset.id; }
     else if(a==='agenda-block-prof'){ state.agendaBlockProf = t.dataset.id; }
     else if(a==='toggle-block'){ toggleBlock(t.dataset.id); return; }
     else if(a==='toggle-day-closed'){ toggleDayClosed(); return; }
@@ -3265,7 +3292,7 @@ function attachEvents(){
     else if(a==='contact-open'){openOpportunityContact(t.dataset.id);return;}
     else if(a==='agenda-day-prev'){moveAgendaDay(-1);return;}
     else if(a==='agenda-day-next'){moveAgendaDay(1);return;}
-    else if(a==='agenda-today'){state.agendaDate=todayISO();render();return;}
+    else if(a==='agenda-today'){state.agendaDate=clinicToday();render();return;}
     else if(a==='quote-save'){saveQuote();return;}
     else if(a==='quote-close'){state.quoteDraft=null;render();return;}
     else if(a==='quote-filter'){state.quotePatient=featureValue('q-filter');render();return;}
@@ -3336,7 +3363,7 @@ function attachEvents(){
     render();
   };
 
-  root.onchange=function(e){if(e.target&&e.target.id==='restore-file'){var backupFile=e.target.files&&e.target.files[0];if(backupFile)restoreBackupFile(backupFile);e.target.value='';return;}if(e.target&&e.target.id==='pf-kind'){if(e.target.value==='anamnese'){var title=document.getElementById('pf-title');if(title)title.value='Anamnese individual';return;}if(!featureValue('pf-text'))generateLegalText();return;}if(e.target&&e.target.id==='pr-select'){state.pricingSelected=e.target.value;state.pricingDraft=null;render();return;}if(e.target&&['pr-doctor','pr-method'].includes(e.target.id)){state.pricingDraft=readPricingEntry();state.pricingDoctor=featureValue('pr-doctor');state.pricingMethod=featureValue('pr-method');render();return;}if(e.target&&['q-procedure','q-prof','q-price-method'].includes(e.target.id)){applyQuoteCalculatedPrice();return;}if(e.target&&e.target.id==='management-month'){if(/^\d{4}-\d{2}$/.test(e.target.value)){state.managementMonth=e.target.value;render();}return;}if(e.target&&e.target.id==='lab-patient'){state.labDraft=readLabFormDraft();state.labDraft.quoteId='';state.labDraft.quoteItemId='';render();return;}if(e.target&&e.target.id==='lab-plan-item'){state.labDraft=readLabFormDraft();var q=quoteById(state.labDraft.quoteId),i=q&&(q.items||[]).find(function(x){return x.id===state.labDraft.quoteItemId;});if(i){state.labDraft.treatment=i.description;state.labDraft.professional=q.professionalId;}render();return;}if(e.target&&e.target.id==='agenda-direct-date'){if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)&&e.target.value>=todayISO()){state.agendaDate=e.target.value;render();}return;}if(e.target&&e.target.id.indexOf('ns-')===0){state.nextStepDraft=readNextStepDraft();if(e.target.id==='ns-kind'){state.nextStepDraft.procedureId=state.nextStepDraft.procedureId||'retorno';if(e.target.value==='concluido')state.nextStepDraft.dueDate=addMonths(todayISO(),3);render();}return;}if(e.target&&e.target.id==='treatment-patient'){if(document.getElementById('ev-description'))scheduleEvolutionDraftSave();openClinicalRecord(e.target.value,'evolucoes');return;}if(e.target&&e.target.dataset.clinicalQuote){scheduleEvolutionDraftSave();setClinicalPlanStatus(e.target.dataset.clinicalQuote,e.target.dataset.item,e.target.value);return;}if(e.target&&e.target.id==='charge-mode'){state.boletoDraft=readBoletoDraft();render();return;}if(e.target&&e.target.id==='q-procedure'){var p=procById(e.target.value),price=document.getElementById('q-price');if(price)price.value=p.price||0;}if(e.target&&e.target.id==='lab-route'){var sel=document.getElementById('lab-stage'),route=LAB_ROUTES[e.target.value]||LAB_STAGES;if(sel)sel.innerHTML=labOptions(route,route[0]);}if(e.target&&e.target.id==='pf-kind'){var title=document.getElementById('pf-title');if(title)title.value=formKindLabel(e.target.value)+' individual';}if(e.target&&e.target.id==='doc-type')updateDocumentTemplate();if(e.target&&e.target.id==='pd-patient')pendingPatientPicked();};
+  root.onchange=function(e){if(e.target&&e.target.id==='restore-file'){var backupFile=e.target.files&&e.target.files[0];if(backupFile)restoreBackupFile(backupFile);e.target.value='';return;}if(e.target&&e.target.id==='pf-kind'){if(e.target.value==='anamnese'){var title=document.getElementById('pf-title');if(title)title.value='Anamnese individual';return;}if(!featureValue('pf-text'))generateLegalText();return;}if(e.target&&e.target.id==='pr-select'){state.pricingSelected=e.target.value;state.pricingDraft=null;render();return;}if(e.target&&['pr-doctor','pr-method'].includes(e.target.id)){state.pricingDraft=readPricingEntry();state.pricingDoctor=featureValue('pr-doctor');state.pricingMethod=featureValue('pr-method');render();return;}if(e.target&&['q-procedure','q-prof','q-price-method'].includes(e.target.id)){applyQuoteCalculatedPrice();return;}if(e.target&&e.target.id==='management-month'){if(/^\d{4}-\d{2}$/.test(e.target.value)){state.managementMonth=e.target.value;render();}return;}if(e.target&&e.target.id==='lab-patient'){state.labDraft=readLabFormDraft();state.labDraft.quoteId='';state.labDraft.quoteItemId='';render();return;}if(e.target&&e.target.id==='lab-plan-item'){state.labDraft=readLabFormDraft();var q=quoteById(state.labDraft.quoteId),i=q&&(q.items||[]).find(function(x){return x.id===state.labDraft.quoteItemId;});if(i){state.labDraft.treatment=i.description;state.labDraft.professional=q.professionalId;}render();return;}if(e.target&&e.target.id==='booking-direct-month'){if(state.role==='patient'&&state.booking.step===3){selectBookingMonth(e.target.value);render();}return;}if(e.target&&e.target.id==='agenda-direct-date'){if(isFutureCalendarDate(e.target.value))state.agendaDate=e.target.value;render();return;}if(e.target&&e.target.id.indexOf('ns-')===0){state.nextStepDraft=readNextStepDraft();if(e.target.id==='ns-kind'){state.nextStepDraft.procedureId=state.nextStepDraft.procedureId||'retorno';if(e.target.value==='concluido')state.nextStepDraft.dueDate=addMonths(todayISO(),3);render();}return;}if(e.target&&e.target.id==='treatment-patient'){if(document.getElementById('ev-description'))scheduleEvolutionDraftSave();openClinicalRecord(e.target.value,'evolucoes');return;}if(e.target&&e.target.dataset.clinicalQuote){scheduleEvolutionDraftSave();setClinicalPlanStatus(e.target.dataset.clinicalQuote,e.target.dataset.item,e.target.value);return;}if(e.target&&e.target.id==='charge-mode'){state.boletoDraft=readBoletoDraft();render();return;}if(e.target&&e.target.id==='q-procedure'){var p=procById(e.target.value),price=document.getElementById('q-price');if(price)price.value=p.price||0;}if(e.target&&e.target.id==='lab-route'){var sel=document.getElementById('lab-stage'),route=LAB_ROUTES[e.target.value]||LAB_STAGES;if(sel)sel.innerHTML=labOptions(route,route[0]);}if(e.target&&e.target.id==='pf-kind'){var title=document.getElementById('pf-title');if(title)title.value=formKindLabel(e.target.value)+' individual';}if(e.target&&e.target.id==='doc-type')updateDocumentTemplate();if(e.target&&e.target.id==='pd-patient')pendingPatientPicked();};
   root.onkeydown=function(e){if(e.target.id==='global-patient-search'&&e.key==='Enter'){e.preventDefault();updateUnifiedSearch();}};
   root.oninput=function(e){if(e.target&&e.target.id==='global-patient-search'){updateUnifiedSearch();return;}if(e.target&&/^pc-/.test(e.target.id)){state.pricingConfigDraft=readPricingConfigDraft();return;}if(e.target&&/^co-/.test(e.target.id)){state.closeoutDraft={performed:featureValue('co-performed'),instructions:featureValue('co-instructions'),nextInfo:featureValue('co-next')};return;}if(e.target&&e.target.id.indexOf('ns-')===0)state.nextStepDraft=readNextStepDraft();if(e.target&&e.target.id.indexOf('charge-')===0){state.boletoDraft=readBoletoDraft();var prev=document.getElementById('boleto-preview');if(prev)prev.textContent=boletoParcelPreview(state.boletoDraft);}if(e.target&&['ev-date','ev-procedure','ev-description','ev-conduct','ev-notes'].indexOf(e.target.id)>=0)scheduleEvolutionDraftSave();};
   setTimeout(function(){initSignatureCanvas();if(state.recordTab==='documentos'&&state.examFilter)filterExams();},0);
@@ -4093,7 +4120,7 @@ function renderOportunidades(){var all=contactQueueRows(),filter=state.contactQu
 function renderContactEditor(){var q=quoteById(state.contactEditingId);if(!q)return '';var d=state.contactDraft||q.contactTracking||{};return '<div class="card"><h3>Registrar acompanhamento · '+esc((patientById(q.patientId)||{}).name||'')+'</h3><div class="finance-form-grid"><div class="field"><label>Resultado da conversa</label><select id="ce-result">'+Object.keys(CONTACT_RESULTS).map(function(k){return '<option value="'+k+'" '+(d.result===k?'selected':'')+'>'+CONTACT_RESULTS[k]+'</option>';}).join('')+'</select></div><div class="field"><label>Próximo contato</label><input id="ce-date" type="date" min="'+todayISO()+'" value="'+escAttr(d.nextDate||q.contactDate||addDays(todayISO(),7))+'"></div><div class="field span-4"><label>Observações / motivo informado</label><textarea id="ce-notes" maxlength="2000">'+esc(d.notes||'')+'</textarea></div></div><p>O registro não altera a aceitação do plano, não agenda consulta e não envia mensagem automaticamente.</p><button class="btn btn-primary" data-action="contact-save">Salvar acompanhamento</button> <button class="btn btn-ghost" data-action="contact-cancel">Cancelar</button></div>';}
 function saveContactTracking(){if(state.storeSaving){alert('Aguarde a gravação atual.');return;}var q=quoteById(state.contactEditingId),d={result:featureValue('ce-result'),nextDate:featureValue('ce-date'),notes:featureValue('ce-notes')};state.contactDraft=d;if(!q||!CONTACT_RESULTS[d.result]||(d.result!=='pausado'&&(!/^\d{4}-\d{2}-\d{2}$/.test(d.nextDate)||d.nextDate<todayISO()))){alert('Confira o resultado e escolha hoje ou uma data futura para o próximo contato.');return;}var at=new Date().toISOString();q.contactTracking={result:d.result,notes:d.notes,updatedAt:at};q.contactDate=d.result==='pausado'?'':d.nextDate;q.contactHistory=(q.contactHistory||[]).concat([{id:newId('contact'),at:at,result:d.result,nextDate:q.contactDate,notes:d.notes}]);persist(function(){state.contactEditingId=null;state.contactDraft=null;});}
 function openOpportunityContact(id){var q=quoteById(id),p=q&&patientById(q.patientId);if(!p)return;var partial=q.status==='parcial',text='Olá, '+p.name+'! Aqui é do '+(store.clinicInfo&&store.clinicInfo.name||'Instituto Lins Rabello')+'. '+(partial?'Gostaríamos de conversar sobre as próximas etapas do seu tratamento.':'Gostaríamos de saber se ficou alguma dúvida sobre o plano de tratamento que conversamos.')+' Podemos ajudar com os esclarecimentos e combinar um próximo horário?';openPatientWhatsApp(p.phone,text);}
-function moveAgendaDay(offset){var day=addDays(state.agendaDate||todayISO(),offset);state.agendaDate=day<todayISO()?todayISO():day;render();}
+function moveAgendaDay(offset){var today=clinicToday(),ref=isFutureCalendarDate(state.agendaDate)?state.agendaDate:today,day=addDays(ref,offset);if(isFutureCalendarDate(day))state.agendaDate=day;else state.agendaDate=ref;render();}
 
 function labPlanChoices(patientId){var list=[];(store.quotes||[]).filter(function(q){return q.patientId===patientId;}).forEach(function(q){(q.items||[]).filter(function(i){return i.status==='aceito'||i.status==='realizado';}).forEach(function(i){list.push({q:q,i:i});});});return list;}
 function renderLabPlanFields(d){var choices=labPlanChoices(d.patientId);if(d.quoteId&&d.quoteItemId&&!choices.some(function(x){return x.q.id===d.quoteId&&x.i.id===d.quoteItemId;})){var q=quoteById(d.quoteId),i=q&&(q.items||[]).find(function(x){return x.id===d.quoteItemId;});if(q&&q.patientId===d.patientId&&i)choices.push({q:q,i:i});}return '<div class="field span-4"><label>Procedimento do plano de tratamento (opcional)</label><select id="lab-plan-item"><option value="">Trabalho avulso / plano ainda não vinculado</option>'+choices.map(function(x){return '<option value="'+escAttr(x.i.id)+'" data-quote="'+escAttr(x.q.id)+'" '+(d.quoteId===x.q.id&&d.quoteItemId===x.i.id?'selected':'')+'>'+esc('Dente '+x.i.tooth+' · '+x.i.description+' · '+x.q.id)+'</option>';}).join('')+'</select></div>';}
@@ -4387,7 +4414,7 @@ setupQuietInterface=function(){document.body.classList.toggle('ilr-premium',stat
 const palette={avaliacao:['#0891b2','☷'],limpeza:['#15803d','✦'],restauracao:['#2563eb','◈'],exodontia:['#dc2626','×'],implante:['#7c3aed','⚙'],canal:['#9333ea','↯'],urgencia:['#be123c','!'],protese:['#b39148','♜'],retorno:['#64748b','↻'],facetas:['#b39148','◇']};
 function styleFor(a){return palette[a.procedureId]||['#64748b','•'];}
 function symbol(c,i){return '<span class="ilr-symbol" style="--pc:'+c+'" aria-hidden="true">'+i+'</span>';}
-function daily(){let list=(store.appointments||[]).filter(a=>a.date===state.agendaDate&&a.status!=='cancelado').sort((a,b)=>a.time.localeCompare(b.time));let out='<section class="card"><h3>Agenda diária · '+esc(dayDisplay(state.agendaDate))+'</h3><div class="ilr-day-list">';let rows=list.map(a=>({time:a.time,a}));rows.push({time:'12:00',lunch:true});rows.sort((a,b)=>a.time.localeCompare(b.time));for(const r of rows){if(r.lunch){out+='<div class="ilr-day-row"><b>12:00</b><div class="ilr-day-card" style="--pc:#64748b">'+symbol('#64748b','☕')+'<div class="ilr-info"><b>Horário de almoço</b><small>12h–13h · bloqueio padrão</small></div></div></div>';continue;}let a=r.a,[c,i]=styleFor(a),id=escAttr(a.id);out+='<div class="ilr-day-row"><b>'+esc(a.time)+'</b><div class="ilr-day-card" style="--pc:'+c+'">'+symbol(c,i)+'<div class="ilr-info"><b>'+esc(procById(a.procedureId).name)+'</b><small>'+esc(a.name)+' · '+esc(profById(a.professionalId).name)+'</small><small>'+esc(STATUS_LABEL[a.status]||a.status)+'</small></div>';if(canAccessClinical()){if(a.date===todayISO()&&['confirmado','chegou','pendente'].includes(a.status))out+='<button class="btn btn-primary" data-action="reception-status" data-id="'+id+'" data-status="atendimento">Iniciar atendimento</button>';out+='<button type="button" class="btn btn-ghost" data-ilr-open="'+id+'">'+(a.status==='atendimento'?'Continuar atendimento':'Abrir ficha')+'</button>';}out+='</div></div>';}return out+'</div></section>';}
+function daily(){let list=(store.appointments||[]).filter(a=>a.date===state.agendaDate&&a.status!=='cancelado').sort((a,b)=>a.time.localeCompare(b.time));let out='<section class="card"><h3>Agenda diária · '+esc(fullDisplay(state.agendaDate))+'</h3><div class="ilr-day-list">';let rows=list.map(a=>({time:a.time,a}));rows.push({time:'12:00',lunch:true});rows.sort((a,b)=>a.time.localeCompare(b.time));for(const r of rows){if(r.lunch){out+='<div class="ilr-day-row"><b>12:00</b><div class="ilr-day-card" style="--pc:#64748b">'+symbol('#64748b','☕')+'<div class="ilr-info"><b>Horário de almoço</b><small>12h–13h · bloqueio padrão</small></div></div></div>';continue;}let a=r.a,[c,i]=styleFor(a),id=escAttr(a.id);out+='<div class="ilr-day-row"><b>'+esc(a.time)+'</b><div class="ilr-day-card" style="--pc:'+c+'">'+symbol(c,i)+'<div class="ilr-info"><b>'+esc(procById(a.procedureId).name)+'</b><small>'+esc(a.name)+' · '+esc(profById(a.professionalId).name)+'</small><small>'+esc(STATUS_LABEL[a.status]||a.status)+'</small></div>';if(canAccessClinical()){if(a.date===todayISO()&&['confirmado','chegou','pendente'].includes(a.status))out+='<button class="btn btn-primary" data-action="reception-status" data-id="'+id+'" data-status="atendimento">Iniciar atendimento</button>';out+='<button type="button" class="btn btn-ghost" data-ilr-open="'+id+'">'+(a.status==='atendimento'?'Continuar atendimento':'Abrir ficha')+'</button>';}out+='</div></div>';}return out+'</div></section>';}
 const prevAgenda=renderAgenda;renderAgenda=function(){let html=prevAgenda();return html.replace('<div id="ilr-agenda-tools"></div>',daily());};
 const menus=[['resumo','◉','Visão geral','#b39148'],['formularios','▤','Anamnese e contratos','#b39148'],['odontograma','♧','Odontograma','#0891b2'],['propostas','▧','Orçamentos','#15803d'],['evolucoes','✚','Evolução clínica','#9333ea'],['documentos','▱','Receitas e exames / fotos','#2563eb'],['timeline','◷','Linha do tempo','#64748b'],['historico','▦','Consultas e retornos','#2563eb'],['laboratorio','⚙','Laboratório','#0891b2']];
 renderAttendanceNavigation=function(){let p=patientById(state.recordPatientId),a=p&&recordAppointmentFor(p),items=p?treatmentItems(p.id):[],done=items.filter(x=>x.item.status==='realizado').length,pending=items.filter(x=>x.item.status==='aceito').length,total=done+pending,pct=total?Math.round(done/total*100):0;let out='<section class="ilr-session"><h3>'+esc(a&&a.status==='atendimento'?'Atendimento em andamento':'Central de atendimento')+'</h3><p>'+esc(p?.name||'')+(a?' · '+esc(procById(a.procedureId).name)+' · '+esc(a.time):'')+'</p><p>Progresso do tratamento · '+(total?pct+'%':'Sem procedimentos ativos')+'</p><div class="ilr-progress" role="progressbar" aria-label="Progresso do tratamento" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div><p>'+done+' realizados · '+pending+' pendentes</p></section>';let m=menus.slice();if(currentStaffRole()==='admin')m.push(['cobrancas','＄','Pagamentos e boletos','#15803d']);out+='<nav class="ilr-central" aria-label="Central do paciente">'+m.map(x=>'<button type="button" data-action="record-tab" data-id="'+x[0]+'" aria-pressed="'+(state.recordTab===x[0])+'">'+symbol(x[3],x[1])+'<strong>'+x[2]+'</strong></button>').join('')+'</nav>';if(a&&a.status==='atendimento')out+='<button class="btn btn-primary ilr-session-end" data-action="reception-status" data-id="'+escAttr(a.id)+'" data-status="realizado">Finalizar atendimento e definir retorno</button>';return out;};
@@ -5738,7 +5765,7 @@ function finance(){
  btn(content(),f.opened?'Conferir caixa aberto':'Abrir caixa',()=>go('cash'),'lira-primary');
  btn(content(),'Registrar recebimento',()=>go('receive','receipt'));btn(content(),'Registrar despesa',()=>go('pay','expense'));btn(content(),'Banco PJ · importar e conciliar',()=>go('bank38'),'lira-primary');btn(content(),'Conferir cartões e repasses',()=>go('reconcile'));btn(content(),'Ver relatórios',()=>go('reports'));btn(content(),'Abrir central financeira',()=>go('home'));
 }
-function booking(){if(state.role!=='patient')return;clear();heading('Vamos agendar?','Selecione o motivo da sua visita e o profissional. O calendário oficial mostrará os horários realmente disponíveis.');const p=field(content(),'Procedimento','',[['','Selecione'],...PROCEDURES.map(x=>[x.id,x.name])]);const prof=field(content(),'Profissional','any',[['any','Sem preferência'],...PROFESSIONALS.map(x=>[x.id,x.name])]);btn(content(),'Consultar horários',()=>{if(state.role!=='patient'||!p.value){note('Selecione um procedimento.','warn');return;}const b=state.booking;if(b.step!==1||b.done||b.procedureId){if(!confirm('Iniciar uma nova busca de horários? Isso redefine a seleção anterior, sem cancelar consultas já marcadas.'))return;}state.publicPage='home';state.booking={step:3,procedureId:p.value,professionalId:prof.value,date:null,time:null,name:'',phone:'',preReason:'',done:false,error:null};state.bookingMonth=todayISO().slice(0,7);render();close();el('agendamento')?.scrollIntoView({block:'start'});},'lira-primary');btn(content(),'Voltar',home);}
+function booking(){if(state.role!=='patient')return;clear();heading('Vamos agendar?','Selecione o motivo da sua visita e o profissional. O calendário oficial mostrará os horários realmente disponíveis.');const p=field(content(),'Procedimento','',[['','Selecione'],...PROCEDURES.map(x=>[x.id,x.name])]);const prof=field(content(),'Profissional','any',[['any','Sem preferência'],...PROFESSIONALS.map(x=>[x.id,x.name])]);btn(content(),'Consultar horários',()=>{if(state.role!=='patient'||!p.value){note('Selecione um procedimento.','warn');return;}const b=state.booking;if(b.step!==1||b.done||b.procedureId){if(!confirm('Iniciar uma nova busca de horários? Isso redefine a seleção anterior, sem cancelar consultas já marcadas.'))return;}state.publicPage='home';state.booking={step:3,procedureId:p.value,professionalId:prof.value,date:null,time:null,name:'',phone:'',preReason:'',done:false,error:null};state.bookingMonth=clinicToday().slice(0,7);render();close();el('agendamento')?.scrollIntoView({block:'start'});},'lira-primary');btn(content(),'Voltar',home);}
 /* LIRA 3.1: clinical workbench, personal reusable templates and reception commands. */
 const PROTOCOLS=[
  ['avaliacao','Avaliação inicial',['Queixa e histórico coletados','Exame clínico registrado','Achados e plano discutidos']],
@@ -7092,7 +7119,7 @@ function m42view(){
  const tabs='<nav class="crm39-nav m43-nav">'+m42button('market-tab','Mercado e público','',ui.growthSection!=='detail')+m42button('diagnostic-tab','Diagnóstico e recaptura','',ui.growthSection==='detail')+'</nav>';if(ui.growthSection!=='detail')return tabs+m43marketView(ui.ref);
  const ref=ui.ref,o=m42overview(ref),q=m42quotes(ref),ag=m42appointments(ref),rec=m42recovery(),slots=m42slots(),cash=m42cash(ref);
  const m=o.met;
- let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.3.1 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
+ let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.3.2 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
  h+='<div class="crm39-kpis">'+kpi('Contato → comparecimento',m42rate(m.attended,m.total),m.attended+' / '+m.total+' contatos','teal')+kpi('Proposta → aceite',m42rate(m.won,m.quote),m.won+' / '+m.quote+' propostas vinculadas','green')+kpi('Primeira tentativa',o.median===null?'—':o.median.toFixed(1)+' h','Mediana · '+o.responseN+' registros','blue')+kpi('Recaptura hoje',rec.length,rec.filter(x=>x.authorized).length+' com autorização','gold')+'</div>';
  const prevDate=new Date(ref+'-01T12:00:00Z');prevDate.setUTCMonth(prevDate.getUTCMonth()-1);const prev=prevDate.toISOString().slice(0,7),prior=m42overview(prev).met;
  h+=card('Comparativo mensal',m42table(['Indicador',prev,ref],[['Novos contatos',prior.total,m.total],['Compareceram',prior.attended,m.attended],['Propostas com aceite',prior.won,m.won],['Conversão em aceite',m42rate(prior.won,prior.total),m42rate(m.won,m.total)]]),'Coortes de cada mês, situação atual. Mês em curso tem menos tempo de observação; não compare como períodos completos.');
