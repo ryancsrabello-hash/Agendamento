@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#102a40">
+<!-- LIRA 4.4.1 — atualização de rastreamento da página pública -->
 <meta name="description" content="Instituto Lins Rabello: odontologia integrada em Itapecerica da Serra. Conheça nossa equipe e encontre um horário para sua avaliação.">
 <title>Instituto Lins Rabello | Avaliação odontológica</title>
 <style>
@@ -46,10 +47,10 @@ function sanitize(withClick){try{history.replaceState(null,'',campaignURL(withCl
 sanitize(false);
 let choice='';try{choice=sessionStorage.getItem(KEY)||'';}catch(_){}
 if(!['allow','deny'].includes(choice))choice='';
-let loaded=false,sentClick=false,loadOk=false;
+let loaded=false,sentClick=false;
 const consent=document.getElementById('consent'), links=[...document.querySelectorAll('[data-erp-link]')];
 function linkURL(){const u=new URL('./',safeBase.href);u.searchParams.set(choice==='allow'?'ilr_mkt':'ilr_noanalytics',choice==='allow'?CODE:'1');u.hash='agendamento';return u.href;}
-function syncLinks(){for(const a of links)a.href=linkURL();}
+function syncLinks(){for(const a of links){a.href=linkURL();a.target=choice==='allow'?'_blank':'_self';a.rel='noopener noreferrer';}}
 function initAnalytics(){
  if(choice!=='allow'||loaded)return;loaded=true;
  sanitize(true);
@@ -63,7 +64,7 @@ function initAnalytics(){
  g('js',new Date());
  g('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:campaignURL(true).href,page_referrer:'',page_title:'Instituto Lins Rabello'});
  g('event','page_view',{send_to:ID,page_location:campaignURL(true).href,page_referrer:'',page_title:'Instituto Lins Rabello'});
- const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.referrerPolicy='no-referrer';s.onload=()=>{loadOk=true;};document.head.appendChild(s);
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.referrerPolicy='no-referrer';document.head.appendChild(s);
 }
 function choose(v){
  const wasRunning=loaded;
@@ -75,12 +76,19 @@ function choose(v){
    try{location.replace(campaignURL(false).href);}catch(_){location.reload();}
  }}
 }
-for(const a of links)a.addEventListener('click',e=>{
- if(choice!=='allow'||!loaded||!loadOk||sentClick||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
- sentClick=true;e.preventDefault();const dest=linkURL();let done=false;
- const go=()=>{if(done)return;done=true;location.assign(dest);};setTimeout(go,350);
- window.gtag('event','acesso_site',{send_to:ID,page_location:campaignURL(true).href,page_referrer:'',page_title:'Instituto Lins Rabello',event_callback:go,event_timeout:300});
-});
+// Do not depend on an onload callback or interrupt the browser's navigation.
+ // In consented sessions the booking site opens in another tab, leaving the tag alive
+ // to process its queue. No callback or timer can prevent the patient from scheduling.
+ function recordCta(){
+  if(choice!=='allow'||sentClick)return;
+  try{
+   if(!loaded)initAnalytics();
+   if(typeof window.gtag!=='function')return;
+   window.gtag('event','acesso_site',{send_to:ID,page_location:campaignURL(true).href,page_referrer:'',page_title:'Instituto Lins Rabello'});
+   sentClick=true;
+  }catch(_){/* The ordinary link remains functional without analytics. */}
+ }
+ for(const a of links)a.addEventListener('click',recordCta);
 document.getElementById('deny').addEventListener('click',()=>choose('deny'));document.getElementById('allow').addEventListener('click',()=>choose('allow'));document.getElementById('privacy').addEventListener('click',()=>{consent.hidden=false;document.getElementById('deny').focus();});
 syncLinks();if(choice==='allow')initAnalytics();else if(!choice)consent.hidden=false;
 })();
