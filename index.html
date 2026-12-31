@@ -1687,7 +1687,7 @@ function renderHeader(){
   '<div class="topbar">' +
     '<div class="brand">' +
       '<div class="brand-mark"><img src="'+LOGO_ICON+'" alt="Instituto Lins Rabello"></div>' +
-      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.3.3</span></div><div class="sub">Odontologia integrada</div></div>' +
+      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.4</span></div><div class="sub">Odontologia integrada</div></div>' +
     '</div>' +
     '<div style="display:flex;align-items:center;gap:8px;"><button class="btn btn-ghost btn-sm install-app" data-action="install-app">Instalar app</button><div class="role-toggle">' +
       '<button data-role="patient" class="'+(state.role==='patient'?'active':'')+'">Sou paciente</button>' +
@@ -1711,11 +1711,14 @@ function renderPromoCarousel(){
 function marketingClient(){return window.ILRSupabase&&window.ILRSupabase.client?window.ILRSupabase.client:null;}
 function logMarketingEvent(eventName,meta){
   try{
+    if(state.role!=='patient'||state.recordOnly||recordOnlyId)return Promise.resolve(false);
+    try{var adsParams=new URL(window.location.href).searchParams;if(adsParams.get('ilr_noanalytics')==='1'||(adsParams.get('ilr_mkt')==='M41-ADS4GA44'&&!['page_view','booking_started','booking_confirmed'].includes(eventName)))return Promise.resolve(false);}catch(_){}
     var c=marketingClient(); if(!c)return Promise.resolve(false);
     var code='';try{if(state.role==='patient'&&['page_view','booking_started','booking_confirmed'].indexOf(eventName)>=0){var v=new URL(window.location.href).searchParams.get('ilr_mkt')||'';if(/^M41-[A-Z0-9]{8}$/.test(v))code=v;}}catch(_){}if(code)meta={ilr_mkt:code};
     var key='ilr-marketing-view-'+eventName+(code?'-'+code:'');
-    if(eventName==='page_view'&&sessionStorage.getItem(key))return Promise.resolve(true);
-    return c.rpc('public_log_marketing_event',{p_event:eventName,p_meta:meta||{},p_path:location.pathname}).then(function(r){if(r.error)throw r.error;if(eventName==='page_view')sessionStorage.setItem(key,'1');return true;}).catch(function(e){console.warn('Métrica não registrada',e);return false;});
+    var once=eventName==='page_view'||(code==='M41-ADS4GA44'&&eventName==='booking_started');
+    if(once){try{if(sessionStorage.getItem(key))return Promise.resolve(true);sessionStorage.setItem(key,'pending');}catch(_){}}
+    return c.rpc('public_log_marketing_event',{p_event:eventName,p_meta:meta||{},p_path:location.pathname}).then(function(r){if(r.error)throw r.error;if(once)try{sessionStorage.setItem(key,'1');}catch(_){}return true;}).catch(function(e){if(once)try{sessionStorage.removeItem(key);}catch(_){}console.warn('Métrica não registrada',e);return false;});
   }catch(e){return Promise.resolve(false);}
 }
 function renderAboutInstitute(compact){
@@ -6471,7 +6474,7 @@ const m41counter=(posts,status)=>posts.filter(p=>p.status===status).length;
 const m41stamp=()=>now();
 function m41id(){return uid('content');}
 function m41newCode(posts){
- for(let i=0;i<20;i++){const raw=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,8).toUpperCase(),c='M41-'+raw;if(m41code(c)&&!posts.some(p=>p.code===c))return c;}
+ for(let i=0;i<20;i++){const raw=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,8).toUpperCase(),c='M41-'+raw;if(m41code(c)&&c!=='M41-ADS4GA44'&&!posts.some(p=>p.code===c))return c;}
  throw Error('Não foi possível gerar um código único. Tente novamente.');
 }
 function m41short(x,n){const v=String(x||'');if(v.length<=n)return v;const s=v.slice(0,n+1);const i=s.lastIndexOf(' ');return (i>n/2?s.slice(0,i):v.slice(0,n)).replace(/[.,!?;:]+$/,'');}
@@ -7141,7 +7144,7 @@ function m42view(){
  const tabs='<nav class="crm39-nav m43-nav">'+m42button('market-tab','Mercado e público','',ui.growthSection!=='detail')+m42button('diagnostic-tab','Diagnóstico e recaptura','',ui.growthSection==='detail')+'</nav>';if(ui.growthSection!=='detail')return tabs+m43marketView(ui.ref);
  const ref=ui.ref,o=m42overview(ref),q=m42quotes(ref),ag=m42appointments(ref),rec=m42recovery(),slots=m42slots(),cash=m42cash(ref);
  const m=o.met;
- let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.3.3 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
+ let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.4 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
  h+='<div class="crm39-kpis">'+kpi('Contato → comparecimento',m42rate(m.attended,m.total),m.attended+' / '+m.total+' contatos','teal')+kpi('Proposta → aceite',m42rate(m.won,m.quote),m.won+' / '+m.quote+' propostas vinculadas','green')+kpi('Primeira tentativa',o.median===null?'—':o.median.toFixed(1)+' h','Mediana · '+o.responseN+' registros','blue')+kpi('Recaptura hoje',rec.length,rec.filter(x=>x.authorized).length+' com autorização','gold')+'</div>';
  const prevDate=new Date(ref+'-01T12:00:00Z');prevDate.setUTCMonth(prevDate.getUTCMonth()-1);const prev=prevDate.toISOString().slice(0,7),prior=m42overview(prev).met;
  h+=card('Comparativo mensal',m42table(['Indicador',prev,ref],[['Novos contatos',prior.total,m.total],['Compareceram',prior.attended,m.attended],['Propostas com aceite',prior.won,m.won],['Conversão em aceite',m42rate(prior.won,prior.total),m42rate(m.won,m.total)]]),'Coortes de cada mês, situação atual. Mês em curso tem menos tempo de observação; não compare como períodos completos.');
@@ -7205,21 +7208,63 @@ function m42barrierForm(d){return card('Motivo informado pelo paciente',field('B
 document.addEventListener('click',m42interact);
 document.addEventListener('change',async e=>{if(e.target?.id!=='m43-csv-file'||!admin()||ui.tab!=='growth'||state.staffTab!=='captacao')return;const f=e.target.files?.[0],key=scope(),ref=ui.ref;if(!f)return;if(f.size>200000)return notify('Arquivo muito grande: limite de 200 KB.','warning');try{const raw=await f.text();if(scope()!==key||ui.ref!==ref||state.staffTab!=='captacao'||ui.tab!=='growth')return;m42parseAudience(raw,ref);const el=E('m42-import');if(el){el.value=raw;el.focus();}}catch(err){notify(err.message,'warning');}});
 
+
+/* LIRA 4.4 — Link de campanha, telemetria própria agregada e conexão GA4. */
+const ADS44_CODE='M41-ADS4GA44', ADS44_GA='G-E4NHLSLL6J';
+const ADS44_URL='https://ryancsrabello-hash.github.io/Agendamento/campanha.html?utm_source=google&utm_medium=cpc&utm_campaign=instituto';
+let ads44={owner:'',ref:'',busy:false,data:null,error:''};
+function ads44scope(){const owner=admin()?by()+'|'+state.staffProfile.role:'';if(owner!==ads44.owner)ads44={owner,ref:'',busy:false,data:null,error:''};return owner;}
+function ads44counts(rows){
+ const out={views:0,starts:0,reservations:0};
+ for(const row of rows||[]){if(row?.meta?.ilr_mkt!==ADS44_CODE)continue;if(row.event_name==='page_view')out.views++;else if(row.event_name==='booking_started')out.starts++;else if(row.event_name==='booking_confirmed')out.reservations++;}
+ return out;
+}
+async function ads44load(ref){
+ const owner=ads44scope();if(!owner||!monthOK(ref)||ads44.busy)return false;
+ const current=ads44;
+ current.ref=ref;current.busy=true;current.data=null;current.error='';paint();
+ try{
+  const c=marketingClient();if(!c)throw Error('Conexão com as métricas do ERP indisponível.');
+  const first=ref+'-01',d=new Date(first+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);const next=d.toISOString().slice(0,10);
+  const r=await c.from('marketing_events').select('event_name,meta,created_at').eq('meta->>ilr_mkt',ADS44_CODE).gte('created_at',first+'T00:00:00-03:00').lt('created_at',next+'T00:00:00-03:00').order('created_at',{ascending:false}).limit(5000);
+  if(ads44scope()!==owner||ads44!==current)return false;
+  if(r.error)throw Error('Não foi possível ler as métricas. Confira as permissões do Supabase.');
+  if(!Array.isArray(r.data))throw Error('Não foi possível confirmar os dados.');
+  const valid=r.data.filter(x=>Number.isFinite(Date.parse(x.created_at))&&Date.parse(x.created_at)>=Date.parse(first+'T00:00:00-03:00')&&Date.parse(x.created_at)<Date.parse(next+'T00:00:00-03:00'));
+  current.data={...ads44counts(valid),truncated:r.data.length>=5000,updatedAt:now()};return true;
+ }catch(e){if(ads44scope()===owner&&ads44===current)current.error=e.message||'Métricas indisponíveis.';return false;}
+ finally{if(ads44scope()===owner&&ads44===current){current.busy=false;paint();}}
+}
+function ads44view(){
+ if(!admin())return empty('Painel Google Ads disponível à administração.');
+ ads44scope();
+ const ready=ads44.ref===ui.ref&&ads44.data&&!ads44.error, data=ready?ads44.data:null, campaigns=model().campaigns.filter(c=>c.source==='Google Ads'&&c.month===ui.ref), known=campaigns.filter(c=>Number.isSafeInteger(c.spend)&&c.spend>=0), spend=known.reduce((n,c)=>n+c.spend,0), crm=metrics(cohort(ui.ref).filter(l=>l.source==='Google Ads'));
+ const web=ADS44_URL, ga='https://analytics.google.com/', ad='https://ads.google.com/';
+ const stat=ads44.busy?'Consultando registros…':ads44.error&&ads44.ref===ui.ref?ads44.error:ready?'Atualizado: '+H(data.updatedAt.slice(0,16).replace('T',' '))+' UTC'+(data.truncated?' · limite de 5.000 linhas, resultado parcial':''):'Selecione o mês e atualize para consultar dados.';
+ const n=k=>data?String(data[k]):'—';
+ let h='<div class="m42-hero"><div><small>LIRA 4.4 · GOOGLE ADS</small><h2>Desempenho das campanhas</h2><p>Captação real do site e do CRM, sem estimativas inventadas.</p></div>'+B('ads44-refresh',ads44.busy?'Consultando…':'Atualizar dados','','primary')+'</div>';
+ h+=card('Conexão e configuração','<div class="crm39-form">'+field('ID de medição GA4','<strong>'+H(ADS44_GA)+'</strong>')+field('Página de destino dos anúncios','<a href="'+A(web)+'" target="_blank" rel="noopener noreferrer">Abrir página da campanha</a>')+'</div><div class="crm39-actions">'+B('ads44-copy','Copiar link da campanha','','primary')+'<a class="btn btn-ghost btn-sm" href="'+A(ga)+'" target="_blank" rel="noopener noreferrer">Google Analytics</a><a class="btn btn-ghost btn-sm" href="'+A(ad)+'" target="_blank" rel="noopener noreferrer">Google Ads</a></div><p class="crm39-note">Tag preparada na página pública campanha.html. A coleta depende da publicação, consentimento e validação no Google. Vincule as contas no Analytics. API de relatórios ainda não conectada.</p>');
+ h+=card('Reservas pelo link da campanha','<div class="crm39-kpis">'+kpi('Acessos ao ERP',n('views'),'Sessões registradas com o código','blue')+kpi('Iniciaram reserva',n('starts'),'Sessões com início de reserva','gold')+kpi('Reservas recebidas',n('reservations'),'Servidor confirmou a criação da reserva','green')+'</div><p class="crm39-note">'+stat+'</p>','Medição interna e agregada: não representa cliques cobrados, pacientes únicos ou consultas realizadas. Só conta o link autorizado, inclusive acessos diretos/testes; não prova atribuição paga.');
+ h+=card('Origem Google Ads registrada no CRM','<div class="crm39-kpis">'+kpi('Contatos',crm.total,'Coorte com origem informada','blue')+kpi('Compareceram',crm.attended,'Acompanhamento do CRM','teal')+kpi('Aceitaram proposta',crm.won,'Aceites, não receita','green')+'</div>','Origem preenchida no CRM. Estes contatos não são vinculados automaticamente aos visitantes do Analytics.');
+ h+=card('Investimento registrado','<div class="crm39-kpis">'+kpi('Gastos informados',known.length?money(spend):'—',known.length+' de '+campaigns.length+' campanha(s) com gasto','gold')+kpi('Cliques Google Ads','—','Aguardando relatórios oficiais')+kpi('Custo / aquisição e ROAS','—','Exige despesa e receita atribuídas verificadas')+'</div><p class="crm39-note">Para gastos informados manualmente use Campanhas e metas. A integração do Google Analytics não traz automaticamente relatórios de Ads ao ERP.</p>', '', B('tab','Campanhas e metas','','ghost','data-tab="campaigns"'));
+ return h;
+}
+
 function renderCRM(){
  if(!allowed())return '<div class="clinical-alert warning">Acesso à captação restrito à equipe autorizada.</div>';
  scope();if(ui.tab==='studio')return studioView();const all=cohort(ui.ref),met=metrics(all),due=dueLeads().length;
  let out='<div class="crm39" data-crm39-root><div class="crm39-hero"><div><small>INSTITUTO LINS RABELLO</small><h2>Central de captação</h2><p>Relacionamento, agenda e conversão</p></div><div class="crm39-actions">'+B('new','＋ Novo interessado','','primary')+MB('open','✦ Estúdio digital')+'</div></div>';
  out+='<div class="crm39-kpis">'+kpi('Novos no mês',met.total,'Entradas registradas','blue')+kpi('A contatar hoje',due,'Todas as competências','gold')+kpi('Compareceram',met.attended,pct(met.attended,met.total)===null?'Sem coorte':pct(met.attended,met.total)+'% dos novos','teal')+kpi('Aprovaram',met.won,pct(met.won,met.total)===null?'Sem coorte':pct(met.won,met.total)+'% dos novos','green')+(clinical()?kpi('Valor aprovado',money(met.accepted),'Itens aceitos, não receita','blue'):'')+'</div>';
- out+='<nav class="crm39-nav">'+[['today','Hoje'],['funnel','Funil'],['sources','Novas oportunidades'],['campaigns','Campanhas e metas'],['studio','Estúdio digital'],...(clinical()?[['growth','Inteligência de crescimento']]:[])].map(([k,t])=>B('tab',t,'',ui.tab===k?'primary':'ghost','data-tab="'+k+'" aria-pressed="'+(ui.tab===k)+'" ')).join('')+'</nav><div class="crm39-period">'+field('Mês da coorte',input('ref',ui.ref,'month'))+B('month','Aplicar')+'</div>';
+ out+='<nav class="crm39-nav">'+[['today','Hoje'],['funnel','Funil'],['sources','Novas oportunidades'],['campaigns','Campanhas e metas'],['studio','Estúdio digital'],...(admin()?[['ads44','Google Ads']]:[]),...(clinical()?[['growth','Inteligência de crescimento']]:[])].map(([k,t])=>B('tab',t,'',ui.tab===k?'primary':'ghost','data-tab="'+k+'" aria-pressed="'+(ui.tab===k)+'" ')).join('')+'</nav><div class="crm39-period">'+field('Mês da coorte',input('ref',ui.ref,'month'))+B('month','Aplicar')+'</div>';
  if(ui.message)out+='<div role="status" class="crm39-notice '+ui.level+'">'+H(ui.message)+'</div>';
- out+=formView()+'<div id="crm39-view">'+({today:todayView,funnel:funnelView,sources:sourcesView,campaigns:campaignsView,growth:m42view}[ui.tab]||todayView)()+'</div></div>';return out;
+ out+=formView()+'<div id="crm39-view">'+({today:todayView,funnel:funnelView,sources:sourcesView,campaigns:campaignsView,growth:m42view,ads44:ads44view}[ui.tab]||todayView)()+'</div></div>';return out;
 }
 function makeDraft(data={}){return {kind:'lead',id:'',name:'',phone:'',source:'A confirmar',campaignId:'',interest:'Não informado',owner:'team',permission:'unknown',authorized:false,nextDate:T(),patientId:'',...data};}
 function openForm(d){ui.form=d;ui.message='';ui.level='';paint();setTimeout(()=>{document.querySelector('[data-crm39-root] .crm39-card input')?.scrollIntoView({block:'center',behavior:'smooth'});},0);}
 function onField(e){
  const el=e.target,k=el.dataset?.crm39Field;if(!k||!allowed()||state.staffTab!=='captacao'||ui.busy)return;
  const v=el.type==='checkbox'?el.checked:el.value;
- if(['query','sourceFilter','filter','ref','days'].includes(k)){if(k==='days'&&e.type==='change'){ui.days=Number(v);paint();}if(k==='ref'&&ui.tab==='growth'&&e.type==='change'&&!ui.form&&monthOK(v)&&v<=T().slice(0,7)){ui.ref=v;ui.page=0;ui.query='';paint();}return;}
+ if(['query','sourceFilter','filter','ref','days'].includes(k)){if(k==='days'&&e.type==='change'){ui.days=Number(v);paint();}if(k==='ref'&&['growth','ads44'].includes(ui.tab)&&e.type==='change'&&!ui.form&&monthOK(v)&&v<=T().slice(0,7)){ui.ref=v;ui.page=0;ui.query='';paint();}return;}
  const d=ui.form;if(!d)return;d[k]=v;
  if(e.type==='change'){
   if(d.kind==='lead'&&k==='patientId'&&v){const p=pArray().find(x=>same(x.id,v));if(p){d.name=p.name;d.phone=p.phone||'';d.source=SOURCES.includes(p.marketingSource)?p.marketingSource:d.source;d.campaignId='';paint();}}
@@ -7234,7 +7279,9 @@ function onClick(e){
  if(a==='open'){return openCRM();}
  if(a==='open-lead'&&l){if(openCRM()){ui.tab='funnel';ui.ref=l.createdDay.slice(0,7);ui.query=l.phone;ui.source='all';ui.filter='all';ui.page=0;ui.detail=l.id;paint();}return;}
  if(state.staffTab!=='captacao')return;
- if(a==='tab'){if(tab==='growth'&&!clinical())return;if(ui.tab==='studio'&&m41ui.form&&!confirm('Descartar edição editorial não salva?'))return;if(ui.tab==='studio'){m41clear();}if(ui.form&&!confirm('Descartar o formulário não salvo?'))return;ui.form=null;ui.tab=tab;ui.detail='';ui.page=0;ui.message='';paint();if(tab==='studio')setTimeout(()=>m41maybeRun(),0);return;}
+ if(a==='ads44-refresh'&&admin()&&ui.tab==='ads44')return ads44load(ui.ref);
+ if(a==='ads44-copy'&&admin()&&ui.tab==='ads44'){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(ADS44_URL).then(()=>notify('Link copiado.','success')).catch(()=>prompt('Copie o link:',ADS44_URL));else prompt('Copie o link:',ADS44_URL);return;}
+ if(a==='tab'){if(tab==='ads44'&&!admin()||tab==='growth'&&!clinical())return;if(ui.tab==='studio'&&m41ui.form&&!confirm('Descartar edição editorial não salva?'))return;if(ui.tab==='studio'){m41clear();}if(ui.form&&!confirm('Descartar o formulário não salvo?'))return;ui.form=null;ui.tab=tab;ui.detail='';ui.page=0;ui.message='';paint();if(tab==='studio')setTimeout(()=>m41maybeRun(),0);if(tab==='ads44'&&(ads44scope(),ads44.ref!==ui.ref||!ads44.data))ads44load(ui.ref);return;}
  if(a==='export')return exportSummary();
  if(a==='month'){const v=E('crm39-ref')?.value;if(monthOK(v)){ui.ref=v;ui.page=0;ui.query='';paint();}else notify('Mês inválido.','warning');return;}
  if(a==='filter'){ui.query=E('crm39-query')?.value||'';ui.source=E('crm39-sourceFilter')?.value||'all';ui.filter=E('crm39-filter')?.value||'active';ui.page=0;paint();return;}
@@ -7278,7 +7325,7 @@ const oldOpp=openOpportunityContact;openOpportunityContact=function(id){const q=
 const oldSearch=renderUnifiedResults;renderUnifiedResults=function(query){const h=oldSearch(query);if(!allowed()||norm(query).length<2)return h;const n=norm(query),hits=leads().filter(l=>norm(l.name+' '+l.phone).includes(n)).slice(0,5);return h+(norm('captação funil relacionamento campanhas').includes(n)?'<button class="btn btn-ghost btn-sm" data-crm39="open">Central de captação</button>':'')+(hits.length?'<div class="mini-note">Contatos da captação: '+hits.map(l=>B('open-lead',l.name,l.id)).join(' ')+'</div>':'');};
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-growth42-open]'))m42open();});
 document.addEventListener('click',onClick);document.addEventListener('input',onField);document.addEventListener('change',onField);
-const beforeRender=render;render=function(){scope();m41scope();beforeRender();};
+const beforeRender=render;render=function(){scope();m41scope();ads44scope();beforeRender();};
 })();
 
 /* LIRA 4.0 — atendimento unificado. Existing clinical and financial records remain authoritative. */
