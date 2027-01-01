@@ -1687,7 +1687,7 @@ function renderHeader(){
   '<div class="topbar">' +
     '<div class="brand">' +
       '<div class="brand-mark"><img src="'+LOGO_ICON+'" alt="Instituto Lins Rabello"></div>' +
-      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.4</span></div><div class="sub">Odontologia integrada</div></div>' +
+      '<div class="brand-text"><div class="name">Instituto Lins Rabello <span class="version-badge">ERP 4.5</span></div><div class="sub">Odontologia integrada</div></div>' +
     '</div>' +
     '<div style="display:flex;align-items:center;gap:8px;"><button class="btn btn-ghost btn-sm install-app" data-action="install-app">Instalar app</button><div class="role-toggle">' +
       '<button data-role="patient" class="'+(state.role==='patient'?'active':'')+'">Sou paciente</button>' +
@@ -7144,7 +7144,7 @@ function m42view(){
  const tabs='<nav class="crm39-nav m43-nav">'+m42button('market-tab','Mercado e público','',ui.growthSection!=='detail')+m42button('diagnostic-tab','Diagnóstico e recaptura','',ui.growthSection==='detail')+'</nav>';if(ui.growthSection!=='detail')return tabs+m43marketView(ui.ref);
  const ref=ui.ref,o=m42overview(ref),q=m42quotes(ref),ag=m42appointments(ref),rec=m42recovery(),slots=m42slots(),cash=m42cash(ref);
  const m=o.met;
- let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.4 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
+ let h=tabs+'<div class="m42-hero"><div><small>LIRA 4.5 · INTELIGÊNCIA DE CRESCIMENTO</small><h2>O que está impedindo a clínica de crescer?</h2><p>Dados do ERP, barreiras declaradas e próximos passos.</p></div>'+m42button('export','Exportar diagnóstico')+'</div>';
  h+='<div class="crm39-kpis">'+kpi('Contato → comparecimento',m42rate(m.attended,m.total),m.attended+' / '+m.total+' contatos','teal')+kpi('Proposta → aceite',m42rate(m.won,m.quote),m.won+' / '+m.quote+' propostas vinculadas','green')+kpi('Primeira tentativa',o.median===null?'—':o.median.toFixed(1)+' h','Mediana · '+o.responseN+' registros','blue')+kpi('Recaptura hoje',rec.length,rec.filter(x=>x.authorized).length+' com autorização','gold')+'</div>';
  const prevDate=new Date(ref+'-01T12:00:00Z');prevDate.setUTCMonth(prevDate.getUTCMonth()-1);const prev=prevDate.toISOString().slice(0,7),prior=m42overview(prev).met;
  h+=card('Comparativo mensal',m42table(['Indicador',prev,ref],[['Novos contatos',prior.total,m.total],['Compareceram',prior.attended,m.attended],['Propostas com aceite',prior.won,m.won],['Conversão em aceite',m42rate(prior.won,prior.total),m42rate(m.won,m.total)]]),'Coortes de cada mês, situação atual. Mês em curso tem menos tempo de observação; não compare como períodos completos.');
@@ -7235,6 +7235,111 @@ async function ads44load(ref){
  }catch(e){if(ads44scope()===owner&&ads44===current)current.error=e.message||'Métricas indisponíveis.';return false;}
  finally{if(ads44scope()===owner&&ads44===current){current.busy=false;paint();}}
 }
+/* LIRA 4.5 — Google Ads: leitura autorizada e indicadores independentes do CRM. */
+const ADS45_FUNCTION='Lira-marketing',ADS45_ACCOUNT='8687760311';
+let ads45={owner:'',ref:'',busy:false,data:null,error:'',loadedAt:0};
+function ads45scope(){
+ const owner=admin()?by()+'|'+state.staffProfile.role+'|'+(typeof sessionGeneration==='number'?sessionGeneration:0):'';
+ if(ads45.owner!==owner)ads45={owner,ref:'',busy:false,data:null,error:'',loadedAt:0};
+ return owner;
+}
+const ads45validMonth=ref=>monthOK(ref)&&/^20\d\d-/.test(ref)&&ref<=T().slice(0,7);
+const ads45num=x=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=0;
+function ads45validate(data,ref){
+ if(!data||data.ok!==true||data.source!=='google_ads'||data.accountId!==ADS45_ACCOUNT||data.month!==ref||
+  data.from!==ref+'-01'||data.to!==ref+'-'+String(new Date(Date.UTC(Number(ref.slice(0,4)),Number(ref.slice(5)),0)).getUTCDate()).padStart(2,'0')||
+  !/^[A-Z]{3}$/.test(data.currency||'')||!Number.isFinite(Date.parse(data.syncedAt))||!Array.isArray(data.daily)||!data.totals)
+  throw Error('Resposta do Google Ads não confirmada.');
+ const totals={impressions:0,clicks:0,costMicros:0},seen=new Set(),daily=[];
+ for(const row of data.daily){
+  if(!row||!/^\d+$/.test(String(row.campaignId||''))||typeof row.campaignName!=='string'||!dayOK(row.date)||row.date<data.from||row.date>data.to)
+   throw Error('Linha de campanha inválida.');
+  const key=row.campaignId+'|'+row.date;if(seen.has(key))throw Error('Linhas duplicadas no relatório.');seen.add(key);
+  for(const k of Object.keys(totals)){
+   if(!ads45num(row[k])||!ads45num(totals[k]+row[k]))throw Error('Métrica inválida no relatório.');
+   totals[k]+=row[k];
+  }
+  daily.push({campaignId:String(row.campaignId),campaignName:row.campaignName.slice(0,180),date:row.date,impressions:row.impressions,clicks:row.clicks,costMicros:row.costMicros});
+ }
+ for(const k of Object.keys(totals))if(data.totals[k]!==totals[k])throw Error('Totais do relatório não conferem.');
+ return {...data,totals,daily};
+}
+async function ads45error(error){
+ let body=null,status=error?.context?.status;
+ try{if(typeof error?.context?.json==='function')body=await error.context.json();}catch(_){}
+ if(body?.ok===false&&typeof body.code==='string'&&/^[A-Z0-9_]{1,100}$/.test(body.code)){
+  // Restricted to a code returned by our function; never show raw upstream data.
+  const known={AUTH_REQUIRED:'Entre novamente no ERP.',AUTH_INVALID:'Sessão inválida ou expirada. Entre novamente.',NOT_ALLOWED:'O UID deste usuário não está na lista de sócios autorizados.',ALLOWLIST_MISSING:'Confira o segredo GOOGLE_ADS_ALLOWED_USER_IDS no Supabase.',SUPABASE_CONFIG:'Configuração de autenticação indisponível.',GOOGLE_SECRET_INVALID:'Confira GOOGLE_ADS_CREDENTIALS no Supabase.',GOOGLE_KEY_INVALID:'O Google não aceitou o formato da chave privada.',GOOGLE_OAUTH_DENIED:'A credencial foi recusada pelo Google.',ACCOUNT_NOT_CONFIRMED:'A conta ou moeda do Google Ads não foi confirmada.',INVALID_MONTH:'Mês inválido.',GOOGLE_ADS_UNREACHABLE:'Falha de comunicação com o Google Ads.'};
+  return (known[body.code]||'A consulta foi recusada ou não pôde ser concluída. Confira as permissões e o nível Explorer.')+' ('+body.code+')';
+ }
+ if(status===401||status===403)return 'A função recusou a sessão (HTTP '+status+'). Entre novamente; se persistir, confira a verificação JWT e os UIDs.';
+ if(status===404)return 'Função Lira-marketing não encontrada (HTTP 404). Confira a URL da função no Supabase.';
+ if(status===429)return 'Limite temporário de consultas. Tente novamente mais tarde.';
+ return 'Não foi possível consultar o Google Ads. Confira a função Lira-marketing e a conexão.'+(Number.isInteger(status)?' (HTTP '+status+')':'');
+}
+async function ads45load(ref,force=false){
+ const owner=ads45scope();if(!owner||state.staffTab!=='captacao'||ui.tab!=='ads44'||!ads45validMonth(ref))return false;
+ if(ads45.ref===ref&&ads45.busy)return false;
+ if(!force&&ads45.ref===ref&&ads45.data&&!ads45.error&&Date.now()-ads45.loadedAt<120000)return true;
+ const previous=ads45.ref===ref?ads45.data:null, previousAt=ads45.ref===ref?ads45.loadedAt:0;
+ const current={owner,ref,busy:true,data:previous,error:'',loadedAt:previousAt};ads45=current;paint();
+ const active=()=>ads45scope()===owner&&ads45===current;
+ try{
+  const c=marketingClient();
+  if(!c?.auth?.getSession||!c?.functions?.invoke)throw Error('Cliente Supabase indisponível. Verifique o arquivo supabase.js.');
+  const s=await c.auth.getSession();
+  if(!active())return false;
+  const session=s?.data?.session;
+  if(s?.error||!session?.access_token||String(session.user?.id)!==String(state.staffUser))throw Error('Sessão não confirmada. Entre novamente no ERP.');
+  // Only the selected month is sent. No patient, clinical, or revenue information leaves the ERP.
+  const r=await c.functions.invoke(ADS45_FUNCTION,{body:{month:ref},headers:{Authorization:'Bearer '+session.access_token}});
+  if(!active())return false;
+  if(r.error){
+   const message=await ads45error(r.error);if(!active())return false;throw Error(message);
+  }
+  current.data=ads45validate(r.data,ref);current.loadedAt=Date.now();return true;
+ }catch(e){if(active())current.error=e?.message||'Falha de comunicação.';return false;}
+ finally{if(active()){current.busy=false;paint();}}
+}
+function ads45refresh(ref,force=false){
+ if(!admin()||state.staffTab!=='captacao'||ui.tab!=='ads44'||!ads45validMonth(ref))return false;
+ const local=ads44scope(),doLocal=local&&(force||ads44.ref!==ref||!ads44.data||!!ads44.error);
+ if(doLocal&&ads44.ref!==ref&&ads44.busy)ads44={owner:local,ref:'',busy:false,data:null,error:''};
+ return Promise.allSettled([ads45load(ref,force),doLocal?ads44load(ref):Promise.resolve(true)]);
+}
+const ads45int=n=>new Intl.NumberFormat('pt-BR').format(n);
+const ads45money=(micros,currency)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(micros/1000000);
+const ads45pct=(clicks,imp)=>imp?new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:2}).format(clicks/imp):'—';
+function ads45group(daily,key){
+ const map=new Map();
+ for(const r of daily){const id=key==='campaign'?r.campaignId:r.date;const row=map.get(id)||{id,label:key==='campaign'?r.campaignName||('Campanha '+id):r.date,impressions:0,clicks:0,costMicros:0};for(const k of ['impressions','clicks','costMicros'])row[k]+=r[k];map.set(id,row);}
+ return Array.from(map.values()).sort(key==='campaign'?(a,b)=>b.clicks-a.clicks||b.impressions-a.impressions||a.id.localeCompare(b.id):(a,b)=>a.id.localeCompare(b.id));
+}
+function ads45table(rows,currency,kind){
+ const label=kind==='campaign'?'Campanha':'Dia';
+ const body=rows.map(r=>'<tr><td>'+H(kind==='day'?r.label.split('-').reverse().join('/'):r.label)+'</td><td>'+H(ads45int(r.impressions))+'</td><td>'+H(ads45int(r.clicks))+'</td><td>'+H(ads45money(r.costMicros,currency))+'</td><td>'+H(ads45pct(r.clicks,r.impressions))+'</td><td>'+H(r.clicks?ads45money(r.costMicros/r.clicks,currency):'—')+'</td></tr>').join('');
+ return '<div style="overflow-x:auto"><table class="metric-table"><thead><tr><th>'+label+'</th><th>Impressões</th><th>Cliques</th><th>Investimento</th><th>CTR</th><th>CPC</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function ads45official(){
+ ads45scope();
+ const active=ads45.ref===ui.ref, data=active?ads45.data:null, busy=active&&ads45.busy,error=active?ads45.error:'';
+ const future=!ads45validMonth(ui.ref);
+ let status=future?'Escolha um mês atual ou anterior.':busy?'Consultando o Google Ads…':error?'Falha na sincronização.':data?'Conectado · relatório recebido':'Aguardando primeira consulta';
+ let h='<div role="status" class="crm39-notice '+(error?'warning':data&&!busy?'success':'')+'">'+H(status)+(error?' '+H(error):'')+(data?' · Dados de '+H(new Date(data.syncedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}))+(error?' (última consulta bem-sucedida)':''):'')+'</div>';
+ const t=data?.totals, val=(k)=>t?ads45int(t[k]):'—';
+ h+='<div class="crm39-kpis">'+kpi('Investimento',t?ads45money(t.costMicros,data.currency):'—','Custo de mídia · Google Ads','gold')+kpi('Impressões',val('impressions'),'Exibições dos anúncios','blue')+kpi('Cliques',val('clicks'),'Cliques reportados','teal')+kpi('CPC médio',t&&t.clicks?ads45money(t.costMicros/t.clicks,data.currency):'—','Custo por clique','green')+kpi('CTR',t?ads45pct(t.clicks,t.impressions):'—','Cliques / impressões','blue')+'</div>';
+ if(data){
+  const campaigns=ads45group(data.daily,'campaign'),days=ads45group(data.daily,'day');
+  if(!data.daily.length)h+='<p class="crm39-note">A consulta foi concluída; o Google ainda não retornou atividade para este mês. Dados de campanhas recentes podem demorar a aparecer.</p>';
+  else{
+   h+='<h3 style="margin:16px 0 8px">Por campanha</h3>'+ads45table(campaigns,data.currency,'campaign');
+   h+='<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Ver desempenho por dia</summary>'+ads45table(days,data.currency,'day')+'</details>';
+  }
+ }
+ h+='<p class="crm39-note">Dados oficiais de mídia, na moeda da conta. O relatório não inclui tributos ou lançamentos financeiros não informados pelo Google. Atualização ao abrir o painel, trocar o mês ou clicar em Atualizar dados. Não altera campanhas, não debita o caixa e não envia informações clínicas.</p>';
+ return card('Google Ads · desempenho oficial',h);
+}
+
 function ads44view(){
  if(!admin())return empty('Painel Google Ads disponível à administração.');
  ads44scope();
@@ -7242,11 +7347,13 @@ function ads44view(){
  const web=ADS44_URL, ga='https://analytics.google.com/', ad='https://ads.google.com/';
  const stat=ads44.busy?'Consultando registros…':ads44.error&&ads44.ref===ui.ref?ads44.error:ready?'Atualizado: '+H(data.updatedAt.slice(0,16).replace('T',' '))+' UTC'+(data.truncated?' · limite de 5.000 linhas, resultado parcial':''):'Selecione o mês e atualize para consultar dados.';
  const n=k=>data?String(data[k]):'—';
- let h='<div class="m42-hero"><div><small>LIRA 4.4 · GOOGLE ADS</small><h2>Desempenho das campanhas</h2><p>Captação real do site e do CRM, sem estimativas inventadas.</p></div>'+B('ads44-refresh',ads44.busy?'Consultando…':'Atualizar dados','','primary')+'</div>';
- h+=card('Conexão e configuração','<div class="crm39-form">'+field('ID de medição GA4','<strong>'+H(ADS44_GA)+'</strong>')+field('Página de destino dos anúncios','<a href="'+A(web)+'" target="_blank" rel="noopener noreferrer">Abrir página da campanha</a>')+'</div><div class="crm39-actions">'+B('ads44-copy','Copiar link da campanha','','primary')+'<a class="btn btn-ghost btn-sm" href="'+A(ga)+'" target="_blank" rel="noopener noreferrer">Google Analytics</a><a class="btn btn-ghost btn-sm" href="'+A(ad)+'" target="_blank" rel="noopener noreferrer">Google Ads</a></div><p class="crm39-note">Tag preparada na página pública campanha.html. A coleta depende da publicação, consentimento e validação no Google. Vincule as contas no Analytics. API de relatórios ainda não conectada.</p>');
+ let h='<div class="m42-hero"><div><small>LIRA 4.5 · GOOGLE ADS</small><h2>Desempenho das campanhas</h2><p>Indicadores oficiais, reservas do site e oportunidades do CRM.</p></div>'+B('ads44-refresh',(ads44.busy||ads45.busy)?'Consultando…':'Atualizar dados','','primary',(ads44.busy||ads45.busy)?'disabled':'')+'</div>';
+ h+=ads45official();
+
  h+=card('Reservas pelo link da campanha','<div class="crm39-kpis">'+kpi('Acessos ao ERP',n('views'),'Sessões registradas com o código','blue')+kpi('Iniciaram reserva',n('starts'),'Sessões com início de reserva','gold')+kpi('Reservas recebidas',n('reservations'),'Servidor confirmou a criação da reserva','green')+'</div><p class="crm39-note">'+stat+'</p>','Medição interna e agregada: não representa cliques cobrados, pacientes únicos ou consultas realizadas. Só conta o link autorizado, inclusive acessos diretos/testes; não prova atribuição paga.');
  h+=card('Origem Google Ads registrada no CRM','<div class="crm39-kpis">'+kpi('Contatos',crm.total,'Coorte com origem informada','blue')+kpi('Compareceram',crm.attended,'Acompanhamento do CRM','teal')+kpi('Aceitaram proposta',crm.won,'Aceites, não receita','green')+'</div>','Origem preenchida no CRM. Estes contatos não são vinculados automaticamente aos visitantes do Analytics.');
- h+=card('Investimento registrado','<div class="crm39-kpis">'+kpi('Gastos informados',known.length?money(spend):'—',known.length+' de '+campaigns.length+' campanha(s) com gasto','gold')+kpi('Cliques Google Ads','—','Aguardando relatórios oficiais')+kpi('Custo / aquisição e ROAS','—','Exige despesa e receita atribuídas verificadas')+'</div><p class="crm39-note">Para gastos informados manualmente use Campanhas e metas. A integração do Google Analytics não traz automaticamente relatórios de Ads ao ERP.</p>', '', B('tab','Campanhas e metas','','ghost','data-tab="campaigns"'));
+ h+=card('Conferência de investimento e receita','<div class="crm39-kpis">'+kpi('Gastos manuais no CRM',known.length?money(spend):'—',known.length+' de '+campaigns.length+' campanha(s) com gasto','gold')+kpi('Custo por aquisição','—','Exige atribuição confirmada de novos pacientes')+kpi('ROAS','—','Exige receita atribuída à campanha')+'</div><p class="crm39-note">Os gastos manuais e o investimento oficial são fontes distintas: não são somados. Reservas pelo link e origens declaradas no CRM não comprovam atribuição paga. Não há envio de conversões clínicas ao Google.</p>', '', B('tab','Campanhas e metas','','ghost','data-tab="campaigns"'));
+ h+='<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">Configuração e links úteis</summary>'+card('Conexão e configuração','<div class="crm39-form">'+field('ID de medição GA4','<strong>'+H(ADS44_GA)+'</strong>')+field('Página de destino dos anúncios','<a href="'+A(web)+'" target="_blank" rel="noopener noreferrer">Abrir página da campanha</a>')+'</div><div class="crm39-actions">'+B('ads44-copy','Copiar link da campanha','','primary')+'<a class="btn btn-ghost btn-sm" href="'+A(ga)+'" target="_blank" rel="noopener noreferrer">Google Analytics</a><a class="btn btn-ghost btn-sm" href="'+A(ad)+'" target="_blank" rel="noopener noreferrer">Google Ads</a></div><p class="crm39-note">GA4 mede acessos consentidos na página pública. O painel oficial usa a API Google Ads através do Supabase. Nenhum identificador de paciente é enviado ao Google.</p>')+'</details>';
  return h;
 }
 
@@ -7255,7 +7362,7 @@ function renderCRM(){
  scope();if(ui.tab==='studio')return studioView();const all=cohort(ui.ref),met=metrics(all),due=dueLeads().length;
  let out='<div class="crm39" data-crm39-root><div class="crm39-hero"><div><small>INSTITUTO LINS RABELLO</small><h2>Central de captação</h2><p>Relacionamento, agenda e conversão</p></div><div class="crm39-actions">'+B('new','＋ Novo interessado','','primary')+MB('open','✦ Estúdio digital')+'</div></div>';
  out+='<div class="crm39-kpis">'+kpi('Novos no mês',met.total,'Entradas registradas','blue')+kpi('A contatar hoje',due,'Todas as competências','gold')+kpi('Compareceram',met.attended,pct(met.attended,met.total)===null?'Sem coorte':pct(met.attended,met.total)+'% dos novos','teal')+kpi('Aprovaram',met.won,pct(met.won,met.total)===null?'Sem coorte':pct(met.won,met.total)+'% dos novos','green')+(clinical()?kpi('Valor aprovado',money(met.accepted),'Itens aceitos, não receita','blue'):'')+'</div>';
- out+='<nav class="crm39-nav">'+[['today','Hoje'],['funnel','Funil'],['sources','Novas oportunidades'],['campaigns','Campanhas e metas'],['studio','Estúdio digital'],...(admin()?[['ads44','Google Ads']]:[]),...(clinical()?[['growth','Inteligência de crescimento']]:[])].map(([k,t])=>B('tab',t,'',ui.tab===k?'primary':'ghost','data-tab="'+k+'" aria-pressed="'+(ui.tab===k)+'" ')).join('')+'</nav><div class="crm39-period">'+field('Mês da coorte',input('ref',ui.ref,'month'))+B('month','Aplicar')+'</div>';
+ out+='<nav class="crm39-nav">'+[['today','Hoje'],['funnel','Funil'],['sources','Novas oportunidades'],['campaigns','Campanhas e metas'],['studio','Estúdio digital'],...(admin()?[['ads44','Google Ads']]:[]),...(clinical()?[['growth','Inteligência de crescimento']]:[])].map(([k,t])=>B('tab',t,'',ui.tab===k?'primary':'ghost','data-tab="'+k+'" aria-pressed="'+(ui.tab===k)+'" ')).join('')+'</nav><div class="crm39-period">'+field(ui.tab==='ads44'?'Mês do relatório':'Mês da coorte',input('ref',ui.ref,'month'))+B('month','Aplicar')+'</div>';
  if(ui.message)out+='<div role="status" class="crm39-notice '+ui.level+'">'+H(ui.message)+'</div>';
  out+=formView()+'<div id="crm39-view">'+({today:todayView,funnel:funnelView,sources:sourcesView,campaigns:campaignsView,growth:m42view,ads44:ads44view}[ui.tab]||todayView)()+'</div></div>';return out;
 }
@@ -7264,7 +7371,7 @@ function openForm(d){ui.form=d;ui.message='';ui.level='';paint();setTimeout(()=>
 function onField(e){
  const el=e.target,k=el.dataset?.crm39Field;if(!k||!allowed()||state.staffTab!=='captacao'||ui.busy)return;
  const v=el.type==='checkbox'?el.checked:el.value;
- if(['query','sourceFilter','filter','ref','days'].includes(k)){if(k==='days'&&e.type==='change'){ui.days=Number(v);paint();}if(k==='ref'&&['growth','ads44'].includes(ui.tab)&&e.type==='change'&&!ui.form&&monthOK(v)&&v<=T().slice(0,7)){ui.ref=v;ui.page=0;ui.query='';paint();}return;}
+ if(['query','sourceFilter','filter','ref','days'].includes(k)){if(k==='days'&&e.type==='change'){ui.days=Number(v);paint();}if(k==='ref'&&['growth','ads44'].includes(ui.tab)&&e.type==='change'&&!ui.form&&monthOK(v)&&v<=T().slice(0,7)){ui.ref=v;ui.page=0;ui.query='';paint();if(ui.tab==='ads44')ads45refresh(ui.ref);}return;}
  const d=ui.form;if(!d)return;d[k]=v;
  if(e.type==='change'){
   if(d.kind==='lead'&&k==='patientId'&&v){const p=pArray().find(x=>same(x.id,v));if(p){d.name=p.name;d.phone=p.phone||'';d.source=SOURCES.includes(p.marketingSource)?p.marketingSource:d.source;d.campaignId='';paint();}}
@@ -7279,11 +7386,11 @@ function onClick(e){
  if(a==='open'){return openCRM();}
  if(a==='open-lead'&&l){if(openCRM()){ui.tab='funnel';ui.ref=l.createdDay.slice(0,7);ui.query=l.phone;ui.source='all';ui.filter='all';ui.page=0;ui.detail=l.id;paint();}return;}
  if(state.staffTab!=='captacao')return;
- if(a==='ads44-refresh'&&admin()&&ui.tab==='ads44')return ads44load(ui.ref);
+ if(a==='ads44-refresh'&&admin()&&ui.tab==='ads44')return ads45refresh(ui.ref,true);
  if(a==='ads44-copy'&&admin()&&ui.tab==='ads44'){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(ADS44_URL).then(()=>notify('Link copiado.','success')).catch(()=>prompt('Copie o link:',ADS44_URL));else prompt('Copie o link:',ADS44_URL);return;}
- if(a==='tab'){if(tab==='ads44'&&!admin()||tab==='growth'&&!clinical())return;if(ui.tab==='studio'&&m41ui.form&&!confirm('Descartar edição editorial não salva?'))return;if(ui.tab==='studio'){m41clear();}if(ui.form&&!confirm('Descartar o formulário não salvo?'))return;ui.form=null;ui.tab=tab;ui.detail='';ui.page=0;ui.message='';paint();if(tab==='studio')setTimeout(()=>m41maybeRun(),0);if(tab==='ads44'&&(ads44scope(),ads44.ref!==ui.ref||!ads44.data))ads44load(ui.ref);return;}
+ if(a==='tab'){if(tab==='ads44'&&!admin()||tab==='growth'&&!clinical())return;if(ui.tab==='studio'&&m41ui.form&&!confirm('Descartar edição editorial não salva?'))return;if(ui.tab==='studio'){m41clear();}if(ui.form&&!confirm('Descartar o formulário não salvo?'))return;ui.form=null;ui.tab=tab;ui.detail='';ui.page=0;ui.message='';paint();if(tab==='studio')setTimeout(()=>m41maybeRun(),0);if(tab==='ads44')ads45refresh(ui.ref);return;}
  if(a==='export')return exportSummary();
- if(a==='month'){const v=E('crm39-ref')?.value;if(monthOK(v)){ui.ref=v;ui.page=0;ui.query='';paint();}else notify('Mês inválido.','warning');return;}
+ if(a==='month'){const v=E('crm39-ref')?.value;if(monthOK(v)&&(ui.tab!=='ads44'||ads45validMonth(v))){ui.ref=v;ui.page=0;ui.query='';paint();if(ui.tab==='ads44')ads45refresh(ui.ref);}else notify('Mês inválido ou futuro.','warning');return;}
  if(a==='filter'){ui.query=E('crm39-query')?.value||'';ui.source=E('crm39-sourceFilter')?.value||'all';ui.filter=E('crm39-filter')?.value||'active';ui.page=0;paint();return;}
  if(a==='prev'||a==='next'){ui.page+=a==='prev'?-1:1;paint();return;}
  if(a==='detail'){ui.detail=ui.detail===id?'':id;paint();return;}
@@ -7325,7 +7432,7 @@ const oldOpp=openOpportunityContact;openOpportunityContact=function(id){const q=
 const oldSearch=renderUnifiedResults;renderUnifiedResults=function(query){const h=oldSearch(query);if(!allowed()||norm(query).length<2)return h;const n=norm(query),hits=leads().filter(l=>norm(l.name+' '+l.phone).includes(n)).slice(0,5);return h+(norm('captação funil relacionamento campanhas').includes(n)?'<button class="btn btn-ghost btn-sm" data-crm39="open">Central de captação</button>':'')+(hits.length?'<div class="mini-note">Contatos da captação: '+hits.map(l=>B('open-lead',l.name,l.id)).join(' ')+'</div>':'');};
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-growth42-open]'))m42open();});
 document.addEventListener('click',onClick);document.addEventListener('input',onField);document.addEventListener('change',onField);
-const beforeRender=render;render=function(){scope();m41scope();ads44scope();beforeRender();};
+const beforeRender=render;render=function(){scope();m41scope();ads44scope();ads45scope();beforeRender();};
 })();
 
 /* LIRA 4.0 — atendimento unificado. Existing clinical and financial records remain authoritative. */
